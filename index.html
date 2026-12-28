@@ -1824,7 +1824,7 @@ function pickTarget(x,y){
   const u=unproject(x,y); if(!u) return;
   let hit=null, near=26;                // a named summit under the finger, or its label
   if(state.peaks) for(const q of peakLabels){
-    const inside=x>=q.b[0]&&x<=q.b[2]&&y>=q.b[1]&&y<=q.b[3], d=inside?0:Math.hypot(q.x-x,q.y-y); if(d<near){near=d;hit=q.v;}
+    const inside=x>=q.b[0]&&x<=q.b[2]&&y>=q.b[1]&&y<=q.b[3], dot=Math.hypot(q.x-x,q.y-y)+(q.v.sky?0:8), d=inside?Math.min(12,dot):dot; if(d<near){near=d;hit=q.v;}
   }
   if(hit){target={az:norm360(hit.az),alt:hit.alt,summit:true,peak:hit};requestDraw();findDates();return;}
   const az=u.az, reach=Math.max(22/ppd(),0.3), step=reach/40; let best=az, top=-99, edge=0;
