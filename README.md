@@ -12,6 +12,10 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Nachthimmel mit Sternen, Sternbildern, Milchstraße und Planeten, dazu die dunkle Zeit der Nacht und das galaktische Zentrum
 - Termin-Finder: Gipfel im Panorama antippen und sehen, wann Sonne oder Mond genau dort steht
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
+- Gipfelnamen im Panorama
+- Wolkenvorhersage für Sonnenaufgang, Sonnenuntergang und Nacht (bis 16 Tage)
+- Favoriten, gespeichert nur im jeweiligen Browser
+- Schwenken: Das Panorama folgt der Bewegung des Handys
 - Karte, Ortssuche und eigener Standort
 
 Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Für andere Orte lädt die App Geländekacheln aus dem Netz. Sind sie nicht erreichbar, steht das in der App, und die Zeiten gelten dann für einen flachen Horizont.
@@ -26,7 +30,7 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3 und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln und den Suchtext. Der zuletzt gewählte Ort und die Einstellungen bleiben im Browser gespeichert.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, die Wolkenvorhersage von Open-Meteo und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort und die Einstellungen bleiben im Browser gespeichert.
 
 ## Genauigkeit
 
@@ -43,3 +47,5 @@ Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, G
 - **Ortssuche:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim)
 - **Berechnung von Sonne, Mond und Planeten:** [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT)
 - **Sterne, Sternbilder, Milchstraße:** [d3-celestial](https://github.com/ofrohn/d3-celestial), © 2015 Olaf Frohn (BSD-3-Clause), Lizenztext in `data/LICENSE-d3-celestial.txt`
+- **Gipfelnamen:** © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), aufbereitet von [caelis-landmarks](https://github.com/Dazix/caelis-landmarks); `data/peaks.json` ist ein gefilterter Auszug daraus und steht ebenfalls unter der ODbL
+- **Wolken:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
