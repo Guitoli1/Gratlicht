@@ -71,8 +71,12 @@ a{color:var(--glow)}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 #dateRow input{flex:1 1 140px;min-width:0}
 #dateRow button{flex:0 0 auto}
-#playBtn{min-width:96px}
-#speed{flex:1 1 120px;min-width:0;max-width:220px}
+#transport{flex-wrap:nowrap;margin:0 0 6px}
+#transport button{flex:0 0 52px;padding:0;display:grid;place-items:center}
+#transport svg{width:22px;height:22px;fill:currentColor}
+#transport button[aria-pressed=true]{border-color:var(--glow);background:#33314a;color:var(--glow)}
+#speed{flex:1 1 100px;min-width:0;max-width:220px}
+#rate{min-height:1.35em;font-size:.85rem;color:var(--glow);white-space:nowrap}
 label.check{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 label.check input{width:22px;height:22px;accent-color:var(--glow)}
 #skySel{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:var(--surface);padding:8px 6px 8px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
@@ -215,8 +219,19 @@ footer p{max-width:70ch}
    <button type="button" id="selClose" aria-label="Auswahl schließen">×</button>
   </div>
   <div id="timebar">
-   <div id="clockRow"><div id="clock">--:--</div><div id="skyInfo"></div></div>
+   <div id="clockRow"><div><div id="clock">--:--</div><div id="rate"></div></div><div id="skyInfo"></div></div>
    <div id="sliderBox"><div id="track"></div><input type="range" id="time" min="0" max="1439" step="1" value="720" aria-label="Uhrzeit"></div>
+   <div class="row" id="transport" role="group" aria-label="Zeitablauf">
+    <button type="button" id="rewBtn" aria-label="Zurückspulen, mehrfach tippen für schneller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 5v14L2 12zM21.5 5v14L12 12z"/></svg></button>
+    <button type="button" id="playBtn" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg></button>
+    <button type="button" id="ffBtn" aria-label="Vorspulen, mehrfach tippen für schneller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5v14L22 12zM2.5 5v14L12 12z"/></svg></button>
+    <select id="speed" aria-label="Geschwindigkeit">
+     <option value="60">1 min je Sek.</option>
+     <option value="600" selected>10 min je Sek.</option>
+     <option value="3600">1 h je Sek.</option>
+     <option value="1">Echtzeit</option>
+    </select>
+   </div>
    <div id="events">
     <button type="button" id="evSunRise"><span>Sonnenaufgang</span> <b>–</b></button>
     <button type="button" id="evSunSet"><span>Sonnenuntergang</span> <b>–</b></button>
@@ -229,13 +244,6 @@ footer p{max-width:70ch}
     <button type="button" id="dayNext" aria-label="Einen Tag vor">+1 Tag</button>
    </div>
    <div class="row">
-    <button type="button" id="playBtn">Abspielen</button>
-    <select id="speed" aria-label="Geschwindigkeit">
-     <option value="60">1 min je Sek.</option>
-     <option value="600" selected>10 min je Sek.</option>
-     <option value="3600">1 h je Sek.</option>
-     <option value="1">Echtzeit</option>
-    </select>
     <button type="button" id="nowBtn">Jetzt</button>
     <label class="check"><input type="checkbox" id="big"> Sonne und Mond 4× größer zeigen</label>
    </div>
@@ -1544,15 +1552,35 @@ function jump(body,which){
   const e=day&&day[body][which]; if(!e) return;
   stop(); state.t=e.t; lookAt(e); refresh(); save();
 }
-function stop(){playing=false;$('playBtn').textContent='Abspielen';}
+const FORWARD=[3600,10800,21600], BACK=[600,3600,10800];   // simulated seconds per real second
+let shuttle=0, runId=0;                                   // 0: normal playback at the chosen speed, otherwise signed winding speed
+function showTransport(){
+  $('playIcon').setAttribute('d',playing?'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z':'M7 4l13 8-13 8z');
+  $('playBtn').setAttribute('aria-label',playing?'Pause':'Abspielen');
+  $('rewBtn').setAttribute('aria-pressed',String(playing&&shuttle<0));
+  $('ffBtn').setAttribute('aria-pressed',String(playing&&shuttle>0));
+  const v=Math.abs(shuttle);
+  $('rate').textContent=playing&&shuttle?(shuttle<0?'Zurück, ':'Vor, ')+(v<3600?v/60+' min':v/3600+' h')+' je Sek.':'';
+}
+function stop(){playing=false;shuttle=0;runId++;showTransport();}
 function play(){
   if(playing){stop();save();return;}
-  playing=true;$('playBtn').textContent='Pause';
-  let last=performance.now(), shown=0;
+  run();
+}
+function wind(dir){
+  const steps=dir<0?BACK:FORWARD.filter(v=>v>state.speed), now=playing&&Math.sign(shuttle)===dir?steps.indexOf(Math.abs(shuttle)):-1;
+  shuttle=dir*steps[(now+1)%steps.length];
+  if(playing) showTransport(); else run();
+}
+function run(){
+  playing=true; showTransport();
+  const id=++runId; let last=performance.now(), shown=0;
   const tick=now=>{
-    if(!playing) return;
-    const live=state.speed===1, dt=Math.min(live?1e9:0.25,(now-last)/1000); last=now;
-    state.t+=dt*state.speed*1000;
+    if(!playing||id!==runId) return;
+    const live=!shuttle&&state.speed===1, dt=Math.max(0,Math.min(live?1e9:0.25,(now-last)/1000)); last=now;
+    const t=state.t+dt*(shuttle||state.speed)*1000;
+    if(t<-2208900000000||t>4133900000000){stop();return;}      // stay inside the years the date field offers
+    state.t=t;
     if(now-shown>=(reduceMotion?500:live?200:0)){shown=now;refresh();}
     requestAnimationFrame(tick);
   };
@@ -1995,6 +2023,7 @@ function bindUI(){
   $('dayNext').addEventListener('click',()=>shiftDay(1));
   $('nowBtn').addEventListener('click',()=>{stop();setTime(Date.now());});
   $('playBtn').addEventListener('click',play);
+  $('rewBtn').addEventListener('click',()=>wind(-1)); $('ffBtn').addEventListener('click',()=>wind(1));
   $('speed').addEventListener('change',e=>{state.speed=+e.target.value;save();});
   $('big').addEventListener('change',e=>{state.big=e.target.checked;requestDraw();save();});
   $('skySite').addEventListener('change',e=>{state.sky=e.target.value;if(day) refresh();save();});
