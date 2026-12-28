@@ -35,7 +35,7 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 a{color:var(--glow)}
 #placeBtn{background:transparent;border-color:transparent;color:var(--glow);text-align:right;min-width:0;flex:0 1 auto;padding:0 4px;font-size:.92rem;line-height:1.2}
-#panoWrap{position:relative;height:clamp(300px,49vh,560px);height:clamp(300px,49svh,560px);background:#0a1020;overflow:hidden}
+#panoWrap{position:relative;height:clamp(300px,46vh,560px);height:clamp(300px,46svh,560px);background:#0a1020;overflow:hidden}
 #pano{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #pano:active{cursor:grabbing}
 #pano:focus-visible{outline-offset:-3px}
@@ -53,6 +53,25 @@ a{color:var(--glow)}
 #busy[hidden]{display:none}
 #busy div{background:rgba(8,13,26,.88);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;max-width:320px}
 #busy progress{width:220px;max-width:100%;height:8px;accent-color:var(--glow)}
+#photoBar{display:flex;gap:6px;padding:8px 12px 0}
+#photoBar button{flex:none;padding:0 10px}
+#lens{flex:1 1 90px;min-width:0;max-width:230px}
+#lensNote{margin:4px 12px 0;color:var(--muted);font-size:.88rem}
+#findBtn[aria-expanded=true],#fKinds button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
+#finder{background:var(--surface);margin:8px 12px 2px;border-radius:12px;padding:8px 10px 10px}
+.fTop{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+#fTarget{padding-top:4px;font-size:.95rem}
+#findClose{flex:0 0 44px;width:44px;padding:0;font-size:1.25rem;line-height:1}
+#fKinds{display:flex;gap:6px;margin-top:6px}
+#fKinds button{flex:1 1 0;min-width:0;padding:0 4px;font-size:.92rem}
+#fMsg{color:var(--muted);font-size:.9rem;margin-top:8px}
+#fMsg:empty,#fList:empty{display:none}
+#fList{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow-y:auto}
+#fList button{display:block;width:100%;text-align:left;padding:7px 10px;margin-bottom:5px;line-height:1.35}
+#fList button[aria-pressed=true]{border-color:var(--glow)}
+#fList b{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#fList i{font-style:normal}
+#fList span{color:var(--muted);font-size:.88rem}
 #timebar{padding:6px 12px 4px}
 #clockRow{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
 #clock{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -218,6 +237,20 @@ footer p{max-width:70ch}
    <div><div id="selName"></div><div id="selKind"></div><div id="selPos"></div><div id="selTimes"></div></div>
    <button type="button" id="selClose" aria-label="Auswahl schließen">×</button>
   </div>
+  <div id="photoBar" role="group" aria-label="Fotoplanung">
+   <select id="lens" aria-label="Kamera-Rahmen, Brennweite am Vollformat"><option value="0">Kamera-Rahmen aus</option></select>
+   <button type="button" id="orient" hidden>Quer</button>
+   <button type="button" id="findBtn" aria-expanded="false" aria-controls="finder">Termin-Finder</button>
+  </div>
+  <p id="lensNote" hidden></p>
+  <div id="finder" hidden>
+   <div class="fTop"><div id="fTarget" role="status"></div><button type="button" id="findClose" aria-label="Termin-Finder schließen">×</button></div>
+   <div id="fKinds" role="group" aria-label="Was soll dort stehen?">
+    <button type="button" data-k="sun">Sonne</button><button type="button" data-k="full">Vollmond</button><button type="button" data-k="moon">Jeder Mond</button>
+   </div>
+   <div id="fMsg" role="status"></div>
+   <ul id="fList"></ul>
+  </div>
   <div id="timebar">
    <div id="clockRow"><div><div id="clock">--:--</div><div id="rate"></div></div><div id="skyInfo"></div></div>
    <div id="sliderBox"><div id="track"></div><input type="range" id="time" min="0" max="1439" step="1" value="720" aria-label="Uhrzeit"></div>
@@ -278,7 +311,7 @@ footer p{max-width:70ch}
  </div>
 </main>
 <footer>
- <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Farben und Licht im Bild sind eine Simulation ohne Wolken und Schlagschatten. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
+ <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken und Schlagschatten. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt).</p>
  <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim).</p>
 </footer>
@@ -455,7 +488,7 @@ const PRESETS=[
   ['Hall in Tirol',47.2815,11.5065],['Seefeld in Tirol',47.3297,11.1870],['Pertisau am Achensee',47.4389,11.7010],
   ['Schwaz',47.3450,11.7070],['Steinach am Brenner',47.0900,11.4660],['Garmisch-Partenkirchen',47.4920,11.0960],['Tegernsee',47.7120,11.7570]];
 const ZONES=['Europe/Vienna','Europe/Berlin','Europe/Zurich','Europe/Rome','Europe/Paris','Europe/London','Europe/Lisbon','Europe/Madrid','Europe/Oslo','Europe/Helsinki','Europe/Athens','Europe/Istanbul','Atlantic/Reykjavik','Atlantic/Canary','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','America/Argentina/Buenos_Aires','America/Santiago','Africa/Casablanca','Africa/Cairo','Africa/Nairobi','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Kathmandu','Asia/Bangkok','Asia/Shanghai','Asia/Tokyo','Australia/Perth','Australia/Sydney','Pacific/Auckland','Pacific/Honolulu','UTC'];
-let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true};
+let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true,lens:0,portrait:false};
 let world=false, profile=null, profileKey='', day=null, playing=false, jobId=0, worker=null, meta=null;
 const engine=createEngine();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1500,6 +1533,8 @@ function draw(){
     const p=selPos(selected), s=project(p.az,p.alt);
     if(p.alt>-0.5&&selected.type!=='con'){pctx.strokeStyle='#ffab7e';pctx.lineWidth=1.8;pctx.setLineDash(p.alt<(profile?horizonAt(p.az):0)?[3,3]:[]);pctx.beginPath();pctx.arc(s[0],s[1],selected.type==='moon'?mr+6:11,0,7);pctx.stroke();pctx.setLineDash([]);}
   }
+  if(state.lens) paintFrame();
+  if(target&&!$('finder').hidden) paintTarget();
   paintScale();
   // overlays
   $('viewInfo').textContent='Blick '+compass(state.yaw)+' '+nfAz(state.yaw)+'°'+(P.cone?', '+nf(Math.min(90,state.pitch+(BASE-0.5)*H/k))+'° hoch':'')+', Bildwinkel '+nf(state.fov)+'°';
@@ -1545,6 +1580,7 @@ function shiftDay(n){
   setDate(x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate()));
 }
 function lookAt(p){
+  if(state.lens){aimCamera(p);return;}
   state.yaw=norm360(p.az);
   const room=H*0.52/ppd(); state.pitch=p.alt>room?p.alt-room*0.8:0;
 }
@@ -1588,9 +1624,141 @@ function run(){
 }
 function zoomBy(f){
   const before=ppd(); const midAlt=state.pitch+(H*0.3)/before;
+  if(state.lens){                      // the frame stays on its subject
+    const a=aimAlt(); state.fov=clamp(state.fov*f,4,180); state.pitch=a-(BASE-AIM)*H/ppd(); requestDraw();save();return;
+  }
   state.fov=clamp(state.fov*f,20,180);
   if(state.pitch>0) state.pitch=Math.max(0,midAlt-(H*0.3)/ppd());
   requestDraw();save();
+}
+/* ====================== Camera frame (full-frame sensor, straight-line lens) ====================== */
+const LENSES=[14,16,20,24,28,35,50,70,85,105,135,200,300,400,600], AIM=0.45;    // screen height fraction of the frame centre
+const aimAlt=()=>state.pitch+(BASE-AIM)*H/ppd();
+function sensor(){const a=state.portrait?[24,36]:[36,24];return {tw:a[0]/2/state.lens,th:a[1]/2/state.lens};}
+const lensAngle=t=>2*Math.atan(t)/D2R;
+function aimCamera(p){                 // body or ridge in the middle, but never more ground than the lower third
+  const vf=lensAngle(sensor().th);
+  state.yaw=norm360(p.az); state.pitch=clamp(Math.max(p.alt,vf/6),-10,89)-(BASE-AIM)*H/ppd();
+}
+function fitLens(p){
+  const q=sensor(), wa=lensAngle(q.tw), ha=lensAngle(q.th), k=Math.min(W*0.92/wa,H*0.8/ha);
+  state.fov=clamp(W/k,4,180); aimCamera(p); updateLens(); requestDraw(); save();
+}
+function subject(){                    // what the view shows now: sun, moon or the ridge ahead
+  const c=aimAlt(), near=['Sun','Moon'].map(n=>bodyPos(n,state.t,day.o)).filter(b=>b.alt>-1&&Math.abs(angDiff(b.az,state.yaw))<state.fov*0.4&&Math.abs(b.alt-c)<H*0.45/ppd());
+  near.sort((a,b)=>Math.abs(angDiff(a.az,state.yaw))-Math.abs(angDiff(b.az,state.yaw)));
+  return near[0]||{az:state.yaw,alt:horizonAt(state.yaw)};
+}
+function updateLens(){
+  $('lens').value=String(state.lens); $('orient').hidden=!state.lens; $('orient').textContent=state.portrait?'Hoch':'Quer';
+  $('orient').setAttribute('aria-label','Kamera im '+(state.portrait?'Hochformat, umschalten auf Querformat':'Querformat, umschalten auf Hochformat'));
+  const n=$('lensNote'); n.hidden=!state.lens; if(!state.lens||!day) return;
+  const q=sensor(), share=Math.tan(bodyPos('Moon',state.t,day.o).r*D2R)/q.th*100;
+  n.textContent=state.lens+' mm am Vollformat: '+nf(lensAngle(q.tw),1)+'° × '+nf(lensAngle(q.th),1)+'°. Mond und Sonne füllen etwa '+nf(share,share<10?1:0)+' % der Bildhöhe.';
+}
+function setLens(mm){
+  const p=day?subject():{az:state.yaw,alt:0}; state.lens=mm;
+  if(mm){state.big=false;$('big').checked=false;fitLens(p);}
+  else{state.fov=Math.round(clamp(60+W/20,75,120));lookAt(p);updateLens();requestDraw();save();}
+}
+function paintFrame(){
+  const q=sensor(), a0=state.yaw*D2R, h0=aimAlt()*D2R, sa=Math.sin(a0), ca=Math.cos(a0), sh=Math.sin(h0), ch=Math.cos(h0);
+  const at=(u,v)=>{                    // east, north, up of a point on the sensor plane
+    const e=ch*sa+u*ca-v*sh*sa, n=ch*ca-u*sa-v*sh*ca, z=sh+v*ch, d=Math.atan2(z,Math.hypot(e,n))/D2R, s=project(Math.atan2(e,n)/D2R,d); return [s[0],s[1]];
+  };
+  const line=(u0,v0,u1,v1,first)=>{for(let i=first?0:1;i<=16;i++){const f=i/16,s=at((u0+(u1-u0)*f)*q.tw,(v0+(v1-v0)*f)*q.th);if(first&&!i) pctx.moveTo(s[0],s[1]); else pctx.lineTo(s[0],s[1]);}};
+  const outline=()=>{line(-1,1,1,1,true);line(1,1,1,-1);line(1,-1,-1,-1);line(-1,-1,-1,1);pctx.closePath();};
+  pctx.save(); pctx.setLineDash([]);
+  pctx.fillStyle='rgba(5,9,20,.5)';pctx.beginPath();pctx.rect(0,0,W,H);outline();pctx.fill('evenodd');
+  pctx.strokeStyle='rgba(255,255,255,.2)';pctx.lineWidth=1;pctx.beginPath();
+  for(const t of [-1/3,1/3]){line(t,1,t,-1,true);line(-1,t,1,t,true);} pctx.stroke();
+  pctx.strokeStyle='#fff';pctx.lineWidth=1.6;pctx.beginPath();outline();pctx.stroke();
+  pctx.restore();
+}
+
+/* ====================== Date finder: when does the sun or moon stand at this summit? ====================== */
+let target=null, fKind='sun', fJob=0;
+const HIT=0.35, NEAR=1;                // degrees between the middle of the disc and the summit
+function pickTarget(x,y){
+  const u=unproject(x,y); if(!u) return;
+  const az=u.az, reach=Math.max(22/ppd(),0.3), step=reach/40; let best=az, top=-99, edge=0;
+  for(let i=-40;i<=40;i++){const h=horizonAt(az+i*step);if(h>top){top=h;best=az+i*step;edge=Math.abs(i);}}
+  if(edge===40) best=az;               // a slope, not a summit: take the spot itself
+  target={az:norm360(best),alt:horizonAt(best),summit:edge<40&&!!profile}; requestDraw(); findDates();
+}
+function clearTarget(){target=null;fJob++;if(!$('finder').hidden) showTarget();}
+function showTarget(){
+  $('fList').textContent=''; $('fMsg').textContent='';
+  for(const b of $('fKinds').children) b.setAttribute('aria-pressed',String(b.dataset.k===fKind));
+  if(!target){$('fTarget').textContent='Tippe im Panorama auf einen Gipfel oder eine Stelle am Grat. Dann siehst du, wann Sonne oder Mond genau dort steht.';return;}
+  let t='Ziel: '+(target.summit?'Gipfel im ':'Grat im ')+compass(target.az)+', '+nf(target.az,1)+'°';
+  if(profile){
+    const i=Math.round(target.az*profile.n/360)%profile.n, d=profile.maxDist[i];
+    if(d) t+=', '+(d<1000?nf(Math.round(d/10)*10)+' m':nf(d/1000,1)+' km')+' entfernt, '+nf(Math.round(profile.maxH[i]))+' m hoch';
+    if(d&&d<400) t+='. Sehr nah: Hier ist das Höhenmodell grob, prüfe das vor Ort';
+  }else t+=', flacher Horizont';
+  $('fTarget').textContent=t+'.';
+}
+function openFinder(on){
+  $('finder').hidden=!on; $('findBtn').setAttribute('aria-expanded',String(on)); fJob++;
+  if(on){stop();select(null);showTarget();if(target) findDates();}
+  requestDraw();
+}
+async function findDates(){
+  const id=++fJob, kind=fKind, g=target, o=day&&day.o; showTarget(); if(!g||!o) return;
+  const name=kind==='sun'?'Sun':'Moon', from=Date.now(), DAY=86400000, spans=[];
+  if(kind==='full'){
+    for(let t=from-2*DAY,i=0;i<62;i++){const q=Astronomy.SearchMoonPhase(180,new Date(t),40);if(!q) break;const m=q.date.getTime();spans.push([Math.max(from,m-1.3*DAY),m+1.3*DAY]);t=m+20*DAY;}
+  }else spans.push([from,from+400*DAY]);
+  const cosA=Math.cos(g.alt*D2R);
+  const sep=t=>{const b=bodyPos(name,t,o);return Math.hypot(angDiff(b.az,g.az)*cosA,b.alt-g.alt);};
+  const all=spans.reduce((s,v)=>s+Math.max(0,v[1]-v[0]),0), STEP=20*60000, hits=[]; let doneMs=0, pause=performance.now();
+  for(const [a,b] of spans){
+    let p2=99,p1=99;
+    for(let t=a;t<=b;t+=STEP){
+      const d=sep(t);
+      if(p1<9&&p1<=p2&&p1<=d){         // closest approach between the neighbours: narrow it down
+        let lo=t-2*STEP, hi=t;
+        for(let i=0;i<22;i++){const m1=lo+(hi-lo)*0.382,m2=lo+(hi-lo)*0.618;if(sep(m1)<sep(m2)) hi=m2; else lo=m1;}
+        const at=(lo+hi)/2, e=sep(at); if(e<=NEAR&&at>=from&&(kind!=='moon'||Astronomy.Illumination('Moon',new Date(at)).phase_fraction>0.04)) hits.push({t:at,d:e});   // a new moon cannot be seen
+      }
+      p2=p1;p1=d;
+      if(performance.now()-pause>14){
+        $('fMsg').textContent='Suche läuft … '+Math.round((doneMs+t-a)/all*100)+' %';
+        await new Promise(q=>setTimeout(q,0)); if(id!==fJob) return; pause=performance.now();
+      }
+    }
+    doneMs+=Math.max(0,b-a);
+    if(kind==='full'&&hits.filter(h=>h.d<=HIT).length>=12) break;
+  }
+  if(id!==fJob) return;
+  const good=hits.filter(h=>h.d<=HIT), list=(good.length>=3?good:hits).slice(0,16), who=kind==='sun'?'Die Sonne':kind==='full'?'Der Vollmond':'Der Mond', years=kind==='full'?'5 Jahren':'13 Monaten';
+  if(!list.length){$('fMsg').textContent=who+' steht in den nächsten '+years+' nie an dieser Stelle. Wähle eine andere Stelle am Grat'+(kind==='full'?' oder „Jeder Mond“.':'.');return;}
+  const near=list.filter(h=>h.d>HIT).length;
+  $('fMsg').textContent=(good.length&&near?(good.length===1?'Ein genauer Termin':good.length+' genaue Termine')+', dazu '+near+' knapp daneben':good.length?(list.length===1?'Ein Termin':(list.length===16?'Die nächsten 16 Termine':list.length+' Termine')):'Kein genauer Treffer in den nächsten '+years+', aber knapp daneben')+'. Antippen zeigt das Bild.';
+  const df=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  for(const h of list){
+    const b=bodyPos(name,h.t,o), rate=(bodyPos(name,h.t+300000,o).alt-bodyPos(name,h.t-300000,o).alt)*6, dx=angDiff(b.az,g.az)*cosA, dy=b.alt-g.alt;
+    const way=Math.abs(rate)<2.5?'zieht fast waagrecht vorbei':rate>0?'aufsteigend':'absteigend';
+    const where=h.d<=0.13?'genau am Ziel':nf(h.d,1)+'° '+(Math.abs(dx)>Math.abs(dy)?(dx<0?'links':'rechts'):(dy>0?'über':'unter'))+(Math.abs(dx)>Math.abs(dy)?' davon':' dem Ziel');
+    let sub=way+', '+where+(clearance(b,profile?horizonAt:null)<=0?', ganz verdeckt':'');
+    if(name==='Moon'){const s=bodyPos('Sun',h.t,o).geo;sub+=' · '+Math.round(Astronomy.Illumination('Moon',new Date(h.t)).phase_fraction*100)+' % beleuchtet · '+(s>-0.8?'bei Tageslicht':s>-6?'helle Dämmerung':s>-12?'dunkle Dämmerung':'Nacht');}
+    const btn=el('button'), top=el('b'); btn.type='button'; btn.setAttribute('aria-pressed','false');
+    top.append(el('i',null,df.format(h.t)),el('i',null,hm(h.t,state.tz))); btn.append(top,el('span',null,sub));
+    btn.addEventListener('click',()=>{
+      for(const x of $('fList').querySelectorAll('button')) x.setAttribute('aria-pressed',String(x===btn));
+      stop(); state.t=h.t; refresh(); lookAt(b); updateLens(); requestDraw(); save();
+      const r=$('panoWrap').getBoundingClientRect(); if(r.top<0) window.scrollTo({top:scrollY+r.top-8,behavior:reduceMotion?'auto':'smooth'});
+    });
+    const li=el('li'); li.append(btn); $('fList').append(li);
+  }
+}
+function paintTarget(){
+  const s=project(target.az,target.alt), x=s[0], y=s[1]; if(x<-20||x>W+20) return;
+  pctx.save(); pctx.setLineDash([]); pctx.lineWidth=2; pctx.strokeStyle='rgba(8,13,26,.85)'; pctx.fillStyle='#ffab7e';
+  pctx.beginPath();pctx.moveTo(x,y+4);pctx.lineTo(x-7,y+17);pctx.lineTo(x+7,y+17);pctx.closePath();pctx.stroke();pctx.fill();
+  pctx.font='700 12px '+FACE;pctx.textAlign='center';pctx.lineWidth=3;pctx.strokeText('Ziel',x,y+30);pctx.fillText('Ziel',x,y+30);     // below the ridge, so it never covers the disc
+  pctx.restore();
 }
 function tilt(d){state.pitch=clamp(state.pitch+d,-45,pitchMax());requestDraw();save();}
 function panoEvents(){
@@ -1615,7 +1783,9 @@ function panoEvents(){
     pts.delete(e.pointerId); pinch=0;
     if(e.type==='pointerup'&&!pts.size){
       if(moved<8){
-        const r=pano.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, hit=day&&pickSky(x,y,e.pointerType==='mouse'?20:28);
+        const r=pano.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        if(day&&!$('finder').hidden){pickTarget(x,y);save();return;}
+        const hit=day&&pickSky(x,y,e.pointerType==='mouse'?20:28);
         if(hit) select(hit);                                    // night: name what was touched
         else if(selected&&fr&&fr.on) select(null);
         else{const u=unproject(x,y);if(u) state.yaw=norm360(u.az);requestDraw();}      // otherwise turn towards it
@@ -1633,6 +1803,7 @@ function panoEvents(){
     else if(e.key==='ArrowDown') tilt(-s);
     else if(e.key==='+'||e.key==='=') zoomBy(0.8);
     else if(e.key==='-') zoomBy(1.25);
+    else if(e.key==='Enter'&&day&&!$('finder').hidden) pickTarget(W/2,H*AIM);
     else if(e.key==='Enter'){const h=day&&pickSky(W/2,H*0.42,H*0.4);if(h) select(h);}
     else if(e.key==='Escape'&&selected) select(null);
     else return;
@@ -1761,7 +1932,7 @@ async function computeHorizonForPlace(){
   stop();
   const done=(prof)=>{
     if(id!==jobId) return;
-    profile=prof; profileKey=prof?key:'flat:'+key; gKey=''; day=null; progress(null); refresh(); updatePlaceInfo();
+    profile=prof; profileKey=prof?key:'flat:'+key; gKey=''; day=null; progress(null); clearTarget(); refresh(); updateLens(); updatePlaceInfo();
   };
   if(profileCache.has(key)){done(profileCache.get(key));return;}
   profile=null; profileKey='pending'; gKey=''; day=null; refresh(); updatePlaceInfo();
@@ -2022,6 +2193,12 @@ function bindUI(){
   $('dayPrev').addEventListener('click',()=>shiftDay(-1));
   $('dayNext').addEventListener('click',()=>shiftDay(1));
   $('nowBtn').addEventListener('click',()=>{stop();setTime(Date.now());});
+  for(const mm of LENSES) $('lens').add(new Option(mm+' mm',mm));
+  updateLens();
+  $('lens').addEventListener('change',e=>setLens(+e.target.value));
+  $('orient').addEventListener('click',()=>{const p=day?subject():null;state.portrait=!state.portrait;if(p) fitLens(p);});
+  $('findBtn').addEventListener('click',()=>openFinder($('finder').hidden)); $('findClose').addEventListener('click',()=>{openFinder(false);$('findBtn').focus();});
+  for(const b of $('fKinds').children) b.addEventListener('click',()=>{fKind=b.dataset.k;findDates();});
   $('playBtn').addEventListener('click',play);
   $('rewBtn').addEventListener('click',()=>wind(-1)); $('ffBtn').addEventListener('click',()=>wind(1));
   $('speed').addEventListener('change',e=>{state.speed=+e.target.value;save();});
@@ -2079,9 +2256,11 @@ async function start(saved){
   const fromHot=!!(saved&&saved.lat!==undefined);
   const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
   if(s&&ok(s.lat,-85,85)&&ok(s.lon,-180,180)){            // take over only what has the right type and range
-    const range={t:[-2208992400000,4133980800000],yaw:[-360,360],pitch:[-45,85],fov:[20,180],eye:[0,500],speed:[1,3600]};
+    const range={t:[-2208992400000,4133980800000],yaw:[-360,360],pitch:[-45,85],fov:[4,180],eye:[0,500],speed:[1,3600]};
     for(const k of Object.keys(state)) if(range[k]?ok(s[k],...range[k]):typeof s[k]===typeof state[k]) state[k]=s[k];
     if(![1,60,600,3600].includes(state.speed)) state.speed=600;
+    if(!LENSES.includes(state.lens)) state.lens=0;
+    if(!state.lens&&state.fov) state.fov=Math.max(20,state.fov);
     state.tzManual=!!s.tzManual;
   }
   const zones=[...new Set([Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',...ZONES])];

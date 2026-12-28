@@ -10,6 +10,8 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Auf- und Untergangszeiten über den Bergen, im Vergleich zum flachen Horizont
 - Dämmerung, blaue und goldene Stunde (nach Sonnenstand, ohne Berge)
 - Nachthimmel mit Sternen, Sternbildern, Milchstraße und Planeten, dazu die dunkle Zeit der Nacht und das galaktische Zentrum
+- Termin-Finder: Gipfel im Panorama antippen und sehen, wann Sonne oder Mond genau dort steht
+- Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Karte, Ortssuche und eigener Standort
 
 Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Für andere Orte lädt die App Geländekacheln aus dem Netz. Sind sie nicht erreichbar, steht das in der App, und die Zeiten gelten dann für einen flachen Horizont.
