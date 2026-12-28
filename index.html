@@ -105,18 +105,25 @@ th{font-weight:700;color:var(--muted)}
 #mapNote{left:8px;bottom:6px;background:rgba(8,13,26,.7);border-radius:6px;padding:1px 6px;font-size:.72rem;max-width:calc(100% - 16px)}
 #legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:8px 0}
 #legend i{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}
-#presets{display:flex;flex-wrap:wrap;gap:6px}
-#presets button{font-size:.9rem}
+#place{padding:4px 12px 8px}
+#quick{display:flex;gap:6px;overflow-x:auto;margin:0 -12px;padding:4px 12px;scrollbar-width:none}
+#quick::-webkit-scrollbar{display:none}
+#quick button{flex:none;font-size:.9rem;white-space:nowrap}
+#mapBtn,#geoBtn{color:var(--glow)}
+#mapBtn[aria-expanded=true]{border-color:var(--glow);background:#33314a}
+#mapPanel{padding-top:4px}
+#presets{display:flex;flex:none;gap:6px}
 #presets button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
-form.search{display:flex;gap:6px;margin:10px 0 4px}
+form.search{display:flex;gap:6px;margin:0 0 2px}
 form.search input{flex:1 1 0;min-width:0}
 #results2{list-style:none;padding:0;margin:4px 0}
 #results2 button{width:100%;text-align:left;margin-bottom:4px;padding:6px 10px;line-height:1.3}
 .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
 .fields label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--muted)}
 .fields input,.fields select{width:100%}
-#placeMsg{min-height:1.4em;color:var(--glow);font-size:.92rem;margin:4px 0}
-#placeInfo{color:var(--muted);font-size:.92rem}
+#placeMsg{color:var(--glow);font-size:.92rem;margin:4px 0}
+#placeMsg:empty,#results2:empty{display:none}
+#placeInfo{color:var(--muted);font-size:.92rem;margin:0 0 6px}
 footer{padding:18px 12px 40px;color:var(--muted);font-size:.86rem}
 footer p{max-width:70ch}
 @media (max-width:375px){#events button{padding:0 6px;font-size:.8rem}}
@@ -128,7 +135,10 @@ footer p{max-width:70ch}
  #skyToggles{display:flex;flex-wrap:wrap;column-gap:22px}
 }
 @media (min-width:900px){
- .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #quick{flex-wrap:wrap;overflow:visible}
+ #presets{display:contents}
+ #results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+ #results h2{grid-column:1/-1}
  #panoWrap{height:clamp(360px,58vh,600px)}
  #mapBox{height:420px}
 }
@@ -142,6 +152,41 @@ footer p{max-width:70ch}
  <button id="placeBtn" type="button" aria-label="Ort ändern">Ort wählen</button>
 </header>
 <main>
+ <section id="place" aria-label="Standort">
+  <form class="search" id="searchForm" autocomplete="off">
+   <input type="text" id="q" aria-label="Ort oder Koordinaten" placeholder="Ort oder 47.2686, 11.3933" enterkeyhint="search">
+   <button type="submit">Suchen</button>
+  </form>
+  <div id="placeMsg" role="status"></div>
+  <ul id="results2"></ul>
+  <div id="quick">
+   <button type="button" id="mapBtn" aria-expanded="false" aria-controls="mapPanel">Karte</button>
+   <button type="button" id="geoBtn" hidden>Mein Standort</button>
+   <div id="presets" role="group" aria-label="Vorgeschlagene Standorte"></div>
+  </div>
+  <div id="mapPanel" hidden>
+   <p id="placeInfo"></p>
+   <div id="mapBox">
+    <canvas id="map" tabindex="0" aria-label="Geländekarte. Antippen setzt den Standort. Pfeiltasten verschieben, Eingabetaste setzt den Standort in die Kartenmitte."></canvas>
+    <div class="ov" id="mapZoom">
+     <button type="button" id="mapIn" aria-label="Karte vergrößern">+</button>
+     <button type="button" id="mapOut" aria-label="Karte verkleinern">−</button>
+     <button type="button" id="mapHome" aria-label="Karte auf Standort zentrieren">◎</button>
+    </div>
+    <div class="ov" id="mapNote">Antippen setzt den Standort</div>
+   </div>
+   <div id="legend">
+    <span><i style="border-color:var(--sun)"></i>Sonnenaufgang</span>
+    <span><i style="border-color:var(--set)"></i>Sonnenuntergang</span>
+    <span><i style="border-color:var(--moon);border-top-style:dashed"></i>Mondaufgang</span>
+    <span><i style="border-color:var(--moonset);border-top-style:dotted"></i>Monduntergang</span>
+   </div>
+   <div class="fields">
+    <label>Augenhöhe über Boden (m)<input type="number" id="eye" min="0" max="500" step="0.5" value="2" inputmode="decimal"></label>
+    <label>Zeitzone des Ortes<select id="tz"></select></label>
+   </div>
+  </div>
+ </section>
  <section aria-label="Panorama und Zeit">
   <div id="panoWrap">
    <canvas id="pano" tabindex="0" role="img" aria-label="Panorama mit Berghorizont, Sonne, Mond und Sternhimmel. Pfeiltasten drehen und neigen den Blick, Plus und Minus zoomen. Nachts wählt Antippen oder die Eingabetaste einen Stern, einen Planeten oder ein Sternbild aus."></canvas>
@@ -215,37 +260,6 @@ footer p{max-width:70ch}
    <div id="moonCard" class="card"></div>
    <div id="nightCard" class="card"></div>
    <div class="card"><h3>Licht <span>nach Sonnenstand, ohne Berge</span></h3><table id="light"></table></div>
-  </section>
-  <section id="place" aria-labelledby="placeH">
-   <h2 id="placeH">Standort</h2>
-   <p id="placeInfo"></p>
-   <div id="mapBox">
-    <canvas id="map" tabindex="0" aria-label="Geländekarte. Antippen setzt den Standort. Pfeiltasten verschieben, Eingabetaste setzt den Standort in die Kartenmitte."></canvas>
-    <div class="ov" id="mapZoom">
-     <button type="button" id="mapIn" aria-label="Karte vergrößern">+</button>
-     <button type="button" id="mapOut" aria-label="Karte verkleinern">−</button>
-     <button type="button" id="mapHome" aria-label="Karte auf Standort zentrieren">◎</button>
-    </div>
-    <div class="ov" id="mapNote">Antippen setzt den Standort</div>
-   </div>
-   <div id="legend">
-    <span><i style="border-color:var(--sun)"></i>Sonnenaufgang</span>
-    <span><i style="border-color:var(--set)"></i>Sonnenuntergang</span>
-    <span><i style="border-color:var(--moon);border-top-style:dashed"></i>Mondaufgang</span>
-    <span><i style="border-color:var(--moonset);border-top-style:dotted"></i>Monduntergang</span>
-   </div>
-   <div id="presets" role="group" aria-label="Vorgeschlagene Standorte"></div>
-   <form class="search" id="searchForm" autocomplete="off">
-    <input type="text" id="q" aria-label="Ort oder Koordinaten" placeholder="Ort oder 47.2686, 11.3933" enterkeyhint="search">
-    <button type="submit">Suchen</button>
-   </form>
-   <div id="placeMsg" role="status"></div>
-   <ul id="results2"></ul>
-   <button type="button" id="geoBtn" hidden>Mein Standort</button>
-   <div class="fields">
-    <label>Augenhöhe über Boden (m)<input type="number" id="eye" min="0" max="500" step="0.5" value="2" inputmode="decimal"></label>
-    <label>Zeitzone des Ortes<select id="tz"></select></label>
-   </div>
   </section>
  </div>
 </main>
@@ -1761,6 +1775,9 @@ async function computeHorizonForPlace(){
   }
   done(prof);
 }
+function showMap(on){
+  $('mapPanel').hidden=!on; $('mapBtn').setAttribute('aria-expanded',String(on)); if(on) drawMap();
+}
 function warnPlace(t){$('placeMsg').textContent=t;}
 function updatePlaceInfo(){
   $('placeBtn').textContent=state.name;
@@ -1988,11 +2005,12 @@ function bindUI(){
   $('lookDown').addEventListener('click',()=>tilt(-state.fov/8));
   $('toSun').addEventListener('click',()=>{lookAt(bodyPos('Sun',state.t,day.o));requestDraw();save();});
   $('toMoon').addEventListener('click',()=>{lookAt(bodyPos('Moon',state.t,day.o));requestDraw();save();});
-  $('placeBtn').addEventListener('click',()=>$('place').scrollIntoView({behavior:reduceMotion?'auto':'smooth'}));
+  $('placeBtn').addEventListener('click',()=>{showMap(true);$('place').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});});
+  $('mapBtn').addEventListener('click',()=>showMap($('mapPanel').hidden));
   $('mapIn').addEventListener('click',()=>mapZoom(0.7));
   $('mapOut').addEventListener('click',()=>mapZoom(-0.7));
   $('mapHome').addEventListener('click',()=>{map.u=engine.mercU(state.lon);map.v=engine.mercV(state.lat);drawMap();});
-  $('searchForm').addEventListener('submit',e=>{e.preventDefault();search($('q').value);});
+  $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('q').blur();search($('q').value);});
   $('eye').addEventListener('change',e=>{
     const v=parseFloat(String(e.target.value).replace(',','.'));
     state.eye=isFinite(v)?clamp(v,0,500):2; e.target.value=state.eye; save(); computeHorizonForPlace();
