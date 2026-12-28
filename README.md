@@ -16,7 +16,7 @@ Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (
 
 ## Mit GitHub Pages veröffentlichen
 
-1. `index.html`, `README.md` und den Ordner `data` samt Inhalt ins Hauptverzeichnis des Repositorys hochladen. Datei- und Ordnernamen nicht ändern, auch nicht die Groß- und Kleinschreibung.
+1. `index.html`, `manifest.json`, `README.md` und die Ordner `data` und `icons` samt Inhalt ins Hauptverzeichnis des Repositorys hochladen. Datei- und Ordnernamen nicht ändern, auch nicht die Groß- und Kleinschreibung.
 2. Im Repository **Settings → Pages** öffnen, als Quelle **Deploy from a branch** wählen, dann den Branch (meist `main`) und den Ordner `/ (root)`, und speichern.
 3. Kurz warten, dann die Adresse oben öffnen.
 

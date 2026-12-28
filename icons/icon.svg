@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#0c1836"/><stop offset=".3" stop-color="#234a7d"/><stop offset=".5" stop-color="#8d8f9f"/><stop offset=".63" stop-color="#ffb27c"/><stop offset=".75" stop-color="#ffd9a0"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="318" cy="288" r="235" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/><stop offset=".38" stop-color="#ffc98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffab7e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+  <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7396"/><stop offset="1" stop-color="#4a5a86"/></linearGradient>
+  <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22345f"/><stop offset="1" stop-color="#0b1430"/></linearGradient>
+  <linearGradient id="rim" x1="70" y1="0" x2="512" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#ffd9a0" stop-opacity="0"/><stop offset=".38" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset=".56" stop-color="#fff6dc"/><stop offset=".74" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="cres"><rect width="512" height="512" fill="#000"/><circle cx="142" cy="128" r="50" fill="#fff"/><circle cx="121" cy="112" r="45" fill="#000"/></mask>
+ </defs>
+ <rect width="512" height="512" fill="url(#sky)"/>
+ <rect width="512" height="512" fill="url(#glow)"/>
+ <g fill="#fff"><circle cx="262" cy="82" r="5"/><circle cx="352" cy="124" r="3.6"/><circle cx="420" cy="70" r="4.6"/><circle cx="216" cy="158" r="3.2"/><circle cx="66" cy="208" r="3.4"/></g>
+ <circle cx="142" cy="128" r="50" fill="#f4f1e4" mask="url(#cres)"/>
+ <circle cx="318" cy="300" r="84" fill="url(#sun)"/>
+ <path fill="url(#far)" d="M0 352 L46 322 L84 338 L128 296 L160 322 L206 306 L262 352 L330 366 L384 346 L424 308 L446 322 L480 290 L512 312 V512 H0Z"/>
+ <path id="n" fill="url(#near)" d="M0 430 L58 384 L92 398 L176 286 L204 318 L226 306 L276 352 L306 334 L352 366 L394 342 L446 392 L476 378 L512 404 V512 H0Z"/>
+ <path fill="#0a1229" fill-opacity=".45" d="M176 286 L188 340 L168 384 L196 440 L172 512 H0 V430 L58 384 L92 398Z"/>
+ <path fill="none" stroke="url(#rim)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" d="M92 398 L176 286 L204 318 L226 306 L276 352 L306 334 L352 366 L394 342 L446 392 L476 378 L512 404"/>
+</svg>
