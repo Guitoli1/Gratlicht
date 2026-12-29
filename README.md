@@ -10,11 +10,13 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Auf- und Untergangszeiten über den Bergen, im Vergleich zum flachen Horizont
 - Dämmerung, blaue und goldene Stunde (nach Sonnenstand, ohne Berge)
 - Nachthimmel mit Sternen, Sternbildern, Milchstraße und Planeten, dazu die dunkle Zeit der Nacht und das galaktische Zentrum
-- Termin-Finder: Gipfel im Panorama antippen und sehen, wann Sonne oder Mond genau dort steht
+- Sonnenlicht und Schatten auf den Bergen, dazu das Alpenglühen: welche Gipfel zuerst und zuletzt Sonne haben
+- Termin-Finder: Gipfel im Panorama antippen und sehen, wann Sonne, Mond oder Milchstraße dort steht, mit Eintrag für den Kalender
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Gipfelnamen im Panorama
 - Wolkenvorhersage für Sonnenaufgang, Sonnenuntergang und Nacht (bis 16 Tage)
 - Favoriten, gespeichert nur im jeweiligen Browser
+- Offline-Modus: Einmal mit Empfang geöffnete Favoriten gehen auch ohne Netz
 - Schwenken: Das Panorama folgt der Bewegung des Handys
 - Karte, Ortssuche und eigener Standort
 
@@ -22,7 +24,7 @@ Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (
 
 ## Mit GitHub Pages veröffentlichen
 
-1. `index.html`, `manifest.json`, `README.md` und die Ordner `data` und `icons` samt Inhalt ins Hauptverzeichnis des Repositorys hochladen. Datei- und Ordnernamen nicht ändern, auch nicht die Groß- und Kleinschreibung.
+1. `index.html`, `sw.js`, `manifest.json`, `README.md` und die Ordner `data` und `icons` samt Inhalt ins Hauptverzeichnis des Repositorys hochladen. Datei- und Ordnernamen nicht ändern, auch nicht die Groß- und Kleinschreibung.
 2. Im Repository **Settings → Pages** öffnen, als Quelle **Deploy from a branch** wählen, dann den Branch (meist `main`) und den Ordner `/ (root)`, und speichern.
 3. Kurz warten, dann die Adresse oben öffnen.
 
@@ -30,14 +32,20 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, die Wolkenvorhersage von Open-Meteo und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort und die Einstellungen bleiben im Browser gespeichert.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, die Wolkenvorhersage von Open-Meteo und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
+
+## Ohne Empfang nutzen
+
+Öffne die App und jeden gewünschten Favoriten einmal mit Empfang. Unter der Favoritenleiste steht, welche Orte offline bereit sind. Gespeichert werden Gelände, Gipfelnamen und die letzte Wolkenvorhersage, grob 10 MB je Ort. Neben den Favoriten bleiben die sechs zuletzt geöffneten Orte erhalten.
+
+Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicherte Daten von Webseiten nach längerer Pause löschen, Safari tut das nach etwa einer Woche ohne Besuch. Auf dem iPhone hat die App auf dem Startbildschirm einen eigenen Speicher: Favoriten aus Safari erscheinen dort nicht, also erst ablegen, dann Favoriten merken.
 
 ## Genauigkeit
 
 - Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr.
 - Das mitgelieferte Höhenmodell hat etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Scharfe Grate sind leicht abgerundet, Hänge und Häuser näher als etwa 300 m nur grob erfasst. Dort hilft nur der Blick vor Ort.
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
-- Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken kennt die App nicht.
+- Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
 
 ## Quellen und Lizenzen
 

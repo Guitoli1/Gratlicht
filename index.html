@@ -53,6 +53,7 @@ a{color:var(--glow)}
 #busy[hidden]{display:none}
 #busy div{background:rgba(8,13,26,.88);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;max-width:320px}
 #busy progress{width:220px;max-width:100%;height:8px;accent-color:var(--glow)}
+#offNote{margin:2px 0 0;color:var(--muted);font-size:.86rem;line-height:1.35}
 #favs{display:flex;flex:none;gap:6px}
 #favs:empty{display:none}
 #favs button,#favBtn{display:flex;align-items:center;gap:6px}
@@ -76,16 +77,27 @@ a{color:var(--glow)}
 .fTop{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
 #fTarget{padding-top:4px;font-size:.95rem}
 #findClose{flex:0 0 44px;width:44px;padding:0;font-size:1.25rem;line-height:1}
-#fKinds{display:flex;gap:6px;margin-top:6px}
-#fKinds button{flex:1 1 0;min-width:0;padding:0 4px;font-size:.92rem}
+#fKinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:480px){#fKinds{grid-template-columns:1fr 1fr}}
+#fKinds button{min-width:0;padding:0 4px;font-size:.92rem}
 #fMsg{color:var(--muted);font-size:.9rem;margin-top:8px}
 #fMsg:empty,#fList:empty{display:none}
 #fList{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow-y:auto}
-#fList button{display:block;width:100%;text-align:left;padding:7px 10px;margin-bottom:5px;line-height:1.35}
+#fList li{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+#fList .go,.glow button{flex:1 1 0;min-width:0;text-align:left;padding:7px 10px;line-height:1.35}
 #fList button[aria-pressed=true]{border-color:var(--glow)}
-#fList b{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
-#fList i{font-style:normal}
-#fList span{color:var(--muted);font-size:.88rem}
+#fList b,.glow b{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#fList i,.glow i{font-style:normal}
+#fList .go span,.glow span{color:var(--muted);font-size:.88rem}
+.cal{flex:0 0 44px;padding:0;display:grid;place-items:center}
+.cal svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.calBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface2);border-radius:10px;padding:8px}
+.calBox label{color:var(--muted);font-size:.9rem}
+.calBox select{flex:1 1 120px;min-width:0}
+.calBox button,.calBox a{flex:1 1 130px;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:center;text-decoration:none;font-size:.92rem;background:var(--surface)}
+.calBox p{flex:1 1 100%;margin:0;color:var(--muted);font-size:.86rem}
+.glow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.glow button{display:block;width:100%}
 #timebar{padding:6px 12px 4px}
 #clockRow{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
 #clock{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -214,6 +226,7 @@ footer p{max-width:70ch}
    <button type="submit">Speichern</button>
    <button type="button" id="favDel" hidden>Löschen</button>
   </form>
+  <p id="offNote" hidden></p>
   <div id="mapPanel" hidden>
    <p id="placeInfo"></p>
    <div id="mapBox">
@@ -268,7 +281,7 @@ footer p{max-width:70ch}
   <div id="finder" hidden>
    <div class="fTop"><div id="fTarget" role="status"></div><button type="button" id="findClose" aria-label="Termin-Finder schließen">×</button></div>
    <div id="fKinds" role="group" aria-label="Was soll dort stehen?">
-    <button type="button" data-k="sun">Sonne</button><button type="button" data-k="full">Vollmond</button><button type="button" data-k="moon">Jeder Mond</button>
+    <button type="button" data-k="sun">Sonne</button><button type="button" data-k="full">Vollmond</button><button type="button" data-k="moon">Jeder Mond</button><button type="button" data-k="milky">Milchstraße</button>
    </div>
    <div id="fMsg" role="status"></div>
    <ul id="fList"></ul>
@@ -300,6 +313,7 @@ footer p{max-width:70ch}
    </div>
    <div class="row">
     <button type="button" id="nowBtn">Jetzt</button>
+    <button type="button" id="toGlow" disabled>Alpenglühen</button>
     <label class="check"><input type="checkbox" id="tPeaks"> Gipfelnamen</label>
     <label class="check"><input type="checkbox" id="big"> Sonne und Mond 4× größer zeigen</label>
    </div>
@@ -328,6 +342,7 @@ footer p{max-width:70ch}
    <h2 id="resH">Zeiten</h2>
    <div id="sunCard" class="card"></div>
    <div id="moonCard" class="card"></div>
+   <div id="glowCard" class="card"></div>
    <div id="nightCard" class="card"></div>
    <div id="cloudCard" class="card"></div>
    <div class="card"><h3>Licht <span>nach Sonnenstand, ohne Berge</span></h3><table id="light"></table></div>
@@ -335,7 +350,7 @@ footer p{max-width:70ch}
  </div>
 </main>
 <footer>
- <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken und Schlagschatten. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
+ <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken und Schlagschatten. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt). Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL), aufbereitet von <a href="https://github.com/Dazix/caelis-landmarks" target="_blank" rel="noopener">caelis-landmarks</a>.</p>
  <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim).</p>
 </footer>
@@ -347,6 +362,7 @@ footer p{max-width:70ch}
 /* ====================== Horizon engine (also runs inside a Worker) ====================== */
 function createEngine(){
   const RE=6371008.8, K=0.13, D2R=Math.PI/180, AZN=1800, DMAX=150000;
+  let peakH=-500;                               // highest ground in store
   const levels=new Map();                       // zoom (256px tiles) -> Map(blockKey -> Float32Array 256x256)
   const PREF={13:4000,12:12000,11:40000,10:60000,9:95000,8:1e9};
 
@@ -355,8 +371,9 @@ function createEngine(){
     const k=by*16384+bx, old=m.get(k);
     if(old){for(let i=0;i<65536;i++) if(data[i]===data[i]) old[i]=data[i];}
     else m.set(k,data);
+    for(let i=0;i<65536;i++) if(data[i]>peakH) peakH=data[i];
   }
-  function clear(){levels.clear();}
+  function clear(){levels.clear();sets.clear();peakH=-500;}
 
   // bilinear height at continuous world pixel coordinates of level z; NaN if unknown
   function sample(m,W,px,py){
@@ -451,7 +468,62 @@ function createEngine(){
     }
     return {step,result};
   }
-  return {addBlock,clear,heightAt,begin,sample,levels,mercU,mercV};
+  // ---- sunlight: rays from terrain points towards the sun, blocked by whatever ground rises above them
+  const sets=new Map(), CIRC=2*Math.PI*RE, CURV=(1-K)/(2*RE), SUN=0.27*D2R;
+  function plan(lat){
+    const L=[...levels.keys()].sort((a,b)=>a-b).map(z=>({m:levels.get(z),W:256*2**z,res:CIRC*Math.cos(lat*D2R)/(256*2**z)}));
+    if(!L.length) return null;
+    const dist=[], ord=[]; let d=30;
+    while(d<130000){
+      const step=Math.max(24,d*0.07), fit=L.filter(l=>l.res<=step*1.3).sort((a,b)=>b.res-a.res), rest=L.filter(l=>l.res>step*1.3).sort((a,b)=>a.res-b.res);
+      dist.push(d); ord.push([...fit,...rest]); d+=step;
+    }
+    return {L,dist,ord};
+  }
+  // u, v: Mercator position 0..1 of each point. The ground height is looked up here, a little above it the ray starts.
+  function points(name,lat,lon,u,v){
+    const P=plan(lat); if(!P){sets.delete(name);return false;}
+    const n=u.length, h=new Float32Array(n), first=new Uint8Array(n), fine=[...P.L].reverse();
+    for(let i=0;i<n;i++){
+      let q=0, x=NaN; for(;q<fine.length;q++){x=sample(fine[q].m,fine[q].W,u[i]*fine[q].W,v[i]*fine[q].W);if(x===x) break;}
+      if(!(x===x)){h[i]=NaN;continue;}
+      const res=fine[q].res; h[i]=x+2+res*0.03; let f=0; while(f<P.dist.length-1&&P.dist[f]<res*1.4) f++; first[i]=f;
+    }
+    sets.set(name,{n,u,v,h,first,P,lat,lon,u0:mercU(lon),v0:mercV(lat),k0:CIRC*Math.cos(lat*D2R)}); return true;
+  }
+  function scene(name,lat,lon,prof){   // every terrain record of a panorama
+    const n=prof.segOff[prof.n], u=new Float64Array(n), v=new Float64Array(n), sp=Math.sin(lat*D2R), cp=Math.cos(lat*D2R), lam=lon*D2R;
+    for(let az=0;az<prof.n;az++){
+      const A=az*360/prof.n*D2R, ca=Math.cos(A), sa=Math.sin(A);
+      for(let o=prof.segOff[az];o<prof.segOff[az+1];o++){
+        const d=prof.seg[o*4+1]/RE, sd=Math.sin(d), cd=Math.cos(d), s2=sp*cd+cp*sd*ca;
+        u[o]=mercU((lam+Math.atan2(sa*sd*cp,cd-sp*s2))/D2R); v[o]=mercV(Math.asin(s2)/D2R);
+      }
+    }
+    return points(name,lat,lon,u,v);
+  }
+  // share of the sun's disc (0..255) that points from..to see; az and alt belong to the place itself
+  function light(name,az,alt,from,to,out){
+    const S=sets.get(name); if(!S) return null;
+    const {u,v,h,first,P,u0,v0,k0}=S, {dist,ord}=P, N=dist.length, sa=Math.sin(az*D2R), ca=Math.cos(az*D2R), bend=Math.sin(S.lat*D2R)*360;
+    if(!out) out=new Uint8Array(to-from);
+    for(let i=from;i<to;i++){
+      const hi=h[i]; if(!(hi===hi)){out[i-from]=255;continue;}
+      const al=(alt+((u[i]-u0)*k0*sa+(v0-v[i])*k0*ca)/111195)*D2R, lo=Math.tan(al-SUN), top=Math.tan(al+SUN);     // the sun stands higher for places further towards it
+      let best=Math.max(lo,-2*Math.sqrt(Math.max(0,hi)*CURV));      // sea level horizon
+      if(best<top){
+        const A=(az+(u[i]-u0)*bend)*D2R, kk=1/(CIRC/Math.cosh(Math.PI*(1-2*v[i]))), du=Math.sin(A)*kk, dv=-Math.cos(A)*kk;
+        for(let q=first[i];q<N;q++){
+          const t=dist[q], c=t*CURV; if((peakH-hi)/t-c<best) break;
+          let H=NaN; const O=ord[q]; for(let j=0;j<O.length;j++){const l=O[j]; H=sample(l.m,l.W,(u[i]+du*t)*l.W,(v[i]+dv*t)*l.W); if(H===H) break;}
+          const a=(H-hi)/t-c; if(a>best){best=a;if(a>=top) break;}
+        }
+      }
+      out[i-from]=Math.round(Math.max(0,Math.min(1,(top-best)/(top-lo)))*255);
+    }
+    return out;
+  }
+  return {addBlock,clear,heightAt,begin,sample,levels,mercU,mercV,points,scene,light,set:name=>sets.get(name)};
 }
 
 /* ====================== PNG + data ====================== */
@@ -486,9 +558,9 @@ async function decodeViaCanvas(buf){
   const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(bmp,0,0);
   return {w:c.width,h:c.height,ch:4,data:x.getImageData(0,0,c.width,c.height).data};
 }
-async function fetchBuf(url,ms){
+async function fetchBuf(url,ms,opt){
   const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms||20000);
-  try{const r=await fetch(url,{signal:ctl.signal}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.arrayBuffer();}
+  try{const r=await fetch(url,Object.assign({signal:ctl.signal},opt)); if(!r.ok) throw new Error('HTTP '+r.status); return await r.arrayBuffer();}
   finally{clearTimeout(t);}
 }
 function rectToBlocks(z,x0,y0,w,h,vals,emit){
@@ -512,7 +584,7 @@ const PRESETS=[
   ['Hall in Tirol',47.2815,11.5065],['Seefeld in Tirol',47.3297,11.1870],['Pertisau am Achensee',47.4389,11.7010],
   ['Schwaz',47.3450,11.7070],['Steinach am Brenner',47.0900,11.4660],['Garmisch-Partenkirchen',47.4920,11.0960],['Tegernsee',47.7120,11.7570]];
 const ZONES=['Europe/Vienna','Europe/Berlin','Europe/Zurich','Europe/Rome','Europe/Paris','Europe/London','Europe/Lisbon','Europe/Madrid','Europe/Oslo','Europe/Helsinki','Europe/Athens','Europe/Istanbul','Atlantic/Reykjavik','Atlantic/Canary','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','America/Argentina/Buenos_Aires','America/Santiago','Africa/Casablanca','Africa/Cairo','Africa/Nairobi','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Kathmandu','Asia/Bangkok','Asia/Shanghai','Asia/Tokyo','Australia/Perth','Australia/Sydney','Pacific/Auckland','Pacific/Honolulu','UTC'];
-let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true,lens:0,portrait:false,peaks:true};
+let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true,lens:0,portrait:false,peaks:true,remind:1440};
 let world=false, profile=null, profileKey='', day=null, playing=false, jobId=0, worker=null, meta=null;
 const engine=createEngine();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1287,11 +1359,11 @@ function buildGBuffer(){
   gKey=key;
   if(!gbuf||gbuf.w!==w||gbuf.h!==h){
     terC.width=w;terC.height=h;terKey='';
-    gbuf={w,h,code:new Uint16Array(w*h),a:new Uint8Array(w*h),img:terX.createImageData(w,h)};
+    gbuf={w,h,code:new Uint16Array(w*h),a:new Uint8Array(w*h),rec:new Uint32Array(w*h),img:terX.createImageData(w,h)};
   }
-  const {code,a}=gbuf; a.fill(0);
+  const {code,a,rec:ri}=gbuf; a.fill(0);
   if(!profile) return;
-  if(P.cone){buildCone(w,h,code,a);return;}
+  if(P.cone){buildCone(w,h,code,a,ri);return;}
   const s=profile.seg,off=profile.segOff,n=profile.n,k=ppd()*dpr,y0=H*BASE*dpr+state.pitch*k,lf=(DN-1)/Math.log(2500);
   for(let x=0;x<w;x++){
     const az=norm360(state.yaw+(x+0.5-w/2)/k), f=az*n/360, i=Math.floor(f)%n, j=(i+1)%n, fr=f-Math.floor(f);
@@ -1307,15 +1379,15 @@ function buildGBuffer(){
       const yTop=Math.max(0,Math.ceil(top));
       if(yTop<cur){
         const edge=(q<to-1&&s[o+5]>d*1.18+250)?Math.round(dpr):0;
-        for(let y=yTop,p=yTop*w+x;y<cur;y++,p+=w){code[p]=(y-yTop<edge)?c|0x4000:c;a[p]=255;}
+        for(let y=yTop,p=yTop*w+x;y<cur;y++,p+=w){code[p]=(y-yTop<edge)?c|0x4000:c;a[p]=255;ri[p]=q;}
         cur=yTop;
       }
     }
     const py=Math.ceil(sky)-1;           // anti-aliased skyline pixel
-    if(to>from&&py>=0&&py<h){const p=py*w+x;code[p]=last;a[p]=Math.round(clamp(Math.ceil(sky)-sky,0,1)*255);}
+    if(to>from&&py>=0&&py<h){const p=py*w+x;code[p]=last;ri[p]=to-1;a[p]=Math.round(clamp(Math.ceil(sky)-sky,0,1)*255);}
   }
 }
-function buildCone(w,h,code,a){           // the same terrain records, looked up pixel by pixel
+function buildCone(w,h,code,a,ri){           // the same terrain records, looked up pixel by pixel
   const s=profile.seg,off=profile.segOff,n=profile.n,lf=(DN-1)/Math.log(2500),kk=P.kR*dpr,px=kk*D2R,ax=P.ax*dpr,ay=P.ay*dpr;
   if(profile.top===undefined){let m=-90;for(const v of profile.maxAng) if(v>m) m=v;profile.top=m;}
   const near=(P.g-(profile.top+0.1)*D2R)*kk, r0=near>0?near*near:0;
@@ -1328,7 +1400,7 @@ function buildCone(w,h,code,a){           // the same terrain records, looked up
       const f=az*n/360, i=Math.floor(f)%n, rec=f-Math.floor(f)<0.5?i:(i+1)%n, to=off[rec+1]; let q=off[rec]; if(q===to) continue;
       while(q<to-1&&s[q*4]<alt) q++;
       const o=q*4, d=s[o+1], edge=q<to-1&&s[o+5]>d*1.18+250&&(s[o]-alt)*px<dpr;
-      code[p]=(clamp(Math.round(Math.log(d/60)*lf),0,DN-1)<<8)|(d<150?7*15+7:gEnc(s[o+2])*15+gEnc(s[o+3]))|(edge?0x4000:0);
+      code[p]=(clamp(Math.round(Math.log(d/60)*lf),0,DN-1)<<8)|(d<150?7*15+7:gEnc(s[o+2])*15+gEnc(s[o+3]))|(edge?0x4000:0); ri[p]=q;
       a[p]=cov<1?Math.round(cov*255):255;
     }
   }
@@ -1336,23 +1408,63 @@ function buildCone(w,h,code,a){           // the same terrain records, looked up
 let lut=null, lutKey='', terKey='';       // the light only changes with time and place, not while turning the view
 function lightTerrain(sun,moon,moonFrac,sky){
   const lk=[state.t,day.key,state.sky].join('|');
-  if(lk!==lutKey){lutKey=lk;lut=terrainLight(sun,moon,moonFrac,sky);}
-  if(terKey===gKey+lk) return; terKey=gKey+lk;
-  const {code,a,img,w,h}=gbuf, out=img.data;
+  wantLight(sun);
+  const cast=lit.key===profileKey&&lit.ready?lit.arr:null;
+  if(lk+!!cast!==lutKey){lutKey=lk+!!cast;lut=terrainLight(sun,moon,moonFrac,sky,!!cast);}
+  const now=gKey+lk+(cast?lit.ver:''); if(terKey===now) return; terKey=now;
+  const {code,a,rec,img,w,h}=gbuf, out=img.data, {base,sunny}=lut;
   for(let p=0,n=w*h;p<n;p++){
     const al=a[p]; if(!al){out[p*4+3]=0;continue;}
-    const c=code[p], q=((((c>>14)&1)*DN+((c>>8)&63))*225+(c&255))*3;
-    out[p*4]=lut[q];out[p*4+1]=lut[q+1];out[p*4+2]=lut[q+2];out[p*4+3]=al;
+    const c=code[p], q=((((c>>14)&1)*DN+((c>>8)&63))*225+(c&255))*3, f=cast?cast[rec[p]]/255:1;
+    out[p*4]=base[q]+f*sunny[q];out[p*4+1]=base[q+1]+f*sunny[q+1];out[p*4+2]=base[q+2]+f*sunny[q+2];out[p*4+3]=al;
   }
   terX.putImageData(img,0,0);
 }
-function terrainLight(sun,moon,moonFrac,sky){
-  const lut=new Uint8ClampedArray(DN*2*225*3);
+/* Which slopes the sun reaches is worked out in the worker for the part of the panorama in view. */
+let lit={key:'',ready:false,arr:null,ver:0,done:null}, lightBusy=0, lightSeq=0, lightScene='';
+function wantLight(sun){
+  if(!profile||sun.geo<-4.6) return;                      // no terrain in reach sees the sun
+  if(lit.key!==profileKey) lit={key:profileKey,ready:false,arr:new Uint8Array(profile.segOff[profile.n]),ver:0,done:null};
+  const n=profile.n, half=Math.min(180,(P.cone?Math.max(state.fov,120):state.fov)*0.5+2), d=lit.done;
+  if(d&&d.t===state.t&&(d.half>=180||Math.abs(angDiff(state.yaw,d.yaw))+half<=d.half)) return;
+  if(lightBusy) return;                                    // the answer triggers a new drawing, which asks again
+  const wide=playing?half:Math.min(180,half*1.5), job={id:++lightSeq,key:profileKey,t:state.t,yaw:state.yaw,half:wide,rays:[],left:0};
+  const a=Math.floor((state.yaw-wide)*n/360), b=wide>=180?a+n:Math.ceil((state.yaw+wide)*n/360)+1;
+  for(let i=a;i<b;){const m=((i%n)+n)%n, len=Math.min(n-m,b-i); job.rays.push([m,m+len]); i+=len;}
+  lightBusy=job.id; runLight(job,sun).catch(()=>{if(lightBusy===job.id) lightBusy=0;});
+}
+let lightJob=null;
+async function runLight(job,sun){
+  const prof=profile; if(!await terrainFor(prof)||job.key!==profileKey){lightBusy=0;return;}
+  const off=prof.segOff; lightJob=job; job.left=job.rays.length;
+  if(worker){
+    if(lightScene!==job.key+workerBlocks){lightScene=job.key+workerBlocks;worker.postMessage({type:'scene',lat:state.lat,lon:state.lon,prof:{n:prof.n,seg:prof.seg,segOff:prof.segOff}});}
+    for(const [f,t] of job.rays) worker.postMessage({type:'light',light:job.id,az:sun.az,alt:sun.alt,from:off[f],to:off[t]});
+    return;
+  }
+  if(playing){lightBusy=0;return;}                         // without a worker only while the clock stands still
+  if(lightScene!==job.key+engineSet){lightScene=job.key+engineSet;engine.scene('view',state.lat,state.lon,prof);}
+  for(const [f,t] of job.rays) for(let i=off[f];i<off[t];i+=3000){
+    const out=engine.light('view',sun.az,sun.alt,i,Math.min(off[t],i+3000)); await new Promise(q=>setTimeout(q,0));
+    if(job.key!==profileKey||!out){lightBusy=0;return;} lit.arr.set(out,i);
+  }
+  lightEnd(job);
+}
+function lightDone(m){
+  const job=lightJob; if(!job||m.light!==job.id) return;
+  if(!m.out||job.key!==profileKey){lightBusy=0;lightScene='';return;}
+  lit.arr.set(m.out,m.from); if(--job.left<=0) lightEnd(job);
+}
+function lightEnd(job){lightBusy=0;lightJob=null;lit.done={t:job.t,yaw:job.yaw,half:job.half};lit.ready=true;lit.ver++;requestDraw();}
+function terrainLight(sun,moon,moonFrac,sky,cast){         // base: sky light, moon and haze; sunny: what direct sun adds
+  const base=new Float32Array(DN*2*225*3), sunny=new Float32Array(DN*2*225*3);
   const alt=sun.alt, daylight=smooth(alt,-9,12);
   const sdir=[Math.sin(sun.az*D2R)*Math.cos(sun.alt*D2R),Math.cos(sun.az*D2R)*Math.cos(sun.alt*D2R),Math.sin(Math.max(sun.alt,1)*D2R)];
   const mdir=[Math.sin(moon.az*D2R)*Math.cos(moon.alt*D2R),Math.cos(moon.az*D2R)*Math.cos(moon.alt*D2R),Math.sin(Math.max(moon.alt,1)*D2R)];
-  const sunCol=mix([255,132,92],[255,240,220],smooth(alt,1,18));
-  const direct=smooth(alt,-3.5,3)*0.95;
+  let sunCol=mix([255,132,92],[255,240,220],smooth(alt,1,18));
+  // with real shadows the light on a slope can be as strong as it is: low sun glows on whatever it still reaches
+  const direct=cast?smooth(alt,-2.4,0.2)*(0.44+0.86*(1-smooth(alt,0.5,14))):smooth(alt,-3.5,3)*0.95*0.40;
+  if(cast){const g=1-smooth(alt,-1,5);sunCol=mix(sunCol,[255,112,80],g*0.75);}
   const moonK=smooth(moon.alt,-1,8)*moonFrac*(1-smooth(alt,-10,-2))*0.34;
   const amb=mix([8,11,20],mix([52,66,100],[70,86,108],smooth(alt,0,20)),daylight);
   const haze=mix(sky.hor,sky.mid,0.35).map(v=>v*0.94);
@@ -1361,15 +1473,14 @@ function terrainLight(sun,moon,moonFrac,sky){
     for(let gx=0;gx<15;gx++) for(let gy=0;gy<15;gy++){
       let nx=-gDec(gx),ny=-gDec(gy),nz=1; const l=Math.hypot(nx,ny,nz); nx/=l;ny/=l;nz/=l;
       const ls=Math.max(0,nx*sdir[0]+ny*sdir[1]+nz*sdir[2]), lm=Math.max(0,nx*mdir[0]+ny*mdir[1]+nz*mdir[2]);
-      const base=[0,1,2].map(c=>amb[c]*(0.62+0.38*nz)+sunCol[c]*ls*direct*0.40+[120,150,215][c]*lm*moonK);
-      const col=mix(base,haze,hz);
+      const col=[0,1,2].map(c=>(amb[c]*(0.62+0.38*nz)+[120,150,215][c]*lm*moonK)*(1-hz)+haze[c]*hz), dir=ls*direct*(1-hz*(cast?0.8:1));
       for(let e=0;e<2;e++){
         const p=((e*DN+dc)*225+gx*15+gy)*3, m=(e?0.76:1)*(0.55+0.45*smooth(d,60,900));
-        lut[p]=col[0]*m;lut[p+1]=col[1]*m;lut[p+2]=col[2]*m;
+        for(let c=0;c<3;c++){base[p+c]=col[c]*m;sunny[p+c]=sunCol[c]*dir*m;}
       }
     }
   }
-  return lut;
+  return {base,sunny};
 }
 function siteSky(sky,sunAlt){             // a town lights up the haze at night, high mountains have a darker horizon
   const w=1-smooth(sunAlt,-14,-6); if(w<=0||state.sky==='land'||!SITES[state.sky]) return sky;
@@ -1597,7 +1708,7 @@ function refresh(){                // recompute whatever depends on place / day
   sl.setAttribute('aria-valuetext',hm(state.t,state.tz)+' Uhr');
   if(document.activeElement!==$('date')) $('date').value=day.ds;
   if(profileKey!=='pending') renderWeather();
-  requestDraw();
+  wantGlow(); requestDraw();
 }
 function setTime(t){state.t=t;refresh();save();}
 function setDate(ds){
@@ -1723,21 +1834,22 @@ const pad3=n=>String(n).padStart(3,'0');
 async function loadPeaks(){
   const id=++peakJob, {lat,lon}=state; let list=[];
   peakData=[]; peakSet++;
-  if(world){
+  if(live()){
+    const names=[]; let miss=0;
     const dy=PEAK_KM/111, dx=dy/Math.max(0.2,Math.cos(lat*D2R)), jobs=[];
     for(let a=Math.floor(lat-dy);a<=Math.floor(lat+dy);a++) for(let b=Math.floor(lon-dx);b<=Math.floor(lon+dx);b++){
       const e=((b+540)%360)-180, n=(a<0?'S':'N')+pad(Math.abs(a)), key=n+'/'+n+(e<0?'W':'E')+pad3(Math.abs(e));
-      if(!peakTiles.has(key)){if(peakTiles.size>60) peakTiles.clear(); peakTiles.set(key,fetchBuf(PEAK_URL+key+'.peaks',20000).then(readPeakTile).catch(()=>{peakTiles.delete(key);return [];}));}
-      jobs.push(peakTiles.get(key));
+      if(!peakTiles.has(key)){if(peakTiles.size>60) peakTiles.clear(); peakTiles.set(key,kept(PEAK_URL+key+'.peaks',20000,true).then(readPeakTile).catch(e=>{peakTiles.delete(key);if(!/404/.test(e.message)) miss++;return [];}));}
+      names.push(key); jobs.push(peakTiles.get(key));
     }
-    list=(await Promise.all(jobs)).flat();
+    list=(await Promise.all(jobs)).flat(); if(world&&!miss) noteOffline(lat,lon,{names});
   }
   if(!list.length&&lat>46.9&&lat<48.1&&lon>10.9&&lon<12.1){
     if(!peakBundle) peakBundle=fetchBuf('data/peaks.json',30000).then(b=>JSON.parse(new TextDecoder().decode(b)).peaks).catch(()=>{peakBundle=null;return [];});
     list=await peakBundle;
   }
   if(id!==peakJob) return;
-  peakData=list; peakSet++; requestDraw();
+  peakData=list; peakSet++; requestDraw(); wantGlow();
 }
 function findVisiblePeaks(){           // which summits show in the computed panorama, and exactly where on the drawn terrain
   const key=profileKey+'|'+peakSet; if(key===visKey) return; visKey=key; visPeaks=[];
@@ -1759,6 +1871,7 @@ function findVisiblePeaks(){           // which summits show in the computed pan
   }
   visPeaks.sort((a,b)=>b.score-a.score);
 }
+const peakShort=n=>n.split(/ [-–\/] /)[0];
 const PEAK_FONT='700 12px '+FACE;
 function layoutPeaks(){                // decided before the stars, so that star names can keep clear
   peakLabels=[]; if(!state.peaks) return; findVisiblePeaks(); if(!visPeaks.length) return;
@@ -1766,7 +1879,7 @@ function layoutPeaks(){                // decided before the stars, so that star
   for(const v of visPeaks){
     if(peakLabels.length>=most) break;
     const p=project(v.az,v.alt), x=p[0], y=p[1]; if(x<4||x>W-4||y<20||y>H-30) continue;
-    const short=v.name.split(/ [-–\/] /)[0], text=tall?short+' '+nf(v.h):short, w=textWidth(PEAK_FONT,text), left=clamp(x-w/2,4,W-4-w);
+    const short=peakShort(v.name), text=tall?short+' '+nf(v.h):short, w=textWidth(PEAK_FONT,text), left=clamp(x-w/2,4,W-4-w);
     for(let l=0;l<4;l++){
       const base=y-15-l*16, b=[left-3,base-11,left+w+3,base+4]; if(b[1]<4) break;
       if(boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])||boxes.some(o=>x>o[0]-2&&x<o[2]+2&&o[1]<y&&o[3]>base)) continue;
@@ -1782,6 +1895,78 @@ function paintPeaks(dark){
   pctx.lineWidth=3; pctx.lineJoin='round'; pctx.strokeStyle='rgba(8,13,26,.72)'; pctx.fillStyle='#f3f1ea';
   for(const q of peakLabels){pctx.strokeText(q.text,q.left,q.base);pctx.fillText(q.text,q.left,q.base);}
   pctx.restore();
+}
+
+/* ====================== Alpenglow: first and last sun on the visible faces of the named summits ====================== */
+let glow={key:'',am:null,pm:null}, glowJob=0;
+const glowColor=a=>a<1.5?'tiefrotes Licht':a<4?'warmes, tiefes Licht':a<8?'goldenes Licht':'helles Licht';
+function wantGlow(){
+  if(!day||profileKey==='pending') return; if(profile&&peakData.length) findVisiblePeaks();
+  const key=[day.key,visKey].join('|'); if(key===glow.key) return;
+  glow={key,am:null,pm:null}; renderGlow(); const id=++glowJob; setTimeout(()=>computeGlow(id,key),120);
+}
+async function computeGlow(id,key){
+  const prof=profile, D=day; if(id!==glowJob) return;
+  if(!prof||!visPeaks.length||!await terrainFor(prof)||id!==glowJob){if(id===glowJob&&prof&&visPeaks.length){glow.fail=true;renderGlow();}return;}
+  // sample points: the upper part of each summit as it shows from here
+  const n=prof.n, s=prof.seg, off=prof.segOff, faces=[], us=[], vs=[], norm=[], sp=Math.sin(state.lat*D2R), cp=Math.cos(state.lat*D2R), lam=state.lon*D2R;
+  for(const v of visPeaks){
+    if(faces.length>=40) break; if(v.d<900) continue;
+    const w=clamp(Math.atan(260/v.d)/D2R,0.2,4), deep=clamp(Math.atan(300/v.d)/D2R,0.15,5), from=us.length, c=Math.round(v.az*n/360), m=Math.max(1,Math.round(w*n/360)), step=Math.max(1,Math.floor(m/4));
+    for(let i=c-m;i<=c+m;i+=step){
+      const k=((i%n)+n)%n; let cnt=0;
+      for(let o=off[k+1]-1;o>=off[k]&&cnt<4;o--){
+        const a=s[o*4], d=s[o*4+1]; if(Math.abs(d-v.d)>Math.max(450,v.d*0.12)||a>v.alt+0.05||a<v.alt-deep) continue; cnt++;
+        const A=k*360/n*D2R, q=d/6371008.8, sd=Math.sin(q), cd=Math.cos(q), s2=sp*cd+cp*sd*Math.cos(A);
+        us.push(engine.mercU((lam+Math.atan2(Math.sin(A)*sd*cp,cd-sp*s2))/D2R)); vs.push(engine.mercV(Math.asin(s2)/D2R));
+        const gx=s[o*4+2], gy=s[o*4+3], l=Math.hypot(gx,gy,1); norm.push([-gx/l,-gy/l,1/l]);
+      }
+    }
+    if(us.length-from>=2) faces.push({v,from,to:us.length}); else {us.length=vs.length=norm.length=from;}
+  }
+  if(!faces.length||!engine.points('glow',state.lat,state.lon,new Float64Array(us),new Float64Array(vs))){if(id===glowJob){glow.am=glow.pm=[];renderGlow();}return;}
+  const S=D.sunS, N=us.length, buf=new Uint8Array(N), noon=S.reduce((m,p,i)=>p.alt>S[m].alt?i:m,0), used=S.map((p,i)=>p.alt>-3.2&&p.alt<16?i:-1).filter(i=>i>=0);
+  const share=(f,p)=>{const sa=Math.sin(p.az*D2R)*Math.cos(p.alt*D2R), ca=Math.cos(p.az*D2R)*Math.cos(p.alt*D2R), z=Math.sin(p.alt*D2R); let v=0; for(let i=f.from;i<f.to;i++) if(norm[i][0]*sa+norm[i][1]*ca+norm[i][2]*z>0.06) v+=buf[i]; return v/255/(f.to-f.from);};
+  const sweep=order=>{                  // walks from the night into the day and notes when each face first gets sun
+    const out=[], open=new Set(faces);
+    for(const i of order){
+      if(!open.size) break; const p=S[i]; engine.light('glow',p.az,p.alt,0,N,buf);
+      for(const f of [...open]) if(share(f,p)>=0.25){open.delete(f);out.push({v:f.v,t:p.t,alt:p.alt+f.v.d/111195*Math.cos((p.az-f.v.az)*D2R)});}
+    }
+    return out;
+  };
+  const am=sweep(used.filter(i=>i<=noon)); await new Promise(q=>setTimeout(q,0)); if(id!==glowJob) return;
+  const pm=sweep(used.filter(i=>i>=noon).reverse()); if(id!==glowJob) return;
+  const low=l=>l.filter(x=>x.alt<6); glow.am=low(am); glow.pm=low(pm); renderGlow();
+}
+function glowJump(e,evening){
+  stop(); state.t=Math.round((e.t+(evening?-600000:600000))/60000)*60000; lookAt({az:e.v.az,alt:e.v.alt}); refresh(); updateLens(); save();
+  const q=$('panoWrap').getBoundingClientRect(); if(q.top<0||q.bottom>innerHeight) window.scrollTo({top:scrollY+q.top-8,behavior:reduceMotion?'auto':'smooth'});
+}
+function nextGlow(){                   // the next one of the chosen day: evening if the morning is over
+  const list=[...(glow.am||[]).slice(0,1).map(e=>[e,false]),...(glow.pm||[]).slice(0,1).map(e=>[e,true])]; if(!list.length) return null;
+  return list.find(([e])=>e.t>state.t+300000)||list[0];
+}
+function renderGlow(){
+  const card=$('glowCard'); card.textContent=''; const h=el('h3',null,'Alpenglühen '); h.append(el('span',null,'tiefes Licht auf den Gipfeln')); card.append(h);
+  $('toGlow').disabled=!nextGlow();
+  const say=t=>{const e=el('div','ev');e.append(el('div','sub',t));card.append(e);};
+  if(profileKey==='pending') return say('Wird berechnet …');
+  if(!profile) return say('Dafür braucht die App Geländedaten für diesen Ort.');
+  if(glow.fail) return say('Die Geländedaten dafür sind gerade nicht erreichbar.');
+  if(!glow.am) return say(visPeaks.length?'Wird berechnet …':'Für diesen Ort sind keine benannten Gipfel zu sehen.');
+  const part=(title,list,evening)=>{
+    if(!list.length) return; const e=el('div','ev'); e.append(el('div','sub',title)); const ul=el('ul','glow');
+    for(const x of list.slice(0,5)){
+      const li=el('li'), b=el('button'), top=el('b'); b.type='button';
+      top.append(el('i',null,peakShort(x.v.name)),el('i',null,hm(x.t,state.tz))); b.append(top,el('span',null,compass(x.v.az)+', '+nf(x.v.d/1000,x.v.d<10000?1:0)+' km · '+glowColor(x.alt)));
+      b.addEventListener('click',()=>glowJump(x,evening)); li.append(b); ul.append(li);
+    }
+    e.append(ul); card.append(e);
+  };
+  part('Morgens, zuerst in der Sonne',glow.am,false); part('Abends, zuletzt in der Sonne',glow.pm,true);
+  if(!glow.am.length&&!glow.pm.length) say('An diesem Tag trifft tiefes Sonnenlicht keine Gipfelseite, die du von hier siehst.');
+  else say('Gilt für die Seite, die du siehst, bei freier Sicht zur Sonne. Wolken am Horizont können das Glühen verhindern.');
 }
 
 /* ====================== Phone as a window ====================== */
@@ -1836,7 +2021,7 @@ function clearTarget(){target=null;fJob++;if(!$('finder').hidden) showTarget();}
 function showTarget(){
   $('fList').textContent=''; $('fMsg').textContent='';
   for(const b of $('fKinds').children) b.setAttribute('aria-pressed',String(b.dataset.k===fKind));
-  if(!target){$('fTarget').textContent='Tippe im Panorama auf einen Gipfel oder eine Stelle am Grat. Dann siehst du, wann Sonne oder Mond genau dort steht.';return;}
+  if(!target){$('fTarget').textContent='Tippe im Panorama auf einen Gipfel oder eine Stelle am Grat. Dann siehst du, wann Sonne, Mond oder Milchstraße dort steht.';return;}
   let t='Ziel: '+(target.summit?'Gipfel im ':'Grat im ')+compass(target.az)+', '+nf(target.az,1)+'°';
   if(target.peak){t='Ziel: '+target.peak.name+', '+nf(target.peak.h)+' m, '+nf(target.peak.d/1000,1)+' km entfernt, Richtung '+compass(target.az)+' '+nf(target.az,1)+'°'+(target.peak.sky?'':'. Dahinter liegt ein höherer Grat, die Scheibe ist dort noch verdeckt');}
   else if(profile){
@@ -1853,6 +2038,7 @@ function openFinder(on){
 }
 async function findDates(){
   const id=++fJob, kind=fKind, g=target, o=day&&day.o; showTarget(); if(!g||!o) return;
+  if(kind==='milky'){findMilky(id,g,o);return;}
   const name=kind==='sun'?'Sun':'Moon', from=Date.now(), DAY=86400000, spans=[];
   if(kind==='full'){
     for(let t=from-2*DAY,i=0;i<62;i++){const q=Astronomy.SearchMoonPhase(180,new Date(t),40);if(!q) break;const m=q.date.getTime();spans.push([Math.max(from,m-1.3*DAY),m+1.3*DAY]);t=m+20*DAY;}
@@ -1879,25 +2065,132 @@ async function findDates(){
     if(kind==='full'&&hits.filter(h=>h.d<=HIT).length>=12) break;
   }
   if(id!==fJob) return;
+  const seen=profile?hits.filter(h=>clearance(bodyPos(name,h.t,o),horizonAt)>0):hits; if(seen.length) hits.splice(0,hits.length,...seen);     // behind the ridge there is nothing to photograph
   const good=hits.filter(h=>h.d<=HIT), list=(good.length>=3?good:hits).slice(0,16), who=kind==='sun'?'Die Sonne':kind==='full'?'Der Vollmond':'Der Mond', years=kind==='full'?'5 Jahren':'13 Monaten';
   if(!list.length){$('fMsg').textContent=who+' steht in den nächsten '+years+' nie an dieser Stelle. Wähle eine andere Stelle am Grat'+(kind==='full'?' oder „Jeder Mond“.':'.');return;}
   const near=list.filter(h=>h.d>HIT).length;
   $('fMsg').textContent=(good.length&&near?(good.length===1?'Ein genauer Termin':good.length+' genaue Termine')+', dazu '+near+' knapp daneben':good.length?(list.length===1?'Ein Termin':(list.length===16?'Die nächsten 16 Termine':list.length+' Termine')):'Kein genauer Treffer in den nächsten '+years+', aber knapp daneben')+'. Antippen zeigt das Bild.';
-  const df=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short',year:'numeric'});
   for(const h of list){
     const b=bodyPos(name,h.t,o), rate=(bodyPos(name,h.t+300000,o).alt-bodyPos(name,h.t-300000,o).alt)*6, dx=angDiff(b.az,g.az)*cosA, dy=b.alt-g.alt;
     const way=Math.abs(rate)<2.5?'zieht fast waagrecht vorbei':rate>0?'aufsteigend':'absteigend';
     const where=h.d<=0.13?'genau am Ziel':nf(h.d,1)+'° '+(Math.abs(dx)>Math.abs(dy)?(dx<0?'links':'rechts'):(dy>0?'über':'unter'))+(Math.abs(dx)>Math.abs(dy)?' davon':' dem Ziel');
     let sub=way+', '+where+(clearance(b,profile?horizonAt:null)<=0?', ganz verdeckt':'');
     if(name==='Moon'){const s=bodyPos('Sun',h.t,o).geo;sub+=' · '+Math.round(Astronomy.Illumination('Moon',new Date(h.t)).phase_fraction*100)+' % beleuchtet · '+(s>-0.8?'bei Tageslicht':s>-6?'helle Dämmerung':s>-12?'dunkle Dämmerung':'Nacht');}
-    const btn=el('button'), top=el('b'); btn.type='button'; btn.setAttribute('aria-pressed','false');
-    top.append(el('i',null,df.format(h.t)),el('i',null,hm(h.t,state.tz))); btn.append(top,el('span',null,sub));
-    btn.addEventListener('click',()=>{
-      for(const x of $('fList').querySelectorAll('button')) x.setAttribute('aria-pressed',String(x===btn));
-      stop(); state.t=h.t; refresh(); lookAt(b); updateLens(); requestDraw(); save();
-      const r=$('panoWrap').getBoundingClientRect(); if(r.top<0) window.scrollTo({top:scrollY+r.top-8,behavior:reduceMotion?'auto':'smooth'});
+    addHit({t:h.t,title:(kind==='sun'?'Sonne':kind==='full'?'Vollmond':'Mond'),sub,look:b});
+  }
+}
+const goalName=()=>target&&target.peak?peakShort(target.peak.name):target?'Grat im '+compass(target.az):'';
+function addHit(h){                    // one row: jump there, or put it into a calendar
+  const df=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const li=el('li'), btn=el('button','go'), top=el('b'), cal=el('button','cal'); btn.type=cal.type='button'; btn.setAttribute('aria-pressed','false');
+  top.append(el('i',null,df.format(h.t)),el('i',null,hm(h.t,state.tz))); btn.append(top,el('span',null,h.sub));
+  btn.addEventListener('click',()=>{
+    for(const x of $('fList').querySelectorAll('.go')) x.setAttribute('aria-pressed',String(x===btn));
+    if(h.milky&&!state.mw){state.mw=true;$('tMw').checked=true;}
+    stop(); state.t=h.t; refresh(); lookAt(h.look); updateLens(); requestDraw(); save();
+    const r=$('panoWrap').getBoundingClientRect(); if(r.top<0) window.scrollTo({top:scrollY+r.top-8,behavior:reduceMotion?'auto':'smooth'});
+  });
+  cal.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M12 13v4.5M9.7 15.2h4.6"/></svg>'; cal.setAttribute('aria-label','Termin am '+df.format(h.t)+' in den Kalender'); cal.setAttribute('aria-expanded','false');
+  cal.addEventListener('click',()=>{const open=li.querySelector('.calBox'); for(const x of $('fList').querySelectorAll('.calBox')) x.remove(); for(const x of $('fList').querySelectorAll('.cal')) x.setAttribute('aria-expanded','false'); if(!open){li.append(calBox(h));cal.setAttribute('aria-expanded','true');}});
+  li.append(btn,cal); $('fList').append(li);
+}
+
+/* ====================== Calendar entries ====================== */
+const REMIND=[[0,'keine Erinnerung'],[60,'1 Stunde vorher'],[180,'3 Stunden vorher'],[1440,'1 Tag vorher'],[10080,'1 Woche vorher']];
+let saver=null;                        // file saving inside Claude, where plain downloads are blocked
+function calendarEntry(h){
+  const place=state.name, goal=goalName(), pos=state.lat.toFixed(5)+','+state.lon.toFixed(5);
+  const title=goal+': '+h.title+(h.milky?' darüber':goal.startsWith('Grat')?'':' am Gipfel')+', '+hm(h.t,state.tz)+' Uhr', t=Math.round(h.t/60000)*60000;
+  const url=live()&&location.protocol==='https:'?location.origin+location.pathname+'#'+new URLSearchParams({ort:pos,t:String(Math.round(h.t/1000)),blick:norm360(h.look.az).toFixed(1),name:place}).toString():'';
+  const text=['Standort: '+place+' ('+pos.replace(',',', ')+')','Blick: '+compass(h.look.az)+', '+nf(h.look.az,1)+'°',h.sub+'.','Genauer Zeitpunkt: '+hm(h.t,state.tz)+' Uhr, der Eintrag beginnt 30 Minuten früher.'];
+  if(url) text.push('In Gratlicht öffnen: '+url);
+  return {title,place,pos,url,text:text.join('\n'),from:t-1800000,to:t+900000,t};
+}
+const utcStamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+function icsFile(e,remind){
+  const esc=t=>t.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'), enc=new TextEncoder();
+  const fold=l=>{let out='', size=0; for(const c of l){const n=enc.encode(c).length; if(size+n>73){out+='\r\n ';size=1;} out+=c;size+=n;} return out;};
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gratlicht//Termin-Finder//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+Math.round(e.t/1000)+'-'+e.pos.replace(/[^\d]/g,'')+'@gratlicht','DTSTAMP:'+utcStamp(Date.now()),
+    'DTSTART:'+utcStamp(e.from),'DTEND:'+utcStamp(e.to),'SUMMARY:'+esc(e.title),'LOCATION:'+esc(e.place+' ('+e.pos+')'),'GEO:'+e.pos.replace(',',';'),'DESCRIPTION:'+esc(e.text)];
+  if(e.url) L.push('URL:'+e.url);
+  if(remind) L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(e.title),'TRIGGER:-PT'+remind+'M','END:VALARM');
+  L.push('END:VEVENT','END:VCALENDAR'); return L.map(fold).join('\r\n')+'\r\n';
+}
+function calBox(h){
+  const e=calendarEntry(h), box=el('div','calBox'), lab=el('label',null,'Erinnerung'), sel=el('select'), file=el('button',null,'Kalenderdatei'), g=el('a',null,'Google Kalender'), note=el('p');
+  sel.id='remind'; lab.htmlFor='remind'; for(const [m,t] of REMIND) sel.add(new Option(t,m)); sel.value=String(state.remind); sel.addEventListener('change',()=>{state.remind=+sel.value;save();});
+  const inClaude=!live()&&location.protocol!=='file:'; file.type='button'; file.hidden=inClaude&&!saver;
+  file.addEventListener('click',async()=>{
+    const name='gratlicht-'+dateStr(h.t,state.tz)+'.ics', data=icsFile(e,state.remind);
+    try{
+      if(saver) await saver.save({filename:name,data});
+      else{const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
+      note.textContent='Öffne die geladene Datei, dann übernimmt dein Kalender den Termin samt Erinnerung.';
+    }catch(x){note.textContent='Die Datei wurde nicht gespeichert.';}
+  });
+  g.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:utcStamp(e.from)+'/'+utcStamp(e.to),details:e.text,location:e.pos}).toString(); g.target='_blank'; g.rel='noopener';
+  note.textContent=(file.hidden?'':'Die Kalenderdatei passt für Apple Kalender, Outlook und andere. ')+'Bei Google stellst du die Erinnerung dort selbst ein.';
+  box.append(lab,sel,file,g,note); return box;
+}
+
+/* ====================== Milky Way over a summit ====================== */
+const SID=86164091;                    // after this time the stars stand in the same place again
+const bandGlow=l=>l<=30||l>=330?1:l<=60?0.8:l<=95?0.65:l<=140?0.35:l<220?0.2:l<270?0.3:0.75;      // rough brightness along the band
+const signChange=(f,t0,span,step,max)=>{   // all zeros of f in [t0, t0+span]
+  const out=[]; let pt=t0, pv=f(t0);
+  for(let t=t0+step;t<=t0+span;t+=step){
+    const v=f(t); if((v>0)!==(pv>0)&&Math.abs(v)<max&&Math.abs(pv)<max){let a=pt,b=t; for(let i=0;i<18;i++){const m=(a+b)/2; if((f(m)>0)===(pv>0)) a=m; else b=m;} out.push((a+b)/2);}
+    pt=t;pv=v;
+  }
+  return out;
+};
+function findMilky(id,g,o){
+  const now=Math.floor(Date.now()/60000)*60000, rot=t=>Astronomy.Rotation_EQJ_HOR(new Date(t),o.obs).rot, hz=az=>profile?horizonAt(az):0;
+  const gc=t=>{horOf(rot(t),o.pf,GC_VEC[0],GC_VEC[1],GC_VEC[2],tmp);return {az:tmp[0],alt:tmp[1]};};
+  // 1. the bright centre passes over the target once per sidereal day, always at the same height
+  let picks=signChange(t=>angDiff(gc(t).az,g.az),now,SID,300000,40).map(t=>({t,gc:true,alt:gc(t).alt})).filter(p=>p.alt>=g.alt+0.4);
+  // 2. otherwise: the band itself crosses the target, twice per sidereal day
+  if(!picks.length){
+    const M=GAL, dir=(t,alt)=>{const R=rot(t),c=Math.cos(alt*D2R),h=[c*Math.cos(g.az*D2R),-c*Math.sin(g.az*D2R),Math.sin(alt*D2R)];return [0,1,2].map(i=>R[i][0]*h[0]+R[i][1]*h[1]+R[i][2]*h[2]);};
+    const dot=(m,v)=>m[0]*v[0]+m[1]*v[1]+m[2]*v[2], base=g.alt+2;
+    const all=signChange(t=>dot(M[2],dir(t,base)),now,SID,300000,0.6).map(t=>{
+      const v=dir(t,base+6), up=dir(t,base+16), l=norm360(Math.atan2(dot(M[1],v),dot(M[0],v))/D2R), lean=Math.asin(Math.min(1,Math.abs(dot(M[2],up))/Math.sin(16*D2R)))/D2R;
+      return {t,l,lean,score:bandGlow(l)*Math.cos(lean*D2R)**2,v};
     });
-    const li=el('li'); li.append(btn); $('fList').append(li);
+    all.sort((a,b)=>b.score-a.score); picks=all.slice(0,1);
+  }
+  // nights: dark, and the moon down or almost new
+  const rows=[]; const p=picks[0];
+  if(p){
+    let run=null;
+    for(let d=0;d<=400;d++){
+      const t=p.t+d*SID, sun=bodyPos('Sun',t,o).geo; let ok=sun<-15;
+      if(ok){const m=bodyPos('Moon',t,o).alt; if(m>-0.4&&Astronomy.Illumination('Moon',new Date(t)).phase_fraction>0.06) ok=false;}
+      if(ok){if(run&&t-run[run.length-1].t<1.5*SID) run.push({t,sun}); else rows.push(run=[{t,sun}]);}
+    }
+  }
+  if(id!==fJob) return;
+  let intro='';
+  if(p&&p.gc) intro='Das helle Zentrum steht dann '+nf(p.alt-g.alt,1)+'° über dem Ziel. ';
+  else{
+    const cover=[]; for(let i=0;i<288;i++){const q=gc(now+i*SID/288); if(q.alt>hz(q.az)+0.4) cover.push(q.az);}
+    const span=cover.length?cover.reduce((m,a)=>{const x=angDiff(a,state.lat>=0?180:0);return [Math.min(m[0],x),Math.max(m[1],x)];},[180,-180]).map(x=>norm360(x+(state.lat>=0?180:0))):null;
+    const other='Dafür '+(p&&p.lean>=50?'liegt das Band der Milchstraße flach':'steht das Band der Milchstraße')+' über dem Ziel. ';
+    intro=span?'Das helle Zentrum kommt an dieser Stelle nicht über den Grat, hier nur zwischen '+compass(span[0])+' ('+nfAz(span[0])+'°) und '+compass(span[1])+' ('+nfAz(span[1])+'°). '+other
+      :'Das helle Zentrum kommt an diesem Ort nicht über die Berge. '+other;
+  }
+  if(!rows.length){$('fMsg').textContent=(p?intro:'')+'In den nächsten 13 Monaten passt es in keiner dunklen, mondfreien Nacht.';return;}
+  $('fMsg').textContent=intro+(rows.length===1?'Ein Zeitraum':rows.length+' Zeiträume')+' mit dunklem, mondfreiem Himmel:';
+  const df=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,day:'numeric',month:'short'});
+  for(const run of rows.slice(0,14)){
+    const mid=(run.length-1)/2, best=run.reduce((m,x,i)=>{const s=Math.min(-x.sun,20)-Math.abs(i-mid)*0.15;return s>m.s?{s,x}:m;},{s:-99}).x, look=p.gc?gc(best.t):{az:g.az,alt:g.alt+12};
+    let sub=run.length>1?'passt vom '+df.format(run[0].t)+' bis '+df.format(run[run.length-1].t)+', jede Nacht 4 Minuten früher':'nur in dieser Nacht';
+    if(p.gc) sub+=' · Zentrum über dem Ziel'; else{
+      const e=Astronomy.EquatorFromVector(new Astronomy.Vector(p.v[0],p.v[1],p.v[2],new Astronomy.AstroTime(new Date(best.t)))), c=cat&&cat.con.find(x=>x.id===Astronomy.Constellation(e.ra,e.dec).symbol);
+      sub+=' · Band '+(p.lean<20?'fast senkrecht':p.lean<50?'schräg':'flach')+(c?', Abschnitt '+c.name:'')+(bandGlow(p.l)<0.4?', eher schwach':'');
+    }
+    if(best.sun>-18) sub+=' · nicht ganz dunkel';
+    addHit({t:best.t,title:p.gc?'Zentrum der Milchstraße':'Milchstraße',sub,look,milky:true});
   }
 }
 function paintTarget(){
@@ -1986,12 +2279,63 @@ function loadBundle(){
   })().catch(e=>{bundlePromise=null;throw e;});
   return bundlePromise;
 }
+/* ---------- Offline store: height tiles, summit names and the last forecast of the places in use ---------- */
+const OFF_CACHE='gratlicht-karten', OFF_KEY='gratlicht-offline', LIVE_KEY='gratlicht-welt', RECENT=6;
+let offline=false, store=null, shell=false, offIndex=[], puts=[], offFull=false, tidy=0;
+const live=()=>world||offline;         // running on a site of its own, with or without a connection
+const near=(a,b)=>Math.abs(a.lat-b.lat)<1e-4&&Math.abs(a.lon-b.lon)<1e-4;
+const wxUrl=p=>new URL('offline/wolken-'+p.lat.toFixed(3)+','+p.lon.toFixed(3)+'.json',location.href).href;
+async function openStore(){
+  if(!('caches' in window)||location.protocol==='file:') return;
+  try{
+    const had=await caches.has(OFF_CACHE); store=await caches.open(OFF_CACHE);
+    const j=had?JSON.parse(localStorage.getItem(OFF_KEY)||'[]'):[];
+    offIndex=(Array.isArray(j)?j:[]).filter(p=>p&&typeof p.lat==='number'&&typeof p.lon==='number'&&Array.isArray(p.tiles)&&Array.isArray(p.names));
+  }catch(e){store=null;offIndex=[];}
+}
+async function kept(url,ms,keep){
+  if(store){try{const r=await store.match(url);if(r) return await r.arrayBuffer();}catch(e){}}
+  if(offline) throw new Error('offline');
+  const b=await fetchBuf(url,ms);
+  if(store&&keep) puts.push(store.put(url,new Response(b)).catch(()=>{offFull=true;}));
+  return b;
+}
+async function noteOffline(lat,lon,add){
+  if(!store) return; const wait=puts; puts=[]; await Promise.all(wait);
+  if(offFull){renderOffline();return;}
+  let p=offIndex.find(q=>near(q,{lat,lon})); if(!p){p={lat,lon,tiles:[],names:[]};offIndex.push(p);}
+  Object.assign(p,add,{used:Date.now()});
+  try{localStorage.setItem(OFF_KEY,JSON.stringify(offIndex));}catch(e){}
+  renderOffline(); clearTimeout(tidy); tidy=setTimeout(tidyStore,6000);
+}
+async function tidyStore(){            // favourites stay, of the other places only the last few
+  if(!store||offline) return;
+  const loose=offIndex.filter(p=>!favs.some(f=>near(f,p))).sort((a,b)=>(b.used||0)-(a.used||0)).slice(RECENT); if(!loose.length) return;
+  offIndex=offIndex.filter(p=>!loose.includes(p));
+  const need=new Set(); for(const p of offIndex){for(const t of p.tiles) need.add(TILE_URL+t+'.png');for(const n of p.names) need.add(PEAK_URL+n+'.peaks');need.add(wxUrl(p));}
+  try{localStorage.setItem(OFF_KEY,JSON.stringify(offIndex));for(const q of await store.keys()) if(!need.has(q.url)) await store.delete(q);}catch(e){}
+}
+const isKept=f=>offIndex.some(p=>near(p,f)&&p.tiles.length>0);
+function renderOffline(){
+  const n=$('offNote'); let t='';
+  if(offline) t='Kein Empfang: Gespeicherte Orte funktionieren weiter, neue Orte und frische Wolkendaten nicht.';
+  else if(world&&store&&shell&&favs.length){
+    const open=favs.filter(f=>!isKept(f));
+    t=offFull?'Der Speicher dieses Browsers ist voll, neue Orte lassen sich nicht offline ablegen.':!open.length?(favs.length===1?'Dein Favorit ist':'Deine '+favs.length+' Favoriten sind')+' auch ohne Empfang verfügbar.'
+      :(favs.length-open.length)+' von '+favs.length+' Favoriten offline bereit. Öffne „'+open[0].name+'“ einmal mit Empfang.';
+  }
+  n.textContent=t; n.hidden=!t;
+}
+async function startShell(){           // lets the page itself open without a connection
+  if(!world||!('serviceWorker' in navigator)||location.protocol==='file:') return;
+  try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;shell=true;renderOffline();}catch(e){}
+}
 const tileCache=new Map();
-function loadTile(z,x,y){
+function loadTile(z,x,y,keep){
   const k=z+'/'+x+'/'+y; let p=tileCache.get(k);
   if(p) return p;
   p=(async()=>{
-    const png=await decodePNG(await fetchBuf(TILE_URL+k+'.png',20000));
+    const png=await decodePNG(await kept(TILE_URL+k+'.png',20000,keep));
     const d=png.data,ch=png.ch,t=new Float32Array(65536);
     for(let i=0;i<65536;i++) t[i]=d[i*ch]*256+d[i*ch+1]+d[i*ch+2]/256-32768;
     return t;
@@ -2030,7 +2374,7 @@ function startWorker(){       // resolves once the worker answers; a blocked one
     document.addEventListener('securitypolicyviolation',blocked);
     try{
       const src="const E=("+createEngine.toString()+")();onmessage=e=>{const m=e.data;"+
-        "if(m.type==='ping')postMessage('pong');else if(m.type==='clear')E.clear();else if(m.type==='block')E.addBlock(m.z,m.bx,m.by,m.data);else{const j=E.begin(m.lat,m.lon,m.eye);"+
+        "if(m.type==='ping')postMessage('pong');else if(m.type==='clear')E.clear();else if(m.type==='block')E.addBlock(m.z,m.bx,m.by,m.data);else if(m.type==='scene')E.scene('view',m.lat,m.lon,m.prof);else if(m.type==='light'){const o=E.light('view',m.az,m.alt,m.from,m.to);postMessage({light:m.light,from:m.from,out:o},o?[o.buffer]:[]);}else{const j=E.begin(m.lat,m.lon,m.eye);"+
         "if(!j){postMessage({id:m.id,result:null});return;}let p=0;while(p<1){p=j.step(90);postMessage({id:m.id,p});}postMessage({id:m.id,result:j.result()});}};";
       w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
       w.onerror=e=>{if(e.preventDefault)e.preventDefault();end(false);};
@@ -2038,6 +2382,12 @@ function startWorker(){       // resolves once the worker answers; a blocked one
       w.postMessage({type:'ping'});
     }catch(e){end(false);}
   });
+}
+function sendBlocks(blocks,setKey){
+  if(!worker||workerBlocks===setKey) return;
+  worker.postMessage({type:'clear'}); lightScene='';
+  for(const [z,bx,by,data] of blocks) worker.postMessage({type:'block',z,bx,by,data});
+  workerBlocks=setKey;
 }
 let workerBlocks='', watch=0;    // which block set the worker currently holds; watchdog of the newest job
 function runHorizon(blocks,setKey,lat,lon,eye,id){
@@ -2049,21 +2399,18 @@ function runHorizon(blocks,setKey,lat,lon,eye,id){
   };
   if(!worker) return onMain();
   return new Promise((resolve,reject)=>{
-    const fail=()=>{clearTimeout(watch);if(worker) worker.terminate();worker=null;workerBlocks='';onMain().then(resolve,reject);};
+    const fail=()=>{clearTimeout(watch);if(worker) worker.terminate();worker=null;workerBlocks='';lightBusy=0;lightScene='';onMain().then(resolve,reject);};
     const arm=ms=>{clearTimeout(watch);watch=setTimeout(fail,ms);};
     arm(12000);
     worker.onerror=e=>{if(e.preventDefault)e.preventDefault();fail();};
     worker.onmessage=e=>{
-      const m=e.data; if(m.id!==id){arm(15000);return;}      // still busy with an older place
+      const m=e.data; if(m.light!==undefined){lightDone(m);return;}
+      if(m.id!==id){arm(15000);return;}      // still busy with an older place
       clearTimeout(watch);
       if(m.p!==undefined){progress('Horizont wird berechnet … '+Math.round(m.p*100)+' %',m.p);arm(15000);}
       else resolve(m.result);
     };
-    if(workerBlocks!==setKey){
-      worker.postMessage({type:'clear'});
-      for(const [z,bx,by,data] of blocks) worker.postMessage({type:'block',z,bx,by,data});
-      workerBlocks=setKey;
-    }
+    sendBlocks(blocks,setKey);
     worker.postMessage({type:'compute',id,lat,lon,eye});
   });
 }
@@ -2071,12 +2418,36 @@ const profileCache=new Map();
 let engineSet='';
 function useBlocks(blocks,setKey){
   if(engineSet===setKey) return;
-  engine.clear();
+  engine.clear(); lightScene=''; if(!world) map.tiles.clear();
   for(const [z,bx,by,data] of blocks) engine.addBlock(z,bx,by,data);
   engineSet=setKey;
 }
+// all tiles around a place; from the offline store where they are known already
+async function gatherTiles(lat,lon,alive,step){
+  const list=tilesFor(lat,lon), got=[], queue=list.slice(); let n=0, bad=0;
+  await Promise.all(Array.from({length:8},async()=>{
+    while(queue.length&&alive()){
+      const [z,x,y]=queue.shift();
+      try{got.push([z,x,y,await loadTile(z,x,y,true)]);}catch(e){bad++;}
+      if(alive()&&step) step(++n,list.length);
+    }
+  }));
+  if(alive()&&!bad) noteOffline(lat,lon,{tiles:list.map(t=>t.join('/'))});
+  return {got,bad};
+}
+// makes sure that the height data in memory belong to this panorama; false if they cannot be had
+async function terrainFor(prof){
+  if(!prof||!prof.setKey) return false;
+  if(engineSet===prof.setKey&&(!worker||workerBlocks===prof.setKey)) return true;
+  const here=()=>profile===prof, {lat,lon}=state;
+  try{
+    const blocks=prof.setKey==='bundle'?await loadBundle():(await gatherTiles(lat,lon,here)).got;
+    if(!here()) return false;
+    useBlocks(blocks,prof.setKey); sendBlocks(blocks,prof.setKey); return true;
+  }catch(e){return false;}
+}
 async function computeHorizonForPlace(){
-  const id=++jobId, {lat,lon,eye}=state, key=[lat.toFixed(5),lon.toFixed(5),eye,world].join(',');
+  const id=++jobId, {lat,lon,eye}=state, key=[lat.toFixed(5),lon.toFixed(5),eye,live()].join(',');
   stop();
   const done=(prof)=>{
     if(id!==jobId) return;
@@ -2088,26 +2459,18 @@ async function computeHorizonForPlace(){
   let prof=null;
   try{
     let blocks=null, setKey='', warn='', source='';
-    if(world){
-      const list=tilesFor(lat,lon); let n=0, bad=0;
-      const got=[], queue=list.slice();
-      await Promise.all(Array.from({length:8},async()=>{
-        while(queue.length&&id===jobId){
-          const [z,x,y]=queue.shift();
-          try{got.push([z,x,y,await loadTile(z,x,y)]);}catch(e){bad++;}
-          if(id===jobId) progress('Geländekacheln werden geladen … '+(++n)+' von '+list.length,n/list.length);
-        }
-      }));
+    if(live()){
+      const {got,bad}=await gatherTiles(lat,lon,()=>id===jobId,(n,all)=>progress('Geländekacheln werden geladen … '+n+' von '+all,n/all));
       if(id!==jobId) return;
       const cx=Math.floor(engine.mercU(lon)*8192), cy=Math.floor(engine.mercV(lat)*8192);
       if(got.some(t=>t[0]===13&&t[1]===cx&&t[2]===cy)){
-        blocks=got; setKey='w:'+key; source='Tilezen, weltweit';
+        blocks=got; setKey='w:'+lat.toFixed(5)+','+lon.toFixed(5); source=offline?'Tilezen, offline':'Tilezen, weltweit';
         if(bad) warn=bad+' Geländekacheln fehlen, Horizont unvollständig';
-      }else if(!inRegion(lat,lon)) warnPlace('Die Geländekacheln für diesen Ort ließen sich nicht laden. Die Zeiten gelten für einen flachen Horizont.');
+      }else if(!inRegion(lat,lon)) warnPlace(offline?'Dieser Ort ist nicht offline gespeichert. Ohne Empfang gelten die Zeiten hier für einen flachen Horizont.':'Die Geländekacheln für diesen Ort ließen sich nicht laden. Die Zeiten gelten für einen flachen Horizont.');
     }
     if(!blocks&&inRegion(lat,lon)){
       blocks=await loadBundle(); setKey='bundle'; source='';
-      if(world) source='mitgeliefertes Paket';
+      if(live()) source='mitgeliefertes Paket';
     }
     if(id!==jobId) return;
     if(blocks){
@@ -2116,7 +2479,7 @@ async function computeHorizonForPlace(){
       prof=await runHorizon(blocks,setKey,lat,lon,eye,id);
       if(id!==jobId) return;
       if(prof){
-        prof.warn=warn; prof.source=source;
+        prof.warn=warn; prof.source=source; prof.setKey=setKey;
         const short=prof.cover.reduce((s,c)=>s+(c<100000?1:0),0);
         if(short&&!warn) prof.warn='Gelände in '+Math.round(short/prof.n*100)+' % der Richtungen nicht bis 100 km bekannt';
         profileCache.set(key,prof); if(profileCache.size>12) profileCache.delete(profileCache.keys().next().value);
@@ -2156,7 +2519,7 @@ function setPlace(lat,lon,name){
   else if(!state.tzManual) tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
   setTz(tz);
   if(ds){const [y,m,d]=ds.split('-').map(Number); state.t=zonedToUtc(y,m,d,p.hour%24,p.minute,state.tz);}
-  warnPlace(!world&&!inRegion(state.lat,state.lon)?'Außerhalb des mitgelieferten Gebiets (47 bis 48° N, 11 bis 12° O) gibt es hier keine Berge. Die Zeiten gelten für einen flachen Horizont.':'');
+  warnPlace(!live()&&!inRegion(state.lat,state.lon)?'Außerhalb des mitgelieferten Gebiets (47 bis 48° N, 11 bis 12° O) gibt es hier keine Berge. Die Zeiten gelten für einen flachen Horizont.':'');
   map.u=engine.mercU(state.lon); map.v=engine.mercV(state.lat);
   openFav(false); save(); computeHorizonForPlace(); loadPeaks(); loadWeather(); drawMap();
 }
@@ -2222,7 +2585,7 @@ function drawMap(){
         if(t) mctx.drawImage(t,tx*ts-left,ty*ts-top,ts+0.6,ts+0.6);
       }
     const sx=u=>u*S-left, sy=v=>v*S-top;
-    if(!world){
+    if(!live()){
       const x0=sx(engine.mercU(REGION.lonMin)),x1=sx(engine.mercU(REGION.lonMax)),y0=sy(engine.mercV(REGION.latMax)),y1=sy(engine.mercV(REGION.latMin));
       mctx.strokeStyle='rgba(255,171,126,.8)';mctx.lineWidth=1.5;mctx.setLineDash([6,4]);mctx.strokeRect(x0,y0,x1-x0,y1-y0);mctx.setLineDash([]);
       mctx.fillStyle='rgba(8,13,26,.45)';mctx.beginPath();mctx.rect(0,0,w,h);mctx.rect(x0,y0,x1-x0,y1-y0);mctx.fill('evenodd');
@@ -2253,6 +2616,7 @@ function mapZoom(f,cx,cy){
 }
 function bound(){
   if(world){map.u=((map.u%1)+1)%1; map.v=clamp(map.v,0.05,0.95); return;}
+  if(offline) return;
   map.u=clamp(map.u,engine.mercU(REGION.lonMin-0.2),engine.mercU(REGION.lonMax+0.2));
   map.v=clamp(map.v,engine.mercV(REGION.latMax+0.15),engine.mercV(REGION.latMin-0.15));
 }
@@ -2292,13 +2656,17 @@ function mapEvents(){
 /* ====================== Clouds (Open-Meteo) ====================== */
 let wx=null, wxJob=0, wxKey='';        // {t0, low, mid, high, all} hourly, or {fail:true}
 async function loadWeather(){
-  const id=++wxJob; wx=null; wxKey=''; renderWeather(); if(!world) return;
+  const id=++wxJob, here={lat:state.lat,lon:state.lon}; wx=null; wxKey=''; renderWeather(); if(!live()) return;
   try{
-    const j=JSON.parse(new TextDecoder().decode(await fetchBuf('https://api.open-meteo.com/v1/forecast?latitude='+state.lat.toFixed(3)+'&longitude='+state.lon.toFixed(3)+'&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&forecast_days=16&timeformat=unixtime&timezone=UTC',15000)));
+    let raw=null, old=0;
+    try{if(offline) throw new Error('offline');raw=await fetchBuf('https://api.open-meteo.com/v1/forecast?latitude='+state.lat.toFixed(3)+'&longitude='+state.lon.toFixed(3)+'&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&forecast_days=16&timeformat=unixtime&timezone=UTC',15000);}
+    catch(e){const r=store&&await store.match(wxUrl(here)); if(!r) throw e; old=+r.headers.get('x-stand')||1; raw=await r.arrayBuffer();}
     if(id!==wxJob) return;
+    const j=JSON.parse(new TextDecoder().decode(raw));
     const h=j.hourly; if(!h||!Array.isArray(h.time)||!h.time.length||!Array.isArray(h.cloud_cover)) throw new Error('Wetterformat');
     const col=k=>h.time.map((_,i)=>{const v=(h[k]||[])[i];return typeof v==='number'?v:null;});
-    wx={t0:h.time[0]*1000,n:h.time.length,all:col('cloud_cover'),low:col('cloud_cover_low'),mid:col('cloud_cover_mid'),high:col('cloud_cover_high'),at:Date.now()};
+    wx={t0:h.time[0]*1000,n:h.time.length,all:col('cloud_cover'),low:col('cloud_cover_low'),mid:col('cloud_cover_mid'),high:col('cloud_cover_high'),at:old||Date.now(),old};
+    if(!old&&store) store.put(wxUrl(here),new Response(raw,{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{});
   }catch(e){if(id!==wxJob) return; wx={fail:true};}
   wxKey=''; renderWeather();
 }
@@ -2316,11 +2684,11 @@ function sunVerdict(c){
 const nightVerdict=p=>p<20?'gute Sicht auf die Sterne':p<50?'zeitweise Sterne':p<80?'nur Lücken':'kaum Sterne';
 function renderWeather(){
   if(!day) return; const key=[day.key,night?night.key:'',wxJob,wx?wx.at||'x':''].join('|'); if(key===wxKey) return; wxKey=key;
-  const card=$('cloudCard'); card.textContent=''; const h=el('h3',null,'Wolken '); h.append(el('span',null,'Vorhersage')); card.append(h);
+  const card=$('cloudCard'); card.textContent=''; const h=el('h3',null,'Wolken '); h.append(el('span',null,wx&&wx.old>1?'Stand '+new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(wx.old):'Vorhersage')); card.append(h);
   const row=(name,val,text)=>{const e=el('div','ev'),t=el('div','top');t.append(el('span',null,name),el('strong',null,val));e.append(t,el('div','sub',text));card.append(e);};
-  if(!world){const e=el('div','ev');e.append(el('div','sub','Die Vorhersage kommt aus dem Netz und erscheint nur auf deiner selbst gehosteten Seite.'));card.append(e);return;}
+  if(!live()){const e=el('div','ev');e.append(el('div','sub','Die Vorhersage kommt aus dem Netz und erscheint nur auf deiner selbst gehosteten Seite.'));card.append(e);return;}
   if(!wx){const e=el('div','ev');e.append(el('div','sub','Vorhersage wird geladen …'));card.append(e);return;}
-  if(wx.fail){const e=el('div','ev');e.append(el('div','sub','Die Vorhersage ist gerade nicht erreichbar.'));card.append(e);return;}
+  if(wx.fail){const e=el('div','ev');e.append(el('div','sub',offline?'Ohne Empfang gibt es für diesen Ort keine gespeicherte Vorhersage.':'Die Vorhersage ist gerade nicht erreichbar.'));card.append(e);return;}
   let any=false; const part=c=>c.low===null?'':'tief '+Math.round(c.low)+' %, mittel '+Math.round(c.mid||0)+' %, hoch '+Math.round(c.high||0)+' %';
   for(const [name,e] of [['Sonnenaufgang',day.sun.rise],['Sonnenuntergang',day.sun.set]]){
     const c=e&&cloudAt(e.t); if(!c) continue; any=true; row(name+' '+hm(e.t,state.tz),Math.round(c.all)+' %',sunVerdict(c)+' · '+part(c));
@@ -2354,6 +2722,7 @@ function renderFavs(){
     const b=el('button'); b.type='button'; b.setAttribute('aria-pressed',String(f===cur)); b.append($('favBtn').querySelector('svg').cloneNode(true),el('span',null,f.name));
     b.addEventListener('click',()=>setPlace(f.lat,f.lon,f.name)); box.append(b);
   }
+  renderOffline();
   $('favBtn').classList.toggle('on',!!cur); $('favBtn').querySelector('span').textContent=cur?'Gemerkt':'Merken';
 }
 function openFav(on){
@@ -2363,7 +2732,8 @@ function openFav(on){
 function saveFav(e){
   e.preventDefault(); const name=$('favName').value.trim(); if(!name) return;
   const cur=favs.find(samePlace); if(cur) cur.name=name; else favs.unshift({name,lat:state.lat,lon:state.lon});
-  state.name=name; save(); warnPlace(writeFavs()?'':'Dieser Browser speichert hier nichts, der Favorit gilt nur bis zum Schließen.'); openFav(false); updatePlaceInfo();
+  state.name=name; save(); if(live()&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  warnPlace(writeFavs()?'':'Dieser Browser speichert hier nichts, der Favorit gilt nur bis zum Schließen.'); openFav(false); updatePlaceInfo();
 }
 
 /* ====================== Place search ====================== */
@@ -2388,6 +2758,8 @@ async function search(q){
   if(!world){
     const hit=PRESETS.find(p=>p[0].toLowerCase().includes(q.toLowerCase()));
     if(hit){setPlace(hit[1],hit[2],hit[0]);return;}
+    const fav=favs.find(f=>f.name.toLowerCase().includes(q.toLowerCase())); if(fav){setPlace(fav.lat,fav.lon,fav.name);return;}
+    if(offline){warnPlace('Ohne Empfang findet die Suche nur Favoriten, Vorschläge und Koordinaten.');return;}
     warnPlace('Ortssuche nach Namen gibt es nur in der selbst gehosteten Version. Gib Koordinaten ein, z. B. 47.2686, 11.3933, oder tippe in die Karte.');return;
   }
   const wait=Math.max(0,lastSearch+1100-Date.now()); lastSearch=Date.now()+wait;
@@ -2425,6 +2797,7 @@ function bindUI(){
   $('orient').addEventListener('click',()=>{const p=day?subject():null;state.portrait=!state.portrait;if(p) fitLens(p);});
   $('findBtn').addEventListener('click',()=>openFinder($('finder').hidden)); $('findClose').addEventListener('click',()=>{openFinder(false);$('findBtn').focus();});
   for(const b of $('fKinds').children) b.addEventListener('click',()=>{fKind=b.dataset.k;findDates();});
+  $('toGlow').addEventListener('click',()=>{const g=nextGlow();if(g) glowJump(g[0],g[1]);});
   $('playBtn').addEventListener('click',play);
   $('rewBtn').addEventListener('click',()=>wind(-1)); $('ffBtn').addEventListener('click',()=>wind(1));
   $('speed').addEventListener('change',e=>{state.speed=+e.target.value;save();});
@@ -2472,12 +2845,39 @@ function bindUI(){
     $('presets').append(b);
   }
   panoEvents(); mapEvents();
+  addEventListener('online',()=>setTimeout(backOnline,800)); addEventListener('hashchange',applyLink);
   new ResizeObserver(()=>resize()).observe($('panoWrap'));
   new ResizeObserver(()=>drawMap()).observe($('mapBox'));
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{widths.clear();requestDraw();});
 }
 async function probeWorld(){
-  try{await fetchBuf(TILE_URL+'0/0/0.png',4000);return true;}catch(e){return false;}
+  if(navigator.onLine===false) return false;
+  try{await fetchBuf(TILE_URL+'0/0/0.png',5000,{cache:'no-store'});return true;}catch(e){return false;}
+}
+function showMode(){
+  const note=$('modeNote');
+  if(world) note.textContent='Weltweiter Modus: Gelände, Gipfelnamen und Wolken werden für jeden Ort aus dem Netz geladen.';
+  else if(offline) note.textContent='Offline-Modus: Gelände und Gipfelnamen kommen aus dem Speicher dieses Browsers.';
+  else note.textContent='Mitgeliefertes Gebiet: echte Berge nur für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Weltweit, mit Ortssuche, eigenem Standort, Wolkenvorhersage, Schwenken und Offline-Modus, geht es selbst gehostet mit Internet.';
+  $('q').placeholder=world?'Ort oder 47.2686, 11.3933':offline?'Favorit oder Koordinaten':'Koordinaten, z. B. 47.33, 11.19';
+  $('attribWorld').hidden=!live(); $('geoBtn').hidden=!(world&&location.protocol==='https:'&&navigator.geolocation);
+  $('swing').hidden=!(live()&&'DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);
+  renderOffline();
+}
+async function backOnline(){
+  if(!offline||!await probeWorld()) return;
+  offline=false; world=true; map.tiles.clear(); showMode(); startShell(); loadWeather(); loadPeaks(); if(!profile) computeHorizonForPlace(); drawMap();
+}
+// a link from a calendar entry: #ort=47.2686,11.3933&t=1798533480&blick=142.8&name=Innsbruck
+function readLink(){
+  if(!/^#ort=/.test(location.hash)) return null;
+  const q=new URLSearchParams(location.hash.slice(1)), [lat,lon]=(q.get('ort')||'').split(',').map(Number), t=+q.get('t')*1000, yaw=+q.get('blick');
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  if(!(Math.abs(lat)<=85&&Math.abs(lon)<=180)) return null;
+  return {lat,lon,name:(q.get('name')||'').slice(0,60)||'Ort aus dem Kalender',t:t>-2208992400000&&t<4133980800000&&t?t:null,yaw:q.get('blick')!==null&&isFinite(yaw)?norm360(yaw):null};
+}
+function applyLink(){
+  const l=readLink(); if(!l) return; stop(); if(l.t) state.t=l.t; if(l.yaw!==null) state.yaw=l.yaw; state.pitch=0; setPlace(l.lat,l.lon,l.name); if(l.t){state.t=l.t;refresh();save();}
 }
 async function start(saved){
   let s=saved&&saved.lat!==undefined?saved:null;
@@ -2488,6 +2888,7 @@ async function start(saved){
     const range={t:[-2208992400000,4133980800000],yaw:[-360,360],pitch:[-45,85],fov:[4,180],eye:[0,500],speed:[1,3600]};
     for(const k of Object.keys(state)) if(range[k]?ok(s[k],...range[k]):typeof s[k]===typeof state[k]) state[k]=s[k];
     if(![1,60,600,3600].includes(state.speed)) state.speed=600;
+    if(!REMIND.some(x=>x[0]===state.remind)) state.remind=1440;
     if(!LENSES.includes(state.lens)) state.lens=0;
     if(!state.lens&&state.fov) state.fov=Math.max(20,state.fov);
     state.tzManual=!!s.tzManual;
@@ -2500,7 +2901,9 @@ async function start(saved){
   // a remembered time is only reused if it is today or in the future
   const freshTime=!fromHot&&(!state.t||dateStr(state.t,state.tz)<dateStr(Date.now(),state.tz));
   if(freshTime) state.t=Date.now();
-  readFavs(); bindUI();
+  const link=readLink();
+  if(link){Object.assign(state,{lat:+link.lat.toFixed(5),lon:+link.lon.toFixed(5),name:link.name,pitch:0}); if(link.t) state.t=link.t; if(link.yaw!==null) state.yaw=link.yaw; if(!state.tzManual) setTz(inRegion(link.lat,link.lon)?'Europe/Vienna':Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');}
+  readFavs(); bindUI(); await openStore();
   if(typeof Astronomy==='undefined'){
     progress('Die Astronomie-Bibliothek ließ sich nicht laden. Bitte mit Internetverbindung neu laden.');$('busyBar').hidden=true;return;
   }
@@ -2508,33 +2911,27 @@ async function start(saved){
   map.u=engine.mercU(state.lon); map.v=engine.mercV(state.lat);
   progress('Verbindung wird geprüft …');
   world=await probeWorld();
-  const note=$('modeNote');
-  if(world){
-    note.textContent='Weltweiter Modus: Gelände, Gipfelnamen und Wolken werden für jeden Ort aus dem Netz geladen.';
-    $('attribWorld').hidden=false;
-    $('geoBtn').hidden=!(location.protocol==='https:'&&navigator.geolocation);
-  }else{
-    note.textContent='Mitgeliefertes Gebiet: echte Berge nur für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Weltweit, mit Ortssuche, eigenem Standort, Wolkenvorhersage und Schwenken, geht es selbst gehostet mit Internet.';
-    $('q').placeholder='Koordinaten, z. B. 47.33, 11.19';
-  }
-  $('swing').hidden=!(world&&'DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);
+  if(world){try{localStorage.setItem(LIVE_KEY,'1');}catch(e){}}
+  else{try{offline=localStorage.getItem(LIVE_KEY)==='1'&&location.protocol!=='file:';}catch(e){} if(offline) shell=true;}
+  showMode(); startShell();
   loadPeaks(); loadWeather();
   await startWorker();
   loadSky();
-  if(inRegion(state.lat,state.lon)&&!world) loadBundle().catch(()=>{});
+  if(inRegion(state.lat,state.lon)&&!live()) loadBundle().catch(()=>{});
   await computeHorizonForPlace();
-  if(!world&&!inRegion(state.lat,state.lon)){
+  if(!live()&&!inRegion(state.lat,state.lon)){
     warnPlace('Außerhalb des mitgelieferten Gebiets (47 bis 48° N, 11 bis 12° O) gibt es hier keine Berge. Die Zeiten gelten für einen flachen Horizont.');
     loadBundle().then(b=>{useBlocks(b,'bundle');map.tiles.clear();drawMap();}).catch(()=>{});
   }
-  if(freshTime&&day){
+  if(freshTime&&day&&!(link&&link.t)){
     // open on the next sunrise or sunset of today, that is what the picture is about
     const now=Date.now(), e=day.sun.ev.find(v=>v.t>now)||day.sun.rise;
     if(e){state.t=e.t;lookAt(e);refresh();}
   }else refresh();
   drawMap();
 }
-window.__app={zonedToUtc,hm,dayBounds,createEngine,parseCoords,get state(){return state;},get day(){return day;},get profile(){return profile;},get world(){return world;},bodyPos,observerOf,crossings,sampleDay,engine,setPlace,setTime,jump,project,unproject,horizonAt,refresh,select,pickSky,starPos,get night(){return night;},get frame(){return fr;},get cat(){return cat;},get selected(){return selected;}};
+window.__app={zonedToUtc,hm,dayBounds,createEngine,parseCoords,get state(){return state;},get day(){return day;},get profile(){return profile;},get world(){return world;},bodyPos,observerOf,crossings,sampleDay,engine,setPlace,setTime,jump,project,unproject,horizonAt,refresh,select,icsFile,calendarEntry,get glow(){return glow;},get lit(){return lit;},pickSky,starPos,get night(){return night;},get frame(){return fr;},get cat(){return cat;},get selected(){return selected;}};
+window.claude?.use?.('downloads').then(d=>{saver=d;}).catch(()=>{});
 window.claude?.hot?.snapshot(()=>state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
