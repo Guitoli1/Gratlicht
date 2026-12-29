@@ -48,7 +48,7 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, Wetter am Standort und Dunst (Open-Meteo), die Polarlicht-Vorhersage von NOAA SWPC, die Bahndaten der ISS von CelesTrak (ersatzweise von TLE API oder Where the ISS at?) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, Wetter am Standort und Dunst (Open-Meteo), die Polarlicht-Vorhersage von NOAA SWPC, die Bahndaten der ISS von CelesTrak (ersatzweise von Where the ISS at? oder TLE API) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
 
 ## Ohne Empfang nutzen
 
@@ -87,6 +87,6 @@ Bei einer Sonnenfinsternis nie ohne geprüfte Sonnenfinsternis-Brille zur Sonne 
 - **Wetter, Wolken und Nebel:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
 - **Dunst und Staub:** Copernicus-Atmosphärendienst [CAMS](https://atmosphere.copernicus.eu/) über Open-Meteo
 - **Polarlicht:** Kp-Vorhersage von [NOAA SWPC](https://www.swpc.noaa.gov/)
-- **Raumstation ISS:** Bahndaten von [CelesTrak](https://celestrak.org/), ersatzweise [TLE API](https://tle.ivanstanojevic.me/) und [Where the ISS at?](https://wheretheiss.at/); Bahnrechnung (SGP4) mit [satellite.js](https://github.com/shashwatak/satellite-js) (MIT)
+- **Raumstation ISS:** Bahndaten von [CelesTrak](https://celestrak.org/), ersatzweise [Where the ISS at?](https://wheretheiss.at/) und [TLE API](https://tle.ivanstanojevic.me/); Bahnrechnung (SGP4) mit [satellite.js](https://github.com/shashwatak/satellite-js) (MIT)
 - **Sternschnuppen:** Zeitpunkte, Radianten und Raten nach dem [IMO Meteor Shower Calendar 2027](https://imo.net/files/meteor-shower/cal2027.pdf)
 - **Belichtung:** Sterne nach der NPF-Regel von Frédéric Michaud (Société Astronomique du Havre), Finsternisse nach den Belichtungstabellen von Fred Espenak, Tages- und Dämmerungslicht nach P. M. Janiczek und J. A. DeYoung, [USNO Circular 171](https://apps.dtic.mil/sti/pdfs/AD1112511.pdf)

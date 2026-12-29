@@ -572,7 +572,7 @@ footer p{max-width:70ch}
 <footer>
  <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken; das Nebelmeer ist eine glatte Decke in der vorhergesagten oder gewählten Höhe. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt). Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL), aufbereitet von <a href="https://github.com/Dazix/caelis-landmarks" target="_blank" rel="noopener">caelis-landmarks</a>. Sternschnuppen: <a href="https://imo.net/files/meteor-shower/cal2027.pdf" target="_blank" rel="noopener">IMO Meteor Shower Calendar 2027</a>.</p>
- <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a> und <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
+ <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> und <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
 </footer>
 </div>
 
@@ -787,9 +787,11 @@ async function decodeViaCanvas(buf){
   const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(bmp,0,0);
   return {w:c.width,h:c.height,ch:4,data:x.getImageData(0,0,c.width,c.height).data};
 }
+let wxLimit=false;                      // the weather service allows a limited number of requests per connection and day
+const wxDown=t=>wxLimit?'Der Wetterdienst hat sein Tageslimit für deinen Anschluss erreicht. Später oder in einem anderen Netz klappt es wieder.':t;
 async function fetchBuf(url,ms,opt){
   const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms||20000);
-  try{const r=await fetch(url,Object.assign({signal:ctl.signal},opt)); if(!r.ok) throw new Error('HTTP '+r.status); return await r.arrayBuffer();}
+  try{const r=await fetch(url,Object.assign({signal:ctl.signal},opt)); if(url.includes('open-meteo.com/v1/forecast')) wxLimit=r.status===429; if(!r.ok) throw new Error('HTTP '+r.status); return await r.arrayBuffer();}
   finally{clearTimeout(t);}
 }
 function rectToBlocks(z,x0,y0,w,h,vals,emit){
@@ -3108,14 +3110,17 @@ function fogPoints(){
   }
   c.sort((a,b)=>a.h-b.h); const out=[here]; for(const q of c) if(out.length<5&&!out.some(o=>o.az!==null&&Math.abs(angDiff(o.az,q.az))<60)) out.push(q); return out;
 }
+const freshOf=async name=>{const q=store&&await store.match(name), at=q?+q.headers.get('x-stand'):0; return q&&at>1&&Math.abs(Date.now()-at)<2700000?q:null;};      // asked for less than 45 minutes ago
 async function loadFog(id){
   const here={lat:state.lat,lon:state.lon}, prof=profile; let raw, old=0;
   try{
     if(offline||!await terrainFor(prof)) throw new Error('offline'); if(id!==mistJob) return;
+    const now=await freshOf(fogUrl(here)); if(now) raw=await now.json(); else{
     const P=fogPoints(), vars=['relative_humidity_2m','temperature_2m','visibility','weather_code','cloud_cover_low',...FOG_P.flatMap(p=>['relative_humidity_','temperature_','geopotential_height_'].map(k=>k+p+'hPa'))];
     const b=await fetchBuf('https://api.open-meteo.com/v1/forecast?latitude='+P.map(q=>q.lat.toFixed(3)).join(',')+'&longitude='+P.map(q=>q.lon.toFixed(3)).join(',')+'&hourly='+vars.join(',')+'&forecast_days=7&timeformat=unixtime&timezone=UTC',20000);
     const j=JSON.parse(new TextDecoder().decode(b)); raw={pts:P,data:Array.isArray(j)?j:[j]};
     if(store) store.put(fogUrl(here),new Response(JSON.stringify(raw),{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{});
+    }
   }catch(e){const q=store&&await store.match(fogUrl(here)); if(!q) throw e; old=+q.headers.get('x-stand')||1; raw=await q.json();}
   if(id!==mistJob) return;
   mist.hours=new Map(); mist.pts=raw.data.map((d,i)=>({az:raw.pts[i]?raw.pts[i].az:null,elev:typeof d.elevation==='number'?d.elevation:0,h:d.hourly,t0:d.hourly.time[0]*1000,n:d.hourly.time.length})); mist.old=old;
@@ -3182,7 +3187,7 @@ function renderFog(){
   const say=t=>{const e=el('div','ev');e.append(el('div','sub',t));card.append(e);};
   if(profileKey!=='pending'&&!profile){say('Dafür braucht die App Geländedaten für diesen Ort.');return;}
   if(!live()) say('Die Vorhersage kommt aus Wetterdaten im Netz und erscheint nur auf deiner selbst gehosteten Seite. Hier kannst du den Nebel nur simulieren.');
-  else if(mist.fail) say(offline?'Ohne Empfang gibt es für diesen Ort keine gespeicherte Vorhersage.':'Die Vorhersage ist gerade nicht erreichbar.');
+  else if(mist.fail) say(offline?'Ohne Empfang gibt es für diesen Ort keine gespeicherte Vorhersage.':wxDown('Die Vorhersage ist gerade nicht erreichbar.'));
   else if(!mist.list) say('Vorhersage wird geladen …');
   else if(!mist.list.length) say('In den nächsten 7 Tagen ist hier morgens und abends kein Nebelmeer vorhergesagt.');
   else{
@@ -3258,11 +3263,12 @@ function ommLines(csv){
 }
 const lineEpoch=l=>{const y=+l.slice(18,20);return Date.UTC(y<57?2000+y:1900+y,0,1)+(+l.slice(20,32)-1)*DAY;};
 async function issOrbit(){             // asked for at most every six hours
-  let old=null; try{old=JSON.parse(localStorage.getItem(ISS_KEY));if(!old||!/^1 25544/.test(old.l[0])) old=null;}catch(e){old=null;}
+  const good=(l,at)=>/^1 25544/.test(l[0])&&/^2 25544/.test(l[1])&&lineEpoch(l[0])-at<DAY/2&&at-lineEpoch(l[0])<20*DAY;      // some sources hand out planned orbits dated weeks ahead, useless for today
+  let old=null; try{old=JSON.parse(localStorage.getItem(ISS_KEY));if(!old||!good(old.l,old.at)) old=null;}catch(e){old=null;}
   if(old&&(offline||Date.now()-old.at<6*3600000)) return old; if(offline) throw new Error('offline');
-  const text=async u=>new TextDecoder().decode(await fetchBuf(u,9000)), json=async u=>{const j=JSON.parse(await text(u));return [j.line1,j.line2];};
-  for(const [src,get] of [['CelesTrak',async()=>ommLines(await text('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=csv'))],['TLE API',()=>json('https://tle.ivanstanojevic.me/api/tle/25544')],['Where the ISS at?',()=>json('https://api.wheretheiss.at/v1/satellites/25544/tles')]]){
-    try{const l=await get(); if(!/^1 25544/.test(l[0])||!/^2 25544/.test(l[1])||Math.abs(lineEpoch(l[0])-Date.now())>20*DAY) continue; const o={l,at:Date.now(),src}; try{localStorage.setItem(ISS_KEY,JSON.stringify(o));}catch(e){} return o;}catch(e){}
+  const text=async(u,ms)=>new TextDecoder().decode(await fetchBuf(u,ms||9000)), json=async u=>{const j=JSON.parse(await text(u));return [j.line1,j.line2];};
+  for(const [src,get] of [['CelesTrak',async()=>ommLines(await text('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=csv',18000))],['Where the ISS at?',()=>json('https://api.wheretheiss.at/v1/satellites/25544/tles')],['TLE API',()=>json('https://tle.ivanstanojevic.me/api/tle/25544')]]){
+    try{const l=await get(); if(!good(l,Date.now())) continue; const o={l,at:Date.now(),src}; try{localStorage.setItem(ISS_KEY,JSON.stringify(o));}catch(e){} return o;}catch(e){}
   }
   if(old) return old; throw new Error('Bahndaten');
 }
@@ -3656,18 +3662,19 @@ let wx=null, wxJob=0, wxKey='';        // {t0, low, mid, high, all} hourly, or {
 async function loadWeather(){
   const id=++wxJob, here={lat:state.lat,lon:state.lon}; wx=null; wxKey=''; renderWeather(); if(!live()) return;
   try{
-    let raw=null, old=0;
+    let raw=null, old=0; const known=await freshOf(wxUrl(here));
     const spotsW=[here,...[1,-1].map(d=>{       // the sky that low sun has to come through
       const ob=new Astronomy.Observer(here.lat,here.lon,0), e=Astronomy.SearchRiseSet('Sun',ob,d,new Date(),2), az=e?bodyPos('Sun',e.date.getTime(),{obs:ob,pf:1}).az*D2R:0, c=e?60/111.2:0; return {lat:clamp(here.lat+c*Math.cos(az),-85,85),lon:((here.lon+c*Math.sin(az)/Math.max(0.1,Math.cos(here.lat*D2R))+540)%360)-180};})];
+    if(known) raw=await known.arrayBuffer(); else
     try{if(offline) throw new Error('offline');raw=await fetchBuf('https://api.open-meteo.com/v1/forecast?latitude='+spotsW.map(q=>q.lat.toFixed(3)).join(',')+'&longitude='+spotsW.map(q=>q.lon.toFixed(3)).join(',')+'&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&forecast_days=16&timeformat=unixtime&timezone=UTC',15000);}
     catch(e){const r=store&&await store.match(wxUrl(here)); if(!r) throw e; old=+r.headers.get('x-stand')||1; raw=await r.arrayBuffer();}
     if(id!==wxJob) return;
     const all=JSON.parse(new TextDecoder().decode(raw)), j=Array.isArray(all)?all[0]:all;
     const h=j.hourly; if(!h||!Array.isArray(h.time)||!h.time.length||!Array.isArray(h.cloud_cover)) throw new Error('Wetterformat');
     const col=k=>h.time.map((_,i)=>{const v=(h[k]||[])[i];return typeof v==='number'?v:null;});
-    wx={t0:h.time[0]*1000,n:h.time.length,all:col('cloud_cover'),low:col('cloud_cover_low'),mid:col('cloud_cover_mid'),high:col('cloud_cover_high'),at:old||Date.now(),old};
+    wx={t0:h.time[0]*1000,n:h.time.length,all:col('cloud_cover'),low:col('cloud_cover_low'),mid:col('cloud_cover_mid'),high:col('cloud_cover_high'),at:old||(known?+known.headers.get('x-stand'):Date.now()),old};
     wx.gate=[1,2].map(i=>{const g=Array.isArray(all)&&all[i]&&all[i].hourly;return g&&Array.isArray(g.cloud_cover_low)&&g.time&&g.time[0]===h.time[0]?g.cloud_cover_low:null;});      // low clouds 60 km towards sunrise and sunset
-    if(!old&&store) store.put(wxUrl(here),new Response(raw,{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{});
+    if(!old&&!known&&store) store.put(wxUrl(here),new Response(raw,{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{});
   }catch(e){if(id!==wxJob) return; wx={fail:true};}
   wxKey=''; renderWeather(); renderBest();
 }
@@ -3689,7 +3696,7 @@ function renderWeather(){
   const row=(name,val,text)=>{const e=el('div','ev'),t=el('div','top');t.append(el('span',null,name),el('strong',null,val));e.append(t,el('div','sub',text));card.append(e);};
   if(!live()){const e=el('div','ev');e.append(el('div','sub','Die Vorhersage kommt aus dem Netz und erscheint nur auf deiner selbst gehosteten Seite.'));card.append(e);return;}
   if(!wx){const e=el('div','ev');e.append(el('div','sub','Vorhersage wird geladen …'));card.append(e);return;}
-  if(wx.fail){const e=el('div','ev');e.append(el('div','sub',offline?'Ohne Empfang gibt es für diesen Ort keine gespeicherte Vorhersage.':'Die Vorhersage ist gerade nicht erreichbar.'));card.append(e);return;}
+  if(wx.fail){const e=el('div','ev');e.append(el('div','sub',offline?'Ohne Empfang gibt es für diesen Ort keine gespeicherte Vorhersage.':wxDown('Die Vorhersage ist gerade nicht erreichbar.')));card.append(e);return;}
   let any=false; const part=c=>c.low===null?'':'tief '+Math.round(c.low)+' %, mittel '+Math.round(c.mid||0)+' %, hoch '+Math.round(c.high||0)+' %';
   for(const [name,e] of [['Sonnenaufgang',day.sun.rise],['Sonnenuntergang',day.sun.set]]){
     const c=e&&cloudAt(e.t); if(!c) continue; any=true; row(name+' '+hm(e.t,state.tz),Math.round(c.all)+' %',sunVerdict(c)+' · '+part(c));
@@ -3883,12 +3890,14 @@ function wantSite(){
 async function loadSite(id){
   const here={lat:state.lat,lon:state.lon}, z=profile?Math.round(profile.obsH-state.eye):null, base='latitude='+here.lat.toFixed(3)+'&longitude='+here.lon.toFixed(3)+'&timeformat=unixtime&timezone=UTC&hourly=';
   const get=async(url,name)=>{
+    const now=await freshOf(name); if(now) return {h:(await now.json()).hourly,old:0};
     try{if(offline) throw new Error('offline'); const b=await fetchBuf(url,15000), j=JSON.parse(new TextDecoder().decode(b)); if(!j.hourly||!Array.isArray(j.hourly.time)||!j.hourly.time.length) throw new Error('Wetterformat'); if(store) store.put(name,new Response(b,{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{}); return {h:j.hourly,old:0};}
     catch(e){const q=store&&await store.match(name); if(!q) throw e; return {h:(await q.json()).hourly,old:+q.headers.get('x-stand')||1};}
   };
-  const [a,b]=await Promise.allSettled([get('https://api.open-meteo.com/v1/forecast?'+base+['temperature_2m','apparent_temperature','dew_point_2m','precipitation','snowfall','freezing_level_height','wind_speed_10m','wind_direction_10m','wind_gusts_10m',...WIND_P.flatMap(p=>['wind_speed_'+p+'hPa','geopotential_height_'+p+'hPa'])].join(',')+(z===null?'':'&elevation='+z)+'&forecast_days=7',siteUrl(here)),
-    get('https://air-quality-api.open-meteo.com/v1/air-quality?'+base+'aerosol_optical_depth,dust&forecast_days=5',airUrl(here))]);
-  if(id!==siteJob) return; if(a.status!=='fulfilled') throw a.reason; site.wx=a.value; site.air=b.status==='fulfilled'?b.value:null; site.z=z; site.at=Date.now(); siteKey=''; siteNow(); renderTrip();
+  const main=get('https://api.open-meteo.com/v1/forecast?'+base+['temperature_2m','apparent_temperature','dew_point_2m','precipitation','snowfall','freezing_level_height','wind_speed_10m','wind_direction_10m','wind_gusts_10m',...WIND_P.flatMap(p=>['wind_speed_'+p+'hPa','geopotential_height_'+p+'hPa'])].join(',')+(z===null?'':'&elevation='+z)+'&forecast_days=7',siteUrl(here)), air=
+    get('https://air-quality-api.open-meteo.com/v1/air-quality?'+base+'aerosol_optical_depth,dust&forecast_days=5',airUrl(here)).catch(()=>null);
+  const a=await main; if(id!==siteJob) return; site.wx=a; site.air=null; site.z=z; site.at=Date.now(); siteKey=''; siteNow(); renderTrip();
+  const b=await air; if(id!==siteJob||!b) return; site.air=b; site.at=Date.now()+1; siteKey=''; siteNow();      // haze comes from a second service and may take longer
 }
 const hourOf=(q,t)=>{if(!q) return -1; const i=Math.round((t/1000-q.h.time[0])/3600);return i>=0&&i<q.h.time.length?i:-1;};
 function siteAt(t){
@@ -3901,7 +3910,7 @@ function siteNow(){
   const card=$('siteCard'), hour=Math.round(state.t/3600000), key=[hour,site.at||0,site.fail,live(),day&&day.key].join('|'); if(!day||key===siteKey) return; siteKey=key; card.textContent='';
   const h=el('h3',null,'Wetter am Standort '), wd=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short'}); h.append(el('span',null,wd.format(hour*3600000)+', '+hm(hour*3600000,state.tz))); card.append(h);
   const say=t=>{const e=el('div','ev');e.append(el('div','sub',t));card.append(e);}, row=(n,v,...t)=>{const e=el('div','ev'),q=el('div','top');q.append(el('span',null,n),el('strong',null,v));e.append(q);for(const x of t) if(x) e.append(el('div',x[0]==='!'?'warnText':'sub',x[0]==='!'?x.slice(1):x));card.append(e);};
-  if(!live()) return say('Das Wetter kommt aus dem Netz und erscheint nur auf deiner selbst gehosteten Seite.'); if(site.fail) return say(offline?'Ohne Empfang gibt es für diesen Ort kein gespeichertes Wetter.':'Das Wetter ist gerade nicht erreichbar.'); if(!site.wx) return say('Wetter wird geladen …');
+  if(!live()) return say('Das Wetter kommt aus dem Netz und erscheint nur auf deiner selbst gehosteten Seite.'); if(site.fail) return say(offline?'Ohne Empfang gibt es für diesen Ort kein gespeichertes Wetter.':wxDown('Das Wetter ist gerade nicht erreichbar.')); if(!site.wx) return say('Wetter wird geladen …');
   const w=siteAt(state.t); if(!w||w.temp===null) say('Für diese Zeit gibt es kein Wetter, die Vorhersage reicht 7 Tage.');
   else{
     const down=bodyPos('Sun',state.t,day.o).geo<-3, line=w.zero===null?null:Math.max(0,Math.round((w.zero-300)/100)*100);
