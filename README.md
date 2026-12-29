@@ -6,6 +6,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 
 ## Was die App zeigt
 
+- „Was lohnt sich?“: die nächsten 7 Tage auf einen Blick, mit Alpenglühen, dunklen Nächten, Vollmond am Grat und Himmelsereignissen, bewertet nach der Wolkenvorhersage
 - Panorama mit Berghorizont, Bahnen von Sonne und Mond, Mondphase und Licht zu Datum und Uhrzeit
 - Auf- und Untergangszeiten über den Bergen, im Vergleich zum flachen Horizont
 - Dämmerung, blaue und goldene Stunde (nach Sonnenstand, ohne Berge)
@@ -16,6 +17,8 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
+- Belichtungshilfe: Startwerte für Landschaft, Sterne, Mond und Finsternisse passend zu Kamera, Brennweite und Blende, dazu Abstand und Bildzahl für Zeitraffer
+- Jahresübersicht: für jeden Tag, wann die Sonne über den Bergen steht und in welcher Zeit gar keine Sonne kommt
 - Gipfelnamen im Panorama
 - Wolkenvorhersage für Sonnenaufgang, Sonnenuntergang und Nacht (bis 16 Tage)
 - Favoriten, gespeichert nur im jeweiligen Browser
@@ -49,6 +52,8 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Das mitgelieferte Höhenmodell hat etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Scharfe Grate sind leicht abgerundet, Hänge und Häuser näher als etwa 300 m nur grob erfasst. Dort hilft nur der Blick vor Ort.
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
 - Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
+- Die Chancen unter „Was lohnt sich?“ schätzen nur, ob die Wolken mitspielen. Für tiefes Licht zählt auch die Bewölkung 60 km in Richtung der Sonne.
+- Die Belichtungswerte sind Startwerte für klaren Himmel. Mach bei wichtigen Aufnahmen eine Belichtungsreihe. Der Eintrag „S1R II“ rechnet mit 4,4 µm Pixelabstand und passt auch für andere Vollformatkameras mit 44 bis 47 Megapixeln.
 
 ## Sicherheit
 
@@ -65,3 +70,4 @@ Bei einer Sonnenfinsternis nie ohne geprüfte Sonnenfinsternis-Brille zur Sonne 
 - **Gipfelnamen:** © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), aufbereitet von [caelis-landmarks](https://github.com/Dazix/caelis-landmarks); `data/peaks.json` ist ein gefilterter Auszug daraus und steht ebenfalls unter der ODbL
 - **Wolken:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
 - **Sternschnuppen:** Zeitpunkte, Radianten und Raten nach dem [IMO Meteor Shower Calendar 2027](https://imo.net/files/meteor-shower/cal2027.pdf)
+- **Belichtung:** Sterne nach der NPF-Regel von Frédéric Michaud (Société Astronomique du Havre), Finsternisse nach den Belichtungstabellen von Fred Espenak, Tages- und Dämmerungslicht nach P. M. Janiczek und J. A. DeYoung, [USNO Circular 171](https://apps.dtic.mil/sti/pdfs/AD1112511.pdf)
