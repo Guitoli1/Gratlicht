@@ -1,14 +1,16 @@
 /* Gratlicht: keeps the page itself available without a connection.
    Height data, summit names and forecasts of saved places are stored by the page (index.html). */
-const CACHE='gratlicht-seite-3';
+const CACHE='gratlicht-seite-4';
 const OWN=['./','manifest.json','data/meta.json','data/sky.json','icons/icon-32.png','icons/icon-180.png','icons/icon-192.png'];
 const LIB='https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js';
+const EXTRA='https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js';        // orbit of the space station, the page works without it
 const HOSTS=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
   await c.addAll(OWN);
   await c.put(LIB,await fetch(LIB,{mode:'cors',credentials:'omit'}));
+  try{const r=await fetch(EXTRA,{mode:'cors',credentials:'omit'});if(r.ok) await c.put(EXTRA,r);}catch(_){}
   // the typeface: its stylesheet and the files named there; the page also works without it
   try{
     const html=await (await c.match('./')).text(), css=(html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"']*/)||[''])[0].replace(/&amp;/g,'&');

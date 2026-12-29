@@ -16,6 +16,8 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Standort-Suche: Gipfel wählen und auf der Karte sehen, von wo aus Sonne oder Mond genau dahinter steht
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
+- Nebelmeer: Vorhersage der Obergrenze für die nächsten 7 Tage und Ansicht im Panorama mit wählbarer Höhe
+- Überflüge der Raumstation ISS für 10 Tage, geprüft mit Bergen und Erdschatten, mit Bahn im Panorama
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Belichtungshilfe: Startwerte für Landschaft, Sterne, Mond und Finsternisse passend zu Kamera, Brennweite und Blende, dazu Abstand und Bildzahl für Zeitraffer
 - Jahresübersicht: für jeden Tag, wann die Sonne über den Bergen steht und in welcher Zeit gar keine Sonne kommt
@@ -25,6 +27,8 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Offline-Modus: Einmal mit Empfang geöffnete Favoriten gehen auch ohne Netz
 - Schwenken: Das Panorama folgt der Bewegung des Handys
 - Karte, Ortssuche und eigener Standort
+
+Unter dem Panorama teilen sich die Angaben auf vier Bereiche auf: **Zeiten**, **Planen**, **Bild** und **Nacht**.
 
 Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Für andere Orte lädt die App Geländekacheln aus dem Netz. Sind sie nicht erreichbar, steht das in der App, und die Zeiten gelten dann für einen flachen Horizont.
 
@@ -38,11 +42,11 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, die Wolkenvorhersage von Open-Meteo und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, die Bahndaten der ISS von CelesTrak (ersatzweise von TLE API oder Where the ISS at?) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
 
 ## Ohne Empfang nutzen
 
-Öffne die App und jeden gewünschten Favoriten einmal mit Empfang. Unter der Favoritenleiste steht, welche Orte offline bereit sind. Gespeichert werden Gelände, Gipfelnamen und die letzte Wolkenvorhersage, grob 10 MB je Ort. Neben den Favoriten bleiben die sechs zuletzt geöffneten Orte erhalten.
+Öffne die App und jeden gewünschten Favoriten einmal mit Empfang. Unter der Favoritenleiste steht, welche Orte offline bereit sind. Gespeichert werden Gelände, Gipfelnamen, die letzte Wolken- und Nebelvorhersage und die Bahn der ISS, grob 10 MB je Ort. Neben den Favoriten bleiben die sechs zuletzt geöffneten Orte erhalten.
 
 Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicherte Daten von Webseiten nach längerer Pause löschen, Safari tut das nach etwa einer Woche ohne Besuch. Auf dem iPhone hat die App auf dem Startbildschirm einen eigenen Speicher: Favoriten aus Safari erscheinen dort nicht, also erst ablegen, dann Favoriten merken.
 
@@ -53,6 +57,8 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
 - Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
 - Die Chancen unter „Was lohnt sich?“ schätzen nur, ob die Wolken mitspielen. Für tiefes Licht zählt auch die Bewölkung 60 km in Richtung der Sonne.
+- Die Nebelobergrenze ist aus Feuchte und Temperatur weniger Höhenstufen geschätzt, Fehler von 200 m und mehr sind normal. Nebel in engen Tälern kennt das Wettermodell oft nicht. Das Bild zeigt eine glatte Nebeldecke ohne Bergschatten.
+- Die ISS ändert öfter ihre Bahn. In den ersten Tagen stimmen die Zeiten meist auf wenige Sekunden, danach können sie um Minuten abweichen. Die Helligkeit ist ein Richtwert.
 - Die Belichtungswerte sind Startwerte für klaren Himmel. Mach bei wichtigen Aufnahmen eine Belichtungsreihe. Der Eintrag „S1R II“ rechnet mit 4,4 µm Pixelabstand und passt auch für andere Vollformatkameras mit 44 bis 47 Megapixeln.
 
 ## Sicherheit
@@ -68,6 +74,7 @@ Bei einer Sonnenfinsternis nie ohne geprüfte Sonnenfinsternis-Brille zur Sonne 
 - **Berechnung von Sonne, Mond und Planeten:** [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT)
 - **Sterne, Sternbilder, Milchstraße:** [d3-celestial](https://github.com/ofrohn/d3-celestial), © 2015 Olaf Frohn (BSD-3-Clause), Lizenztext in `data/LICENSE-d3-celestial.txt`
 - **Gipfelnamen:** © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), aufbereitet von [caelis-landmarks](https://github.com/Dazix/caelis-landmarks); `data/peaks.json` ist ein gefilterter Auszug daraus und steht ebenfalls unter der ODbL
-- **Wolken:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
+- **Wolken und Nebel:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
+- **Raumstation ISS:** Bahndaten von [CelesTrak](https://celestrak.org/), ersatzweise [TLE API](https://tle.ivanstanojevic.me/) und [Where the ISS at?](https://wheretheiss.at/); Bahnrechnung (SGP4) mit [satellite.js](https://github.com/shashwatak/satellite-js) (MIT)
 - **Sternschnuppen:** Zeitpunkte, Radianten und Raten nach dem [IMO Meteor Shower Calendar 2027](https://imo.net/files/meteor-shower/cal2027.pdf)
 - **Belichtung:** Sterne nach der NPF-Regel von Frédéric Michaud (Société Astronomique du Havre), Finsternisse nach den Belichtungstabellen von Fred Espenak, Tages- und Dämmerungslicht nach P. M. Janiczek und J. A. DeYoung, [USNO Circular 171](https://apps.dtic.mil/sti/pdfs/AD1112511.pdf)
