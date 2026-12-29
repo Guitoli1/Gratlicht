@@ -17,6 +17,12 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
 - Nebelmeer nach der Wettervorhersage: Obergrenze für die nächsten 7 Tage, im Panorama zu sehen, sobald für die gewählte Uhrzeit Nebel vorhergesagt ist. Unter „Bild“ lässt sich Nebel in beliebiger Höhe auch simulieren
+- Kamera-Ansicht (nur auf dem Handy über https): Bahnen von Sonne, Mond und Milchstraße, Grat und Gipfel im Live-Bild, dazu ein Foto mit den eingezeichneten Bahnen
+- Bildideen: Ort, Zeit, Blick, Brennweite und Notiz merken, mit Wolken-Chance und Kalendereintrag
+- Aufbruchszeit aus Gehzeit, Anfahrt und Aufbauzeit, mit Hinweis zur Stirnlampe
+- Wetter am Standort in seiner Höhe: Temperatur, Wind, Böen, Niederschlag, Schneefallgrenze, Dunst und Saharastaub
+- Polarlicht-Hinweis für die nächsten 3 Nächte
+- Panorama als Bild speichern oder teilen
 - Überflüge der Raumstation ISS für 10 Tage, geprüft mit Bergen und Erdschatten, mit Bahn im Panorama
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Belichtungshilfe: Startwerte für Landschaft, Sterne, Mond und Finsternisse passend zu Kamera, Brennweite und Blende, dazu Abstand und Bildzahl für Zeitraffer
@@ -28,7 +34,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Schwenken: Das Panorama folgt der Bewegung des Handys
 - Karte, Ortssuche und eigener Standort
 
-Unter dem Panorama teilen sich die Angaben auf vier Bereiche auf: **Zeiten**, **Planen**, **Bild** und **Nacht**.
+Unter dem Panorama teilen sich die Angaben auf fünf Bereiche auf: **Zeiten**, **Planen**, **Wetter**, **Bild** und **Nacht**.
 
 Im Ordner `data` liegen Höhendaten für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Für andere Orte lädt die App Geländekacheln aus dem Netz. Sind sie nicht erreichbar, steht das in der App, und die Zeiten gelten dann für einen flachen Horizont.
 
@@ -42,7 +48,7 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, die Bahndaten der ISS von CelesTrak (ersatzweise von TLE API oder Where the ISS at?) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, Wetter am Standort und Dunst (Open-Meteo), die Polarlicht-Vorhersage von NOAA SWPC, die Bahndaten der ISS von CelesTrak (ersatzweise von TLE API oder Where the ISS at?) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
 
 ## Ohne Empfang nutzen
 
@@ -58,6 +64,10 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
 - Die Chancen unter „Was lohnt sich?“ schätzen nur, ob die Wolken mitspielen. Für tiefes Licht zählt auch die Bewölkung 60 km in Richtung der Sonne.
 - Die Nebelobergrenze ist aus Feuchte und Temperatur weniger Höhenstufen geschätzt, Fehler von 200 m und mehr sind normal. Nebel in engen Tälern kennt das Wettermodell oft nicht. Das Bild zeigt eine glatte Nebeldecke ohne Bergschatten.
+- Die Kamera-Ansicht braucht einmal Ausrichten von Hand, der Kompass im Handy liegt oft einige Grad daneben. Sie rechnet für den gewählten Standort, nicht für den Ort des Handys. Das Kamerabild bleibt auf dem Gerät.
+- Bildideen liegen nur im Browser. Wer die Browserdaten löscht, löscht auch sie.
+- Die Schneefallgrenze ist grob: Nullgradgrenze minus 300 m. Die Gehzeit folgt der Faustregel DIN 33466 (4 km/h, 300 m Aufstieg oder 500 m Abstieg je Stunde) ohne Pausen.
+- Beim Polarlicht ist die nötige Stärke (Kp) aus der geomagnetischen Breite geschätzt.
 - Die ISS ändert öfter ihre Bahn. In den ersten Tagen stimmen die Zeiten meist auf wenige Sekunden, danach können sie um Minuten abweichen. Die Helligkeit ist ein Richtwert.
 - Die Belichtungswerte sind Startwerte für klaren Himmel. Mach bei wichtigen Aufnahmen eine Belichtungsreihe. Der Eintrag „S1R II“ rechnet mit 4,4 µm Pixelabstand und passt auch für andere Vollformatkameras mit 44 bis 47 Megapixeln.
 
@@ -74,7 +84,9 @@ Bei einer Sonnenfinsternis nie ohne geprüfte Sonnenfinsternis-Brille zur Sonne 
 - **Berechnung von Sonne, Mond und Planeten:** [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT)
 - **Sterne, Sternbilder, Milchstraße:** [d3-celestial](https://github.com/ofrohn/d3-celestial), © 2015 Olaf Frohn (BSD-3-Clause), Lizenztext in `data/LICENSE-d3-celestial.txt`
 - **Gipfelnamen:** © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), aufbereitet von [caelis-landmarks](https://github.com/Dazix/caelis-landmarks); `data/peaks.json` ist ein gefilterter Auszug daraus und steht ebenfalls unter der ODbL
-- **Wolken und Nebel:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
+- **Wetter, Wolken und Nebel:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
+- **Dunst und Staub:** Copernicus-Atmosphärendienst [CAMS](https://atmosphere.copernicus.eu/) über Open-Meteo
+- **Polarlicht:** Kp-Vorhersage von [NOAA SWPC](https://www.swpc.noaa.gov/)
 - **Raumstation ISS:** Bahndaten von [CelesTrak](https://celestrak.org/), ersatzweise [TLE API](https://tle.ivanstanojevic.me/) und [Where the ISS at?](https://wheretheiss.at/); Bahnrechnung (SGP4) mit [satellite.js](https://github.com/shashwatak/satellite-js) (MIT)
 - **Sternschnuppen:** Zeitpunkte, Radianten und Raten nach dem [IMO Meteor Shower Calendar 2027](https://imo.net/files/meteor-shower/cal2027.pdf)
 - **Belichtung:** Sterne nach der NPF-Regel von Frédéric Michaud (Société Astronomique du Havre), Finsternisse nach den Belichtungstabellen von Fred Espenak, Tages- und Dämmerungslicht nach P. M. Janiczek und J. A. DeYoung, [USNO Circular 171](https://apps.dtic.mil/sti/pdfs/AD1112511.pdf)
