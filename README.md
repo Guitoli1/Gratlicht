@@ -16,7 +16,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Standort-Suche: Gipfel wählen und auf der Karte sehen, von wo aus Sonne oder Mond genau dahinter steht
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
-- Nebelmeer: Vorhersage der Obergrenze für die nächsten 7 Tage und Ansicht im Panorama mit wählbarer Höhe
+- Nebelmeer nach der Wettervorhersage: Obergrenze für die nächsten 7 Tage, im Panorama zu sehen, sobald für die gewählte Uhrzeit Nebel vorhergesagt ist. Unter „Bild“ lässt sich Nebel in beliebiger Höhe auch simulieren
 - Überflüge der Raumstation ISS für 10 Tage, geprüft mit Bergen und Erdschatten, mit Bahn im Panorama
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Belichtungshilfe: Startwerte für Landschaft, Sterne, Mond und Finsternisse passend zu Kamera, Brennweite und Blende, dazu Abstand und Bildzahl für Zeitraffer
