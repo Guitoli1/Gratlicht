@@ -12,6 +12,9 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Nachthimmel mit Sternen, Sternbildern, Milchstraße und Planeten, dazu die dunkle Zeit der Nacht und das galaktische Zentrum
 - Sonnenlicht und Schatten auf den Bergen, dazu das Alpenglühen: welche Gipfel zuerst und zuletzt Sonne haben
 - Termin-Finder: Gipfel im Panorama antippen und sehen, wann Sonne, Mond oder Milchstraße dort steht, mit Eintrag für den Kalender
+- Standort-Suche: Gipfel wählen und auf der Karte sehen, von wo aus Sonne oder Mond genau dahinter steht
+- Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
+- Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
 - Kamera-Rahmen: Bildausschnitt am Vollformat für 14 bis 600 mm, hoch und quer
 - Gipfelnamen im Panorama
 - Wolkenvorhersage für Sonnenaufgang, Sonnenuntergang und Nacht (bis 16 Tage)
@@ -47,6 +50,10 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
 - Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
 
+## Sicherheit
+
+Bei einer Sonnenfinsternis nie ohne geprüfte Sonnenfinsternis-Brille zur Sonne schauen, auch nicht durch Sucher, Fernglas oder Teleobjektiv. Die Kamera braucht einen Sonnenfilter. Die Standort-Suche kennt weder Wege noch Privatgrund, Absturzgelände oder Wetter.
+
 ## Quellen und Lizenzen
 
 - **Höhendaten in der Nähe:** AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; umgerechnet und gerundet
@@ -57,3 +64,4 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - **Sterne, Sternbilder, Milchstraße:** [d3-celestial](https://github.com/ofrohn/d3-celestial), © 2015 Olaf Frohn (BSD-3-Clause), Lizenztext in `data/LICENSE-d3-celestial.txt`
 - **Gipfelnamen:** © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), aufbereitet von [caelis-landmarks](https://github.com/Dazix/caelis-landmarks); `data/peaks.json` ist ein gefilterter Auszug daraus und steht ebenfalls unter der ODbL
 - **Wolken:** [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), kostenlos für nicht kommerzielle Nutzung
+- **Sternschnuppen:** Zeitpunkte, Radianten und Raten nach dem [IMO Meteor Shower Calendar 2027](https://imo.net/files/meteor-shower/cal2027.pdf)

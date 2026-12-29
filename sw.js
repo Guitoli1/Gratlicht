@@ -1,6 +1,6 @@
 /* Gratlicht: keeps the page itself available without a connection.
    Height data, summit names and forecasts of saved places are stored by the page (index.html). */
-const CACHE='gratlicht-seite-1';
+const CACHE='gratlicht-seite-2';
 const OWN=['./','manifest.json','data/meta.json','data/sky.json','icons/icon-32.png','icons/icon-180.png','icons/icon-192.png'];
 const LIB='https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js';
 const HOSTS=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
