@@ -17,6 +17,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
 - Nebelmeer nach der Wettervorhersage: Obergrenze für die nächsten 7 Tage, im Panorama zu sehen, sobald für die gewählte Uhrzeit Nebel vorhergesagt ist. Unter „Bild“ lässt sich Nebel in beliebiger Höhe auch simulieren
+- Mit der Drohne über den Nebel: Orte im Umkreis von 10 bis 40 km, die über dem vorhergesagten oder angenommenen Nebel liegen und freien Blick darauf haben, mit Parkplatz in der Nähe, Luftbild, Route und dem Blick aus 100 m Höhe im Panorama
 - Kamera-Ansicht (nur auf dem Handy über https): Bahnen von Sonne, Mond und Milchstraße, Grat und Gipfel im Live-Bild, dazu ein Foto mit den eingezeichneten Bahnen
 - Bildideen: Ort, Zeit, Blick, Brennweite und Notiz merken, mit Wolken-Chance und Kalendereintrag
 - Aufbruchszeit aus Gehzeit, Anfahrt und Aufbauzeit, mit Hinweis zur Stirnlampe
@@ -48,7 +49,7 @@ Ein Doppelklick auf `index.html` reicht nicht für alles: Der Browser lädt dann
 
 ## Internet und Daten
 
-Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, Wetter am Standort und Dunst (Open-Meteo), die Polarlicht-Vorhersage von NOAA SWPC, die Bahndaten der ISS von CelesTrak (ersatzweise von Where the ISS at? oder TLE API) und Ortssuchen von Nominatim (OpenStreetMap). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
+Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, Geländekacheln von Amazon S3, Gipfelnamen von GitHub, Wolken- und Nebelvorhersage von Open-Meteo, Wetter am Standort und Dunst (Open-Meteo), die Polarlicht-Vorhersage von NOAA SWPC, die Bahndaten der ISS von CelesTrak (ersatzweise von Where the ISS at? oder TLE API), Ortssuchen von Nominatim und, nur auf Knopfdruck, Aussichtspunkte und Parkplätze von Overpass (OpenStreetMap, ersatzweise overpass.private.coffee). Diese Dienste sehen dabei die übliche Verbindung, die angefragten Kacheln, die Koordinaten des Ortes und den Suchtext. Bewegungsdaten des Handys bleiben im Browser. Der zuletzt gewählte Ort, die Einstellungen und die Offline-Daten bleiben im Browser gespeichert. Der Knopf „Google Kalender“ übergibt Titel, Zeit und Koordinaten des Termins an Google, die Kalenderdatei entsteht nur auf deinem Gerät.
 
 ## Ohne Empfang nutzen
 
