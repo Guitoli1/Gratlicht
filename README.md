@@ -18,6 +18,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
 - Nebelmeer nach der Wettervorhersage: Obergrenze für die nächsten 7 Tage, im Panorama zu sehen, sobald für die gewählte Uhrzeit Nebel vorhergesagt ist. Unter „Bild“ lässt sich Nebel in beliebiger Höhe auch simulieren
 - Mit der Drohne über den Nebel: Orte im Umkreis von 10 bis 40 km, die über dem vorhergesagten oder angenommenen Nebel liegen und freien Blick darauf haben, mit Parkplatz in der Nähe, Luftbild, Route und dem Blick aus 100 m Höhe im Panorama
+- „Von hier fliegen“: öffnet Ort, Zeit und Blickrichtung in der Schwester-App [Gratflug](https://guitoli1.github.io/Gratflug/) mit der Vorschau aus der Drohne, Licht auf dem Motiv und Wind in Flughöhe. Zu finden unter „Bild“ und bei jedem Ort über dem Nebel
 - Kamera-Ansicht (nur auf dem Handy über https): Bahnen von Sonne, Mond und Milchstraße, Grat und Gipfel im Live-Bild, dazu ein Foto mit den eingezeichneten Bahnen
 - Bildideen: Ort, Zeit, Blick, Brennweite und Notiz merken, mit Wolken-Chance und Kalendereintrag
 - Aufbruchszeit aus Gehzeit, Anfahrt und Aufbauzeit, mit Hinweis zur Stirnlampe

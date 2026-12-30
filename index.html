@@ -183,7 +183,8 @@ th{font-weight:700;color:var(--muted)}
 #tabs button[aria-selected=true]{color:var(--text);border-color:var(--glow);font-weight:700}
 .area[hidden]{display:none}
 #toolCard button,#shotCard>button{width:100%;display:block;text-align:left;padding:7px 12px;margin-top:6px;line-height:1.3}
-#toolCard button b,#shotCard>button b{display:block;color:var(--glow)}#toolCard button span,#shotCard>button span{color:var(--muted);font-size:.88rem}
+#shotCard>a{display:block;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:7px 12px;margin-top:6px;line-height:1.3;color:var(--text);text-decoration:none}
+#toolCard button b,#shotCard>button b,#shotCard>a b{display:block;color:var(--glow)}#toolCard button span,#shotCard>button span,#shotCard>a span{color:var(--muted);font-size:.88rem}
 #goRow button{flex:1 1 auto;padding:0 7px;font-size:.9rem}
 #fogBar{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:2px 10px;margin:8px 12px 2px;background:var(--surface);border-radius:12px;padding:4px 4px 6px 12px}
 #fogBar[hidden]{display:none}
@@ -199,7 +200,7 @@ th{font-weight:700;color:var(--muted)}
 #bestList{list-style:none;margin:0;padding:0}
 #bestList:empty{display:none}
 #bestList .go span,#droneList .go span,#ideaList .go span{display:block}
-.dBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.dBox button{flex:1 1 100%}.dBox a{flex:1 1 120px;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;text-align:center;text-decoration:none;font-size:.92rem}
+.dBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.dBox button,.dBox .fly{flex:1 1 100%}.dBox a{flex:1 1 120px;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;text-align:center;text-decoration:none;font-size:.92rem}
 #droneCard{scroll-margin-top:58px}#droneGo{align-self:end}#droneSay{margin:8px 0}
 #bestNote{margin:4px 0 0;color:var(--muted);font-size:.86rem}
 .pill{flex:none;align-self:flex-start;font-style:normal;font-weight:400;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
@@ -516,6 +517,7 @@ footer p{max-width:70ch}
     </form>
     <button type="button" id="shareBtn"><b>Bild teilen</b><span>Das Panorama mit Ort und Zeit als Foto speichern oder verschicken</span></button>
     <button type="button" id="camBtn" hidden><b>Kamera-Ansicht</b><span>Bahnen von Sonne, Mond und Milchstraße im Live-Bild</span></button>
+    <a id="flyBtn" href="https://guitoli1.github.io/Gratflug/" target="_blank" rel="noopener"><b>Von hier fliegen</b><span>Ort, Zeit und Blick in Gratflug öffnen: Vorschau aus der Drohne, Licht auf dem Motiv und Wind</span></a>
     <p class="fine" id="shotNote" role="status"></p>
    </div>
    <div id="viewCard" class="card">
@@ -3700,6 +3702,9 @@ function renderDrone(){
   p.append('Bleib über dem Nebel: Darin siehst du die Drohne nicht mehr, und bei Frost vereisen die Propeller. In der offenen Kategorie gelten höchstens 120 m Abstand zum nächsten Punkt am Boden und ständiger Sichtkontakt. Ob du dort fliegen darfst, zeigen die amtlichen Karten für ',link('Deutschland','https://maptool-dipul.dfs.de/'),', ',link('Österreich','https://map.dronespace.at/'),' und die ',link('Schweiz','https://map.aviation.admin.ch/'),'. Die Obergrenze des Nebels kann um 200 m danebenliegen, Wald und Zufahrt zeigt das Luftbild.'); card.append(p);
 }
 const kmText=m=>m<950?nf(Math.round(m/50)*50)+' m':nf(m/1000,m<9950?1:0)+' km';
+// opens the sister app Gratflug at this place, moment and view; it reads the same kind of link as this page
+const flyUrl=o=>'https://guitoli1.github.io/Gratflug/#ort='+o.lat.toFixed(5)+','+o.lon.toFixed(5)+'&t='+Math.round(o.t/1000)+'&blick='+norm360(o.yaw).toFixed(1)+(o.fog?'&nebel='+Math.round(o.fog):'')+(o.tilt?'&neigung='+o.tilt.toFixed(1):'')+'&name='+encodeURIComponent(o.name);
+const flyHere=()=>{$('flyBtn').href=flyUrl({lat:state.lat,lon:state.lon,name:state.name,t:state.t,yaw:state.yaw,fog:state.fogSim?state.fogH:0,tilt:state.drone?Math.max(state.pitch,-14):0});};
 function droneRow(q,i){
   const li=el('li'), b=el('button','go'), top=el('b'), ev=drone.ev, on=drone.open===i; b.type='button'; b.setAttribute('aria-expanded',String(on));
   top.append(el('i',null,q.name),el('em','pill'+(q.over>=200?' good':''),nf(q.over)+' m darüber'));
@@ -3710,7 +3715,7 @@ function droneRow(q,i){
   if(ev.t) li.append(calButton(li,{t:ev.t,title:'Nebelmeer von oben, '+q.name,sub:'Nebel bis etwa '+nf(ev.top)+' m, du stehst etwa '+nf(q.over)+' m darüber',look:{az:q.look,alt:0},event:true,at:{place:q.name,lat:q.lat,lon:q.lon,tz:state.tz}},q.name));
   if(on){
     const box=el('div','dBox'), v=el('button',null,'Blick der Drohne ansehen'), a=el('a',null,'Luftbild'), r=el('a',null,'Route'), pos=q.lat.toFixed(5)+','+q.lon.toFixed(5), to=q.park?q.park.lat.toFixed(5)+','+q.park.lon.toFixed(5):pos; v.type='button'; v.addEventListener('click',()=>droneGo(q));
-    a.href='https://www.google.com/maps/@?api=1&map_action=map&center='+encodeURIComponent(pos)+'&zoom=16&basemap=satellite'; r.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(to); r.textContent=q.park?'Route zum Parkplatz':'Route'; for(const x of [a,r]){x.target='_blank';x.rel='noopener';} box.append(v,a,r); li.append(box);
+    a.href='https://www.google.com/maps/@?api=1&map_action=map&center='+encodeURIComponent(pos)+'&zoom=16&basemap=satellite'; r.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(to); r.textContent=q.park?'Route zum Parkplatz':'Route'; const f=el('a','fly','Von hier fliegen'); f.href=flyUrl({lat:q.lat,lon:q.lon,name:q.name,t:ev.t?ev.show:state.t,yaw:q.look,fog:ev.sim?ev.top:0,tilt:-clamp(q.down/2+3,6,14)}); for(const x of [a,r,f]){x.target='_blank';x.rel='noopener';} box.append(v,f,a,r); li.append(box);
   }
   return li;
 }
@@ -4206,6 +4211,7 @@ const camPossible=()=>live()&&isSecureContext&&!!(navigator.mediaDevices&&naviga
 function moreEvents(){
   camEvents(); readIdeas(); renderIdeas(); $('ideaBtn').addEventListener('click',()=>openIdeaForm($('ideaForm').hidden)); $('ideaCancel').addEventListener('click',()=>openIdeaForm(false)); $('ideaForm').addEventListener('submit',saveIdea);
   $('ideaNew').addEventListener('click',()=>{showTab('bild');openIdeaForm(true);$('shotCard').scrollIntoView({block:'start',behavior:'auto'});scrollBy(0,-60);$('ideaTitle').focus({preventScroll:true});}); $('shareBtn').addEventListener('click',sharePano);
+  for(const n of ['pointerdown','focus','click','contextmenu']) $('flyBtn').addEventListener(n,flyHere);
   for(const m of WALKS) $('tripWalk').add(new Option(m?spanText(m):'keine',m)); for(const m of DRIVES) $('tripDrive').add(new Option(m?spanText(m):'keine',m)); for(const m of BUFFERS) $('tripBuffer').add(new Option(m?spanText(m):'keine',m));
   for(const id of ['tripWalk','tripDrive','tripBuffer']){$(id).value=String(state[id]); $(id).addEventListener('change',e=>{state[id]=+e.target.value;save();renderTrip();});} $('tripGoal').addEventListener('change',e=>{state.tripGoal=e.target.value;save();tripKey='';renderTrip();});
   for(const id of ['estKm','estUp','estDown']) $(id).addEventListener('input',estimate);
