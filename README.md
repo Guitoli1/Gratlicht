@@ -65,7 +65,7 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
 - Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
 - Die Chancen unter „Was lohnt sich?“ schätzen nur, ob die Wolken mitspielen. Für tiefes Licht zählt auch die Bewölkung 60 km in Richtung der Sonne.
-- Die Nebelobergrenze ist aus Feuchte und Temperatur weniger Höhenstufen geschätzt, Fehler von 200 m und mehr sind normal. Nebel in engen Tälern kennt das Wettermodell oft nicht. Das Bild zeigt eine glatte Nebeldecke ohne Bergschatten.
+- Die Nebelobergrenze ist aus Feuchte und Temperatur weniger Höhenstufen geschätzt, Fehler von 200 m und mehr sind normal. Dazu schätzt die App die Untergrenze: Hängt die Schicht über deinem Standort, gilt sie als tiefe Wolken und nicht als Nebel am Boden, und das Panorama bleibt frei. Zeigt die Vorhersage am Ort trockene Luft und gute Sicht, zählt das mehr als die Schätzung. Nebel in engen Tälern kennt das Wettermodell oft nicht. Das Bild zeigt eine glatte Nebeldecke ohne Bergschatten.
 - Die Kamera-Ansicht braucht einmal Ausrichten von Hand, der Kompass im Handy liegt oft einige Grad daneben. Sie rechnet für den gewählten Standort, nicht für den Ort des Handys. Das Kamerabild bleibt auf dem Gerät.
 - Bildideen liegen nur im Browser. Wer die Browserdaten löscht, löscht auch sie.
 - Die Schneefallgrenze ist grob: Nullgradgrenze minus 300 m. Die Gehzeit folgt der Faustregel DIN 33466 (4 km/h, 300 m Aufstieg oder 500 m Abstieg je Stunde) ohne Pausen.
