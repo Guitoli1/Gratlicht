@@ -579,7 +579,7 @@ footer p{max-width:70ch}
 <footer>
  <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken; das Nebelmeer ist eine glatte Decke in der vorhergesagten oder gewählten Höhe. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt). Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL), aufbereitet von <a href="https://github.com/Dazix/caelis-landmarks" target="_blank" rel="noopener">caelis-landmarks</a>. Sternschnuppen: <a href="https://imo.net/files/meteor-shower/cal2027.pdf" target="_blank" rel="noopener">IMO Meteor Shower Calendar 2027</a>.</p>
- <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche, Aussichtspunkte und Parkplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim, Overpass). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> und <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
+ <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche, Aussichtspunkte und Parkplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim, Overpass). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Sichtweite: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a>. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> und <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
 </footer>
 </div>
 
@@ -3131,18 +3131,45 @@ async function loadFog(id){
     }
   }catch(e){const q=store&&await store.match(fogUrl(here)); if(!q) throw e; old=+q.headers.get('x-stand')||1; raw=await q.json();}
   if(id!==mistJob) return;
-  mist.hours=new Map(); mist.pts=raw.data.map((d,i)=>({az:raw.pts[i]?raw.pts[i].az:null,elev:typeof d.elevation==='number'?d.elevation:0,h:d.hourly,t0:d.hourly.time[0]*1000,n:d.hourly.time.length})); mist.old=old;
-  // sunrise and sunset of the next days
+  mist.hours=new Map(); mist.pts=raw.data.map((d,i)=>({lat:raw.pts[i]?raw.pts[i].lat:null,lon:raw.pts[i]?raw.pts[i].lon:null,az:raw.pts[i]?raw.pts[i].az:null,elev:typeof d.elevation==='number'?d.elevation:0,h:d.hourly,t0:d.hourly.time[0]*1000,n:d.hourly.time.length})); mist.old=old;
+  fogList(); addDwd(mist).then(y=>{if(!y||id!==mistJob) return; mist.hours=new Map(); fogSeen=''; fogList();}).catch(()=>{});
+}
+function fogList(){                    // sunrise and sunset of the next days
   const list=[]; let ds=dateStr(Date.now(),state.tz);
   for(let i=0;i<7;i++,ds=addDays(ds,1)){const [t0,t1]=dayBounds(ds,state.tz); for(const dir of [1,-1]){const e=Astronomy.SearchRiseSet('Sun',day.o.obs,dir,new Date(t0),1), t=e&&e.date.getTime(); if(!t||t>=t1||t<Date.now()-1800000) continue; const show=Math.round((t+(dir<0?-600000:600000))/60000)*60000, f=fogLevel(show); if(f) list.push({...f,top:Math.round(f.top/50)*50,t,show,evening:dir<0,az:bodyPos('Sun',t,day.o).az});}}
   mist.list=list; renderFog(); renderBest(); requestDraw();
+}
+// cross-check by the German weather service via Bright Sky: visibility, temperature and dew point measured at the nearest station, later hours from its point forecast
+const dwdMem=new Map();
+function dwdGet(p){const k=p.lat.toFixed(2)+','+p.lon.toFixed(2), o=dwdMem.get(k); if(o&&Date.now()-o.at<1500000) return o.p; const q=dwdLoad(p).catch(()=>{dwdMem.delete(k);return null;}); dwdMem.set(k,{at:Date.now(),p:q}); return q;}
+async function dwdLoad(p){
+  const t=new Date().setHours(0,0,0,0), iso=x=>new Date(x).toISOString().slice(0,19)+'Z', b=await fetchBuf('https://api.brightsky.dev/weather?lat='+p.lat.toFixed(3)+'&lon='+p.lon.toFixed(3)+'&date='+iso(t)+'&last_date='+iso(t+7*86400000)+'&max_dist=40000',12000); return readDwd(JSON.parse(new TextDecoder().decode(b)));
+}
+function readDwd(j){                   // per hour: visibility, spread between temperature and dew point, cloud, and which station it is from
+  const L=j&&Array.isArray(j.weather)?j.weather:[], src=new Map((j&&Array.isArray(j.sources)?j.sources:[]).map(s=>[s.id,s])), st=[], ids=new Map(), num=x=>typeof x==='number'&&isFinite(x)?x:null; if(!L.length) return null;
+  const at=(w,k)=>{const id=(w.fallback_source_ids||{})[k]||w.source_id, s=src.get(id); if(!s||num(s.height)===null) return -1; if(!ids.has(id)){ids.set(id,st.length);st.push({h:s.height,km:(num(s.distance)||0)/1000,obs:s.observation_type!=='forecast',name:String(s.station_name||'').slice(0,40).toLowerCase().replace(/(^|[^\p{L}])\p{L}/gu,x=>x.toUpperCase())});} return ids.get(id);};
+  const t0=Date.parse(L[0].timestamp), rows=[]; if(!(t0===t0)) return null;
+  for(const w of L){const i=Math.round((Date.parse(w.timestamp)-t0)/3600000), T=num(w.temperature), D=num(w.dew_point), a=at(w,'temperature'), b=at(w,'dew_point'); if(!(i>=0&&i<400)) continue; rows[i]=[num(w.visibility),at(w,'visibility'),T!==null&&D!==null&&a===b?Math.max(0,T-D):null,a,num(w.cloud_cover)];}
+  return {t0,st,rows:Array.from(rows,x=>x||null)};
+}
+function dwdAt(d,t,z){                 // what the station reports for the hour; its visibility only counts at a similar height
+  const q=d&&d.rows[Math.round((t-d.t0)/3600000)]; if(!q) return null; const v=d.st[q[1]], s=d.st[q[3]], lift=s&&q[2]!==null&&Math.abs(s.h-z)<400?s.h+125*q[2]:null;
+  if(!v||q[0]===null||Math.abs(v.h-z)>200) return lift===null?null:{vis:null,obs:s.obs,lift,st:s}; return {vis:q[0],obs:v.obs,lift,st:v,clear:q[0]>(v.obs?3000:15000),grey:v.obs&&q[0]<1000};
+}
+const soaked=(c,i)=>{const v=k=>{const x=c.h[k]&&c.h[k][i];return typeof x==='number'?x:null;}, rh=v('relative_humidity_2m'), t=v('temperature_2m'), vis=v('visibility'), code=v('weather_code'); return rh!==null&&t!==null&&(code===45||code===48||(vis===null?rh>=98:rh>=95&&vis<1500));};      // fog on the ground according to the model
+async function addDwd(m){              // for the place itself, and for the low spots only where the model sees fog
+  if(!world||offline) return false; const list=m.pts.filter((c,k)=>typeof c.lat==='number'&&(!k||Array.from({length:c.n},(_,i)=>i).some(i=>soaked(c,i)))), got=await Promise.all(list.map(dwdGet)); let n=0; got.forEach((d,k)=>{if(d){list[k].dwd=d;n++;}}); return n>0;
+}
+function dwdText(){                    // one line about the chosen hour
+  const c=mist.pts&&mist.pts[0], m=c&&c.dwd&&profile?dwdAt(c.dwd,state.t,groundH()):null; if(!m||m.vis===null) return '';
+  return (m.obs?'Gemessen in ':'DWD-Vorhersage für ')+m.st.name+' ('+nf(m.st.h)+' m, '+nf(Math.round(m.st.km))+' km entfernt): '+(m.vis<1000?nf(Math.round(m.vis/50)*50)+' m':nf(m.vis/1000,m.vis<10000?1:0)+' km')+' Sicht'+(m.clear?', kein Nebel am Boden.':m.grey?', also Nebel.':'.');
 }
 // one column of air: moist below, dry and not colder above, with low cloud or fog in between
 function fogColumn(c,i){
   const v=k=>{const x=c.h[k]&&c.h[k][i];return typeof x==='number'?x:null;}, L=[];
   for(const p of FOG_P){const z=v('geopotential_height_'+p+'hPa'), rh=v('relative_humidity_'+p+'hPa'), t=v('temperature_'+p+'hPa'); if(z!==null&&rh!==null&&t!==null&&z>c.elev+60&&z<4300) L.push({z,rh,t});}
   L.sort((a,b)=>a.z-b.z); const rh2=v('relative_humidity_2m'), t2=v('temperature_2m'), vis=v('visibility'), code=v('weather_code'), low=v('cloud_cover_low');
-  const ground=rh2!==null&&t2!==null&&(code===45||code===48||(vis===null?rh2>=98:rh2>=95&&vis<1500)); let k=ground?-1:L.findIndex(l=>l.z<2300&&l.rh>=90); if(L.length<3||k<0&&!ground) return null;
+  const d=dwdAt(c.dwd,c.t0+i*3600000,c.elev), ground=rh2!==null&&t2!==null&&(d&&d.clear?false:d&&d.grey?true:soaked(c,i)); let k=ground?-1:L.findIndex(l=>l.z<2300&&l.rh>=90); if(L.length<3||k<0&&!ground) return null;
   while(k+1<L.length&&L[k+1].rh>=88) k++;
   const a=k<0?{z:c.elev+2,rh:Math.max(rh2,95),t:t2}:L[k], b=L[k+1]; if(!b) return null;
   const top=a.z+(b.z-a.z)*clamp((a.rh-85)/(a.rh-b.rh),0.1,0.9); if(top>2700) return null;
@@ -3168,9 +3195,13 @@ function fogLevel(t,eye=profile?groundH()+2:null){
 }
 // where the layer lies as seen from the place: clouds overhead are no fog on the ground, and clear air at the place counts more than the estimate
 function fogPlace(f,t,eye){
-  if(eye===null) return f; const c=mist.pts[0], i=Math.round((t-c.t0)/3600000), v=k=>{const x=i>=0&&i<c.n&&c.h[k]?c.h[k][i]:null;return typeof x==='number'?x:null;}, rh2=v('relative_humidity_2m'), vis=v('visibility'), code=v('weather_code'), dry=Math.max(c.elev,groundH()); let {base,top}=f, rh=null, lo=null;
+  if(eye===null) return f; const c=mist.pts[0], i=Math.round((t-c.t0)/3600000), v=k=>{const x=i>=0&&i<c.n&&c.h[k]?c.h[k][i]:null;return typeof x==='number'?x:null;}, rh2=v('relative_humidity_2m'), vis=v('visibility'), dry=Math.max(c.elev,groundH()), d=dwdAt(c.dwd,t,dry), wet=d&&d.clear?false:d&&d.grey?true:i>=0&&i<c.n&&soaked(c,i); let {base,top}=f, rh=null, lo=null;
   for(const p of FOG_P){const z=v('geopotential_height_'+p+'hPa'), h=v('relative_humidity_'+p+'hPa'); if(z===null||h===null) continue; if(z>=eye){rh=lo?lo.h+(h-lo.h)*(eye-lo.z)/(z-lo.z):h; break;} lo={z,h}; rh=h;}
-  if(eye<top+15&&code!==45&&code!==48&&(eye-dry<250&&rh2!==null&&rh2<92&&(vis===null||vis>4000)||rh!==null&&rh<84)){
+  if(d&&d.lift!==null&&!wet&&f.low<0.5) base=clamp((base+d.lift*(d.obs?3:1))/(d.obs?4:2),c.elev,Math.max(c.elev,top-60));      // cloud base from the station's temperature and dew point
+  if(d&&d.grey&&Math.abs(d.st.h-dry)<120) top=Math.max(top,Math.ceil((dry+60)/50)*50);      // a station at this height reports fog
+  const clear=!wet&&(!!(d&&d.clear)||(vis===null?rh2!==null&&rh2<95:vis>3000||rh2!==null&&rh2<92&&vis>1500));
+  if(!wet&&!clear&&!(f.low>0.5)) base=Math.max(base,dry+80);      // no sign of fog on the ground: the layer begins above it
+  if(eye<top+15&&!wet&&(eye-dry<250&&clear||rh!==null&&rh<84)){
     if(f.low>0.5&&base<dry-50) top=Math.min(top,Math.round((dry-30)/10)*10); else base=Math.max(base,eye+60);
   }
   if(base>top-40&&eye<top) return null; return {...f,base,top,under:eye<top+15&&eye<=base-30};
@@ -3205,9 +3236,9 @@ function fogUp(n,top){                 // from inside the fog: summits nearby th
 function fogGo(e){stop(); state.t=e.show; setFog(true,false); refresh(); lookAt({az:e.az,alt:2}); fogView(e.top); refresh(); updateLens(); save(); showPano();}
 let fogStat='';
 function fogStatus(force){             // one line about the chosen time
-  const n=$('fogStat'); if(!n) return; const f=fogLevel(state.t), top=f?Math.round(f.top/50)*50:0, key=[top,f?chance(f.p)+(f.under?fogFrom(f):''):'',fogRange(),hm(state.t,state.tz).slice(0,2),day&&day.ds].join('|'); if(!force&&key===fogStat) return; fogStat=key; n.textContent='';
+  const n=$('fogStat'); if(!n) return; const f=fogLevel(state.t), top=f?Math.round(f.top/50)*50:0, key=[top,f?chance(f.p)+(f.under?fogFrom(f):''):'',fogRange(),hm(state.t,state.tz).slice(0,2),day&&day.ds,dwdText()].join('|'); if(!force&&key===fogStat) return; fogStat=key; n.textContent='';
   const w=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short'}).format(state.t)+' gegen '+(+hm(state.t,state.tz).slice(0,2))+' Uhr: ';
-  n.append(w,el('b',null,f?f.under?'tiefe Wolken von etwa '+fogFrom(f)+' bis '+nf(top)+' m':'Nebelmeer bis etwa '+nf(top)+' m':fogRange()?'kein Nebelmeer':'keine Vorhersage')); if(!f) return; const x=fogWhere(f); n.append(', '+x+'.'); fogUp(n,top);
+  n.append(w,el('b',null,f?f.under?'tiefe Wolken von etwa '+fogFrom(f)+' bis '+nf(top)+' m':'Nebelmeer bis etwa '+nf(top)+' m':fogRange()?'kein Nebelmeer':'keine Vorhersage')); const m=dwdText(); if(!f){if(m) n.append('. '+m); return;} n.append(', '+fogWhere(f)+'.'+(m?' '+m:'')); fogUp(n,top);
 }
 function renderFog(){
   renderDrone();
