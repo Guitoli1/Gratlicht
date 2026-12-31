@@ -4,58 +4,145 @@
 <meta charset="utf-8">
 <title>Gratlicht</title>
 <meta name="claude:search" content="Gratlicht: Sonne und Mond überm Berg. Zeigt für Ort, Datum und Uhrzeit ein Panorama mit echtem Berghorizont, Bahnen und Zeiten von Sonne und Mond, Alpenglühen und Schatten sowie den Nachthimmel mit Sternbildern, Milchstraße und Planeten. Mit Wochenübersicht „Was lohnt sich?“, Termin-Finder, Standort-Suche, Belichtungshilfe, Jahresübersicht der Sonnenstunden, Sonne-Schatten-Karte, Himmelsereignissen, ISS, Nebelmeer, Drohnen-Startplätzen über dem Nebel, Polarlicht, Bildideen, Aufbruchszeit und Kamera-Ansicht. Für Landschaftsfotografie am Handy.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1424">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#182450">
 <meta name="apple-mobile-web-app-title" content="Gratlicht">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
-:root{--bg:#0d1424;--surface:#152038;--surface2:#1d2b48;--line:#2f416a;--text:#eef1f7;--muted:#a7b3cb;--glow:#ffab7e;--sun:#ffd27a;--set:#ff8f66;--moon:#cbd8ff;--moonset:#93a9e0}
-*{box-sizing:border-box}
-html{background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45;color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:hidden}
-h1,h2,h3{margin:0;line-height:1.2}
-h1{font-size:1.02rem}
-h2{font-size:1.2rem;margin-bottom:.6rem}
-h3{font-size:1.02rem}
-.wrap{max-width:1180px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 12px;min-height:48px}
-#brand{flex:0 0 auto}
-#brand p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.2}
-button,input,select{font:inherit;font-size:16px;color:var(--text)}
-button,select,input[type=text],input[type=date],input[type=number]{background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;max-width:100%}
+/* Gratlicht: Nachtblau mit einem Grat im letzten Licht. Aufbau wie Gratflug und Gassenlicht: Kopf, Bild, Zeit, Reiter */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1424);--surface:light-dark(#f2f4fa,#141f39);--surface2:light-dark(#e8ebf5,#1f2c4c);--line:light-dark(#d3d9e8,#2f416a);--text:light-dark(#141d38,#eef1f7);--muted:light-dark(#535f7e,#a7b3cb);--glow:light-dark(#a63c12,#ffab7e);--sel:light-dark(#ffe1d2,#3a3350);--sun:light-dark(#8a5200,#ffd27a);--set:light-dark(#b4431b,#ff8f66);--moon:light-dark(#3b55a5,#cbd8ff);--moonset:light-dark(#6478b8,#93a9e0);--head:#182450;--rim:#ffb48a;--over:rgba(10,17,36,.78);--num:"Barlow Semi Condensed","Arial Narrow",sans-serif;--ph:clamp(270px,46vh,440px);--ph:clamp(270px,46svh,440px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--text);font:16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-family:var(--num);font-weight:600}
+h3{font-size:1.28rem}
+[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button,select{background:var(--surface2);border:1.5px solid transparent;border-radius:8px;min-height:44px;padding:0 12px;max-width:100%}
+button{font-weight:500;cursor:pointer;touch-action:manipulation}
+select{color:var(--text)}
+input[type=text],input[type=date],input[type=number]{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;max-width:100%}
 ::placeholder{color:var(--muted);opacity:1}
-button{cursor:pointer}
-button:hover{border-color:#5872ad}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 a{color:var(--glow)}
-#placeBtn{background:transparent;border-color:transparent;color:var(--glow);text-align:right;min-width:0;flex:0 1 auto;padding:0 4px;font-size:.92rem;line-height:1.2}
-#panoWrap{position:relative;height:clamp(300px,46vh,560px);height:clamp(300px,46svh,560px);background:#0a1020;overflow:hidden}
+/* Kopf: der Grat steht unten in der Leiste, seine Kante im letzten Licht */
+header{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));color:#fff;background:var(--head) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='22' viewBox='0 0 520 22'%3E%3Cpath d='M0 15l34-6 30 7 38-12 26 8 40-9 44 14 36-8 46-7 40 12 38-10 34 9 44-12 30 9 40 5v7H0z' fill='%232b3c78'/%3E%3Cpath d='M0 19l46-7 34 6 52-12 40 11 38-6 50 8 44-13 34 9 48-5 46 9 42-10 46 10v3H0z' fill='%230c1430'/%3E%3Cpath d='M0 19l46-7 34 6 52-12 40 11 38-6 50 8 44-13 34 9 48-5 46 9 42-10 46 10' fill='none' stroke='%23ffb48a' stroke-width='1.3'/%3E%3C/svg%3E") 0 100%/520px 22px repeat-x}
+h1{font-size:25px;flex:none}
+header :focus-visible{outline-color:var(--rim)}
+.sis{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 10px 0 0;border:solid transparent;border-width:4px 0;border-radius:12px;background-clip:padding-box;color:#fff;font:600 17px/1 var(--num);text-decoration:none;overflow:hidden}
+.sis svg{width:36px;height:36px;flex:none}.sis b{font-weight:600}
+#flyLink{background-color:#ff6a13;color:#0c1b33}#townLink{background-color:#1c4f9f}
+#placeBtn{margin-left:auto;background:transparent;display:flex;align-items:center;gap:5px;padding:0 6px;overflow:hidden}
+#placeBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#placeBtn svg{width:18px;height:18px;flex:none}
+@media(max-width:640px){.sis{width:36px;padding:0}.sis b{display:none}}
+@media(max-width:350px){#townLink{display:none}}
+/* Bild: bleibt auf dem Handy oben stehen */
+#panoWrap{position:relative;height:var(--ph);background:#0a1020;overflow:hidden}
 #pano{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #pano:active{cursor:grabbing}
 #pano:focus-visible{outline-offset:-3px}
-.ov{position:absolute;pointer-events:none}
-.ov button{pointer-events:auto}
-#viewInfo{left:8px;top:8px;background:rgba(8,13,26,.62);border-radius:8px;padding:3px 8px;font-size:.82rem;max-width:calc(100% - 112px)}
-#zoomBox{right:8px;top:8px;display:grid;grid-template-columns:44px 44px;gap:6px}
-#zoomBox button{width:44px;min-height:44px;padding:0;background:rgba(14,22,42,.72);font-size:1.25rem;line-height:1}
-#chips{left:8px;top:40px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-#chips button{background:rgba(14,22,42,.78);font-size:.88rem}
-#fogChip,#droneChip{pointer-events:auto;left:8px;bottom:64px;background:rgba(14,22,42,.82);font-size:.88rem;text-align:left}
+.ov{position:absolute;pointer-events:none;color:#eef1f7}
+.ov button,.ov select,.ov input{pointer-events:auto;color:#eef1f7}
+.ov :focus-visible{outline-color:var(--rim)}
+#viewInfo{left:8px;top:8px;background:var(--over);border-radius:8px;padding:4px 9px;font:600 15px/1.25 var(--num);max-width:calc(100% - 112px)}
+#zoomBox{right:8px;top:8px;display:grid;grid-template-columns:44px 44px;background:var(--over);border-radius:10px;overflow:hidden}
+#zoomBox button{width:44px;min-height:44px;padding:0;background:none;border-radius:0;font-size:1.3rem;line-height:1}
+#zoomBox #swing{grid-column:1/-1;width:auto;font:600 15px/1 var(--num);padding:0 2px;border-top-color:#ffffff30}
+#swing[aria-pressed=true]{color:var(--rim)}
+#leftBox{left:8px;top:38px;right:112px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#badges{display:flex;flex-wrap:wrap;gap:4px}
+#chips{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#chips button,#fogChip,#droneChip{background:var(--over);font-size:.92rem}
+#fogChip,#droneChip{pointer-events:auto;left:8px;bottom:82px;text-align:left}
 #droneChip{width:138px;padding:0 8px}.droning #fogChip{left:152px;right:8px;width:max-content;max-width:calc(100% - 160px)}
-#fogChip[hidden],#droneChip[hidden],.check[hidden]{display:none}
-#badges{left:8px;bottom:34px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
-.badge{background:rgba(8,13,26,.72);border-radius:6px;padding:2px 7px;font-size:.76rem}
-.badge.warn{background:rgba(120,52,24,.9)}
+.badge{background:var(--over);border-radius:6px;padding:2px 7px;font-size:.78rem}
+.badge.warn{background:rgba(120,52,24,.92)}
+#photoBar{right:8px;bottom:32px;display:flex;gap:6px;max-width:calc(100% - 16px)}
+#photoBar button,#photoBar select{background-color:var(--over);color-scheme:dark;font-weight:500}
+#photoBar button{flex:none;padding:0 11px}
+#lens{width:146px}#lens.on{width:96px}
+#photoBar #findBtn[aria-expanded=true]{background:var(--rim);color:#141d38}
+#fogBar{left:8px;right:8px;bottom:82px;pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:0 10px;background:var(--over);border-radius:10px;padding:0 0 0 12px}
+#fogBar label{font:600 16px/1.2 var(--num)}#fogOut{display:inline-block;min-width:3.9em;font-variant-numeric:tabular-nums;font-weight:600}
+#fogH{width:100%;height:44px;margin:0;accent-color:var(--rim)}
+#fogOff{width:44px;padding:0;font-size:1.25rem;line-height:1;background:none}
+#fogNote{grid-column:1/-1;margin:-4px 12px 7px 0;font-size:.86rem;line-height:1.3}
+#fogNote:empty{display:none}#fogNote button{background:#ffffff24;min-height:40px;margin:5px 6px 0 0}
+#skySel{left:8px;right:8px;bottom:28px;z-index:2;pointer-events:auto;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:#0c1430f5;border-radius:10px;padding:8px 4px 8px 12px;font-size:.92rem;line-height:1.35}
+#selName{font:600 1.15rem/1.2 var(--num)}#selKind,#selPos{color:#b4bfd6}
+#skySel button{flex:0 0 44px;width:44px;padding:0;font-size:1.25rem;line-height:1;background:none}
 #busy{left:0;right:0;top:36%;display:flex;justify-content:center;padding:0 60px 0 16px}
-#busy[hidden]{display:none}
-#busy div{background:rgba(8,13,26,.88);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;max-width:320px}
-#busy progress{width:220px;max-width:100%;height:8px;accent-color:var(--glow)}
+#busy div{background:rgba(8,13,26,.88);border-radius:12px;padding:10px 14px;text-align:center;max-width:320px}
+#busy progress{width:220px;max-width:100%;height:8px;accent-color:var(--rim)}
+/* Zeit */
+#timebar{padding:10px 16px 14px}
+#lensNote{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+#dateRow{display:flex;align-items:center;gap:8px}
+#dateRow button{flex:none;width:44px;padding:0;font-size:22px}
+#date{width:152px;flex:0 1 152px}
+#clock{margin-left:auto;flex:none;font:600 34px/1 var(--num);font-variant-numeric:tabular-nums}
+#sliderBox{position:relative;height:62px;margin:10px -10px 0}
+#track{position:absolute;left:10px;right:10px;top:2px;height:32px;border-radius:4px;background:var(--surface2)}
+#hours{position:absolute;left:10px;right:10px;top:44px;height:16px;color:var(--muted);font:500 13px/16px var(--num)}
+#hours i{position:absolute;transform:translateX(-50%);font-style:normal}
+#time{position:absolute;inset:0 0 auto;width:100%;height:52px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+#time::-webkit-slider-runnable-track{background:transparent;height:52px}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:52px;border:0;background:linear-gradient(90deg,transparent 7px,#141d38 7px 8px,#fff 8px 12px,#141d38 12px 13px,transparent 13px) 0 0/20px 36px no-repeat,radial-gradient(circle at 10px 40px,var(--bg) 0 3.5px,var(--text) 4px 8.5px,transparent 9px)}
+#time::-moz-range-track{background:transparent}
+#time::-moz-range-thumb{width:20px;height:52px;border:0;border-radius:0;background:linear-gradient(90deg,transparent 7px,#141d38 7px 8px,#fff 8px 12px,#141d38 12px 13px,transparent 13px) 0 0/20px 36px no-repeat,radial-gradient(circle at 10px 40px,var(--bg) 0 3.5px,var(--text) 4px 8.5px,transparent 9px)}
+#skyInfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin-top:4px;font-weight:500;min-height:46px}
+#skyInfo div:first-child{grid-area:1/2;color:var(--muted);font-weight:400;font-size:.92rem}
+#events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:10px;border-radius:8px;overflow:hidden}
+#events button{border-radius:0;min-height:52px;padding:4px 2px;display:grid;align-content:center;justify-items:center;font:500 13.5px/1.2 var(--num);color:var(--muted);white-space:nowrap}
+#events button b{font:600 20px/1.1 var(--num);font-variant-numeric:tabular-nums;color:var(--sun)}
+#events button.moon b{color:var(--moon)}
+#goRow{display:flex;gap:6px;margin-top:8px}
+#goRow button{flex:1 1 auto;padding:0 6px;font:600 16px/1 var(--num)}
+#goRow #playBtn{flex:0 0 46px;display:grid;place-items:center;padding:0;background:light-dark(var(--head),#33478c);color:#fff}
+#playBtn svg,#transport svg{width:22px;height:22px;fill:currentColor}
+#transport{display:flex;align-items:center;gap:6px;margin-top:6px}
+#transport button{flex:0 0 46px;padding:0;display:grid;place-items:center}
+#transport button[aria-pressed=true]{border-color:var(--glow);background:var(--sel);color:var(--glow)}
+#speed{flex:0 1 160px}
+#rate{font-size:.88rem;color:var(--glow);white-space:nowrap}
+#bestBtn{width:100%;margin-top:8px;text-align:left;display:flex;gap:8px;align-items:center;padding:4px 12px;line-height:1.25}
+#bestBtn b{flex:none;font:600 17px/1.2 var(--num);color:var(--glow)}#bestBtn span{flex:1}
+#bestBtn svg{width:18px;height:18px;flex:none}#bestBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#bestPanel{padding:10px 0 0}
+#modeNote{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+/* Reiter */
+#tabs{position:sticky;top:0;z-index:5;display:flex;background:var(--head)}
+#tabs button{flex:1;background:none;color:#fff;border:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-radius:0;padding:0 2px;min-height:48px;font:600 18px/1 var(--num)}
+#tabs button[aria-selected=true]{border-bottom-color:var(--rim)}
+#tabs :focus-visible{outline-color:var(--rim);outline-offset:-4px}
+#results{min-height:100vh}
+.area{padding:20px 16px 10px}
+.card{margin-bottom:34px;scroll-margin-top:calc(var(--ph) + 62px)}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h3 span{font:400 .92rem/1.3 Barlow,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:899px){
+ main{display:block}#left,#right,#view,#results{display:contents}
+ #panoWrap{position:sticky;top:0;z-index:4}#tabs{top:var(--ph)}
+ main:has(.area input[type=text]:focus,.area textarea:focus) #panoWrap{position:relative}
+}
+@media(max-width:899px) and (max-height:520px){#panoWrap{position:relative}#tabs{top:0}.card{scroll-margin-top:62px}}
+@media(max-width:374px){#clock{font-size:29px}#date{padding:0 6px}#goRow{flex-wrap:wrap}#tabs button{font-size:16.5px}#skyInfo{grid-template-columns:1fr}#skyInfo div:first-child{grid-area:auto}#events button{font-size:12px}#lens{width:142px}}
+@media(min-width:900px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:start}
+ #left{position:sticky;top:0}#panoWrap{height:max(330px,calc(100vh - 424px))}
+ .card{scroll-margin-top:62px}
+ #place>div{max-width:1100px}
+}
+/* Ort */
+#place{background:var(--surface);padding:14px 16px 16px}
 #offNote{margin:2px 0 0;color:var(--muted);font-size:.86rem;line-height:1.35}
 #favs{display:flex;flex:none;gap:6px}
 #favs:empty{display:none}
@@ -63,20 +150,13 @@ a{color:var(--glow)}
 #favs svg,#favBtn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 #favs svg,#favBtn.on svg{fill:var(--sun);stroke:var(--sun)}
 #favBtn{color:var(--glow)}
-#favs button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
+#favs button[aria-pressed=true]{border-color:var(--glow);background:var(--sel)}
 #favForm{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
-#favForm[hidden]{display:none}
 #favForm input{flex:1 1 220px;min-width:0}
-#zoomBox #swing{grid-column:1/-1;width:auto;font-size:.8rem;padding:0 2px}
-#swing[aria-pressed=true]{border-color:var(--glow);color:var(--glow)}
 #cloudCard td button{min-height:40px;padding:0 8px;font-size:.9rem;white-space:nowrap}
 #cloudCard td{vertical-align:middle}
-#photoBar{display:flex;gap:6px;padding:8px 12px 0}
-#photoBar button{flex:none;padding:0 10px}
-#lens{flex:1 1 90px;min-width:0;max-width:230px}
-#lensNote{margin:4px 12px 0;color:var(--muted);font-size:.88rem}
-#findBtn[aria-expanded=true],#fKinds button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
-#finder{background:var(--surface);margin:8px 12px 2px;border-radius:12px;padding:8px 10px 10px}
+#fKinds button[aria-pressed=true]{border-color:var(--glow);background:var(--sel)}
+#finder{background:var(--surface);margin:0 0 26px;border-radius:10px;padding:8px 10px 10px 12px}
 .fTop{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
 #fTarget{padding-top:4px;font-size:.95rem}
 #findClose{flex:0 0 44px;width:44px;padding:0;font-size:1.25rem;line-height:1}
@@ -91,48 +171,19 @@ a{color:var(--glow)}
 #fList button[aria-pressed=true]{border-color:var(--glow)}
 #fList b,#evList b,#bestList .go b,#fogList .go b,#droneList .go b,#issList .go b,#ideaList .go b,.glow b{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 #fList i,#evList i,#bestList .go i,#fogList i,#droneList i,#issList i,#ideaList i,.glow i{font-style:normal}
+#fList b,#evList .go b,#bestList .go b,#fogList .go b,#droneList .go b,#issList .go b,#ideaList .go b,.glow b{font:600 1.12rem/1.25 var(--num)}
 #fList .go span,#evList .go span,#bestList .go span,#fogList .go span,#droneList .go span,#issList .go span,#ideaList .go span,.glow span{color:var(--muted);font-size:.88rem}
 .cal{flex:0 0 44px;padding:0;display:grid;place-items:center}
 .cal svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .calBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface2);border-radius:10px;padding:8px}
 .calBox label{color:var(--muted);font-size:.9rem}
 .calBox select{flex:1 1 120px;min-width:0}
-.calBox button,.calBox a{flex:1 1 130px;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:center;text-decoration:none;font-size:.92rem;background:var(--surface)}
+.calBox button,.calBox a{flex:1 1 130px;display:grid;place-items:center;min-height:44px;border-radius:8px;padding:0 10px;text-align:center;text-decoration:none;font-size:.92rem;background:var(--bg)}
 .calBox p{flex:1 1 100%;margin:0;color:var(--muted);font-size:.86rem}
 .glow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
 .glow button{display:block;width:100%}
-#timebar{padding:6px 12px 4px}
-#clockRow{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
-#clock{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
-#skyInfo{color:var(--muted);font-size:.85rem;text-align:right;min-width:0}
-#sliderBox{position:relative;height:44px}
-#track{position:absolute;left:14px;right:14px;top:13px;height:18px;border-radius:5px;background:var(--surface2)}
-#time{position:absolute;inset:0;width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
-#time::-webkit-slider-runnable-track{background:transparent;height:44px}
-#time::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:40px;margin-top:2px;border-radius:8px;border:3px solid #fff;background:rgba(255,171,126,.35);box-shadow:0 0 0 2px #0d1424}
-#time::-moz-range-track{background:transparent}
-#time::-moz-range-thumb{width:22px;height:34px;border-radius:8px;border:3px solid #fff;background:rgba(255,171,126,.35)}
-#events{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#events button{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 8px;font-size:.85rem;text-align:left;white-space:nowrap;min-width:0}
-#events button b{font-variant-numeric:tabular-nums;color:var(--sun)}
-#events button.moon b{color:var(--moon)}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-#dateRow input{flex:1 1 140px;min-width:0}
-#dateRow button{flex:0 0 auto}
-#transport{flex-wrap:nowrap;margin:0 0 6px}
-#transport button{flex:0 0 52px;padding:0;display:grid;place-items:center}
-#transport svg{width:22px;height:22px;fill:currentColor}
-#transport button[aria-pressed=true]{border-color:var(--glow);background:#33314a;color:var(--glow)}
-#speed{flex:1 1 100px;min-width:0;max-width:220px}
-#rate{min-height:1.35em;font-size:.85rem;color:var(--glow);white-space:nowrap}
 label.check{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 label.check input{width:22px;height:22px;accent-color:var(--glow)}
-#skySel{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:var(--surface);padding:8px 6px 8px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
-#skySel[hidden]{display:none}
-#skySel>div{min-width:0}
-#selName{font-size:1.05rem;font-weight:700}
-#selKind,#selPos{color:var(--muted)}
-#skySel button{flex:0 0 44px;width:44px;padding:0;font-size:1.25rem;line-height:1}
 #siteRow{display:flex;align-items:center;gap:10px;margin-top:6px}
 #siteRow select{flex:0 1 220px;min-width:0}
 #skyToggles{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
@@ -140,29 +191,24 @@ label.check input{width:22px;height:22px;accent-color:var(--glow)}
 #nightCard td .sub{color:var(--muted);font-size:.86rem}
 #nightCard .ev button{margin-top:8px}
 #nightCard .top strong{white-space:nowrap}
-#modeNote{margin:4px 12px;color:var(--muted);font-size:.9rem}
-.card{background:var(--surface);border-radius:12px;padding:12px;margin-bottom:10px}
-.card h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card h3 span{font-weight:400;color:var(--muted);font-size:.9rem}
 .ev{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .ev .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ev .top strong{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.ev .top strong{font:600 1.6rem/1.1 var(--num);font-variant-numeric:tabular-nums}
 .ev .sub{color:var(--muted);font-size:.9rem}
 .ev .diff{color:var(--glow);font-size:.95rem}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
 th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:700;color:var(--muted)}
-#mapBox{position:relative;height:330px;border-radius:12px;overflow:hidden;background:#101a30}
+th{font-weight:600;color:var(--muted)}
+#mapBox{position:relative;height:min(330px,44vh);border-radius:10px;overflow:hidden;background:#101a30}
 #map{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #map:focus-visible{outline-offset:-3px}
 #mapZoom{right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-#mapZoom button{width:44px;padding:0;background:rgba(14,22,42,.82);font-size:1.25rem}
-#mapNote{left:8px;bottom:6px;background:rgba(8,13,26,.7);border-radius:6px;padding:1px 6px;font-size:.72rem;max-width:calc(100% - 16px)}
+#mapZoom button{width:44px;padding:0;background:var(--over);font-size:1.25rem}
+#mapNote{left:8px;bottom:6px;background:var(--over);border-radius:6px;padding:2px 7px;font-size:.76rem;max-width:calc(100% - 16px)}
 #mapModes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
 #mapModes button{padding:0 6px;font-size:.92rem}
-#mapModes button[aria-pressed=true],#spotKinds button[aria-pressed=true],#evKinds button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
+#mapModes button[aria-pressed=true],#spotKinds button[aria-pressed=true],#evKinds button[aria-pressed=true]{border-color:var(--glow);background:var(--sel)}
 #mapTools{background:var(--surface);border-radius:12px;padding:8px 10px;margin:8px 0;display:grid;gap:8px}
-#mapTools[hidden],#mapTools [hidden]{display:none}
 #spotTop{display:grid;gap:8px}
 #spotMsg,#spotText{font-size:.95rem}
 #spotKinds{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:6px}
@@ -170,38 +216,20 @@ th{font-weight:700;color:var(--muted)}
 #mapDay{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;text-align:center}
 #mapDay button{padding:0;font-size:1.3rem;line-height:1}
 #mapTime{display:flex;gap:10px;align-items:center}
-#mClock{font-size:1.25rem;font-variant-numeric:tabular-nums;min-width:3.2em}
+#mClock{font:600 1.5rem/1 var(--num);font-variant-numeric:tabular-nums;min-width:3.2em}
 #mTime{flex:1 1 0;min-width:0;height:44px;accent-color:var(--glow)}
 #shadeMsg{margin:0;color:var(--muted);font-size:.88rem}
 #shadeMsg:empty{display:none}
 #spotInfo{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:8px}
 #spotGo,#toSpot{width:100%}
 #toSpot{margin-top:6px;font-size:.92rem;color:var(--glow)}
-#results{padding:6px 12px 0;min-height:100vh}
-#tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);margin:0 -12px 12px;padding:4px 12px 0;border-bottom:1px solid var(--line)}
-#tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 2px;color:var(--muted);min-height:46px}
-#tabs button[aria-selected=true]{color:var(--text);border-color:var(--glow);font-weight:700}
-.area[hidden]{display:none}
 #toolCard button,#shotCard>button{width:100%;display:block;text-align:left;padding:7px 12px;margin-top:6px;line-height:1.3}
-#shotCard>a{display:block;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:7px 12px;margin-top:6px;line-height:1.3;color:var(--text);text-decoration:none}
-#toolCard button b,#shotCard>button b,#shotCard>a b{display:block;color:var(--glow)}#toolCard button span,#shotCard>button span,#shotCard>a span{color:var(--muted);font-size:.88rem}
-#goRow button{flex:1 1 auto;padding:0 7px;font-size:.9rem}
-#fogBar{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:2px 10px;margin:8px 12px 2px;background:var(--surface);border-radius:12px;padding:4px 4px 6px 12px}
-#fogBar[hidden]{display:none}
-#fogOut{display:inline-block;min-width:4.6em;font-variant-numeric:tabular-nums}
-#fogH{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--glow)}
-#fogOff{width:44px;padding:0;font-size:1.25rem;line-height:1}
-#fogNote{grid-column:1/-1;margin:0;color:var(--muted);font-size:.88rem;padding-right:8px}
-#fogNote:empty{display:none}
-#bestBtn{width:100%;margin:6px 0 0;text-align:left;display:flex;gap:8px;align-items:center;padding:4px 12px;line-height:1.25;font-size:.92rem}
-#bestBtn b{flex:none;color:var(--glow)}
-#bestBtn[aria-expanded=true]{border-color:var(--glow)}
-#bestPanel{background:var(--surface);border-radius:12px;padding:8px 10px;margin:6px 0 0}
+#shotCard>a{display:block;min-height:44px;border-radius:8px;background:var(--surface2);padding:7px 12px;margin-top:6px;line-height:1.3;color:var(--text);text-decoration:none}
+#toolCard button b,#shotCard>button b,#shotCard>a b{display:block;color:var(--glow);font:600 1.12rem/1.25 var(--num)}#toolCard button span,#shotCard>button span,#shotCard>a span{color:var(--muted);font-size:.88rem}
 #bestList{list-style:none;margin:0;padding:0}
 #bestList:empty{display:none}
 #bestList .go span,#droneList .go span,#ideaList .go span{display:block}
-.dBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.dBox button,.dBox .fly{flex:1 1 100%}.dBox a{flex:1 1 120px;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;text-align:center;text-decoration:none;font-size:.92rem}
-#droneCard{scroll-margin-top:58px}#droneGo{align-self:end}#droneSay{margin:8px 0}
+.dBox{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.dBox button,.dBox .fly{flex:1 1 100%}.dBox a{flex:1 1 120px;display:grid;place-items:center;min-height:44px;border-radius:8px;background:var(--surface2);padding:0 8px;text-align:center;text-decoration:none;font-size:.92rem}
 #bestNote{margin:4px 0 0;color:var(--muted);font-size:.86rem}
 .pill{flex:none;align-self:flex-start;font-style:normal;font-weight:400;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .pill.good{border-color:var(--sun);color:var(--sun)}
@@ -210,7 +238,7 @@ th{font-weight:700;color:var(--muted)}
 #expCtl label,#lapseCtl label{color:var(--muted);font-size:.85rem;display:grid;gap:2px}
 #expCtl select,#lapseCtl select{width:100%;padding:0 8px}
 #expRows .top{flex-wrap:wrap}
-#expRows .top strong{font-size:1.15rem;margin-left:auto;white-space:nowrap}
+#expRows .top strong{font-size:1.3rem;margin-left:auto;white-space:nowrap}
 #lapseOut{margin-top:8px;font-size:.95rem}
 #year{display:block;width:100%;height:230px;margin-top:6px;touch-action:pan-y;cursor:crosshair;border-radius:6px}
 #yearRead{margin-top:6px;min-height:2.9em}
@@ -231,13 +259,12 @@ th{font-weight:700;color:var(--muted)}
 #ideaList .go span.memo{color:var(--text);white-space:pre-line}
 #ideaForm,.ideaEdit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;background:var(--surface2);border-radius:10px;padding:8px}
 .ideaEdit{flex:1 1 100%}
-#ideaForm[hidden]{display:none}
 #ideaForm label,.ideaEdit label{grid-column:1/-1;color:var(--muted);font-size:.85rem;display:grid;gap:2px}
-textarea{font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;width:100%;resize:vertical}
+textarea{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px;width:100%;resize:vertical}
 .ctl2,.ctl3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.ctl3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctl2 label,.ctl3 label{color:var(--muted);font-size:.85rem;display:grid;gap:2px;align-content:end}.ctl2 .wide{grid-column:1/-1}
 .ctl2 select,.ctl3 input{width:100%;min-width:0;padding:0 8px}
-#cam{position:fixed;inset:0;z-index:50;background:#05080f;overscroll-behavior:none}#cam[hidden]{display:none}
+#cam{position:fixed;inset:0;z-index:50;background:#05080f;color:#eef1f7;color-scheme:dark;overscroll-behavior:none}#cam button{color:#eef1f7;background:rgba(31,44,76,.92)}
 #camV,#camC{position:absolute;inset:0;width:100%;height:100%}#camV{object-fit:cover}#camC{touch-action:none}
 #camTop{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
 #camInfo{background:rgba(8,13,26,.78);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
@@ -249,25 +276,23 @@ textarea{font:inherit;font-size:16px;color:var(--text);background:var(--surface)
 #tripCard summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--glow)}
 #tripCard summary::before{content:"▸";margin-right:6px}#tripCard details[open] summary::before{content:"▾"}
 #estOut{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.plan{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 0}.plan dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.plan dd{margin:0;color:var(--muted)}.plan .main{color:var(--text);font-size:1.2rem}.plan dd.main{font-weight:400}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 0}.plan dt{font:600 1.15rem/1.3 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}.plan dd{margin:0;color:var(--muted)}.plan .main{color:var(--text);font-size:1.3rem}.plan dd.main{font-weight:400}
 #siteCard table{margin-top:10px}
 #fogShow{width:100%;margin-top:4px}
 .fine{color:var(--muted);font-size:.86rem;margin:8px 0 0}
 .peakGo{padding:0 10px;margin:4px 6px 0 0;font-size:.9rem}
 #evMore{width:100%;margin-top:2px}
 #evList .go .warnText{display:block;color:var(--glow)}
-#legend[hidden]{display:none!important}
 #legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:8px 0}
-#legend i{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}
-#place{padding:4px 12px 8px}
-#quick{display:flex;gap:6px;overflow-x:auto;margin:0 -12px;padding:4px 12px;scrollbar-width:none}
+#legend i{display:inline-block;position:relative;width:30px;height:15px;border-radius:3px;background:#17233f;vertical-align:-2px;margin-right:6px}#legend i::after{content:"";position:absolute;left:4px;right:4px;top:6px;border-top:3px var(--s,solid) var(--c)}
+#quick{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:4px 16px;scrollbar-width:none}
 #quick::-webkit-scrollbar{display:none}
 #quick button{flex:none;font-size:.9rem;white-space:nowrap}
 #mapBtn,#geoBtn{color:var(--glow)}
-#mapBtn[aria-expanded=true]{border-color:var(--glow);background:#33314a}
+#mapBtn[aria-expanded=true]{border-color:var(--glow);background:var(--sel)}
 #mapPanel{padding-top:4px}
 #presets{display:flex;flex:none;gap:6px}
-#presets button[aria-pressed=true]{border-color:var(--glow);background:#33314a}
+#presets button[aria-pressed=true]{border-color:var(--glow);background:var(--sel)}
 form.search{display:flex;gap:6px;margin:0 0 2px}
 form.search input{flex:1 1 0;min-width:0}
 #results2{list-style:none;padding:0;margin:4px 0}
@@ -278,36 +303,23 @@ form.search input{flex:1 1 0;min-width:0}
 #placeMsg{color:var(--glow);font-size:.92rem;margin:4px 0}
 #placeMsg:empty,#results2:empty{display:none}
 #placeInfo{color:var(--muted);font-size:.92rem;margin:0 0 6px}
-footer{padding:18px 12px 40px;color:var(--muted);font-size:.86rem}
-footer p{max-width:70ch}
-@media (max-width:375px){#events button{padding:0 6px;font-size:.8rem}}
-@media (min-width:640px){
- #events{grid-template-columns:repeat(4,1fr)}
- #events button{flex-direction:column;justify-content:center;align-items:center;min-height:52px;line-height:1.25}
- #timebar .row{margin-top:8px}
- #dateRow input{flex:0 1 180px}
- #skyToggles{display:flex;flex-wrap:wrap;column-gap:22px}
-}
-@media (min-width:900px){
- #quick{flex-wrap:wrap;overflow:visible}
- #presets,#favs{display:contents}
- .area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
- #goRow button{flex:0 0 auto;padding:0 14px}
- #tabs{grid-template-columns:repeat(5,140px)}
- #panoWrap{height:clamp(360px,58vh,600px)}
- #mapBox{height:420px}
-}
+footer{padding:8px 16px max(30px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer p{max-width:76ch}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--text)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+#year{color:var(--muted)}#lookRow{display:flex;align-items:center;gap:10px;margin-top:8px}#lookRow select{flex:0 1 220px}
+@media(min-width:900px){#quick{flex-wrap:wrap;overflow:visible}#presets,#favs{display:contents}#mapBox{height:420px}}
 </style>
+<script>try{const v=localStorage.getItem('gratlicht-ansicht');if(v==='light'||v==='dark') document.documentElement.dataset.theme=v;}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
 <header>
- <div id="brand"><h1>Gratlicht</h1><p>Sonne und Mond überm Berg</p></div>
- <button id="placeBtn" type="button" aria-label="Ort ändern">Ort wählen</button>
+ <h1>Gratlicht</h1>
+ <a id="flyLink" class="sis" href="https://guitoli1.github.io/Gratflug/" target="_blank" rel="noopener" aria-label="Gratflug: Drohnenbild an dieser Stelle öffnen"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M0 0h36v36H0z" fill="#ff6a13"/><circle cx="18" cy="18" r="13" fill="#1450b8"/><circle cx="18" cy="18" r="10" fill="none" stroke="#fff" stroke-width="1.600"/><path d="M14.500 13v10M21.500 13v10M14.500 18h7" stroke="#fff" stroke-width="2.300"/></svg><b>Gratflug</b></a>
+ <a id="townLink" class="sis" href="https://guitoli1.github.io/Gassenlicht/" target="_blank" rel="noopener" aria-label="Gassenlicht: Sonne und Schatten in den Gassen an dieser Stelle öffnen"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M0 0h36v36H0z" fill="#1c4f9f"/><circle cx="18" cy="13" r="5" fill="#ffc22e"/><path d="M0 36V11l6-5 6 5v25z" fill="#0f2f66"/><path d="M36 36V11l-6-5-6 5v25z" fill="#fff3d6"/><path d="M12.500 36l4-11h3l4 11z" fill="#ffc22e"/></svg><b>Gassenlicht</b></a>
+ <button id="placeBtn" type="button" aria-expanded="false" aria-controls="place"><span id="placeName">Ort wählen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </header>
-<main>
- <section id="place" aria-label="Standort">
+<section id="place" aria-label="Standort" hidden><div>
   <form class="search" id="searchForm" autocomplete="off">
    <input type="text" id="q" aria-label="Ort oder Koordinaten" placeholder="Ort oder 47.2686, 11.3933" enterkeyhint="search">
    <button type="submit">Suchen</button>
@@ -327,8 +339,6 @@ footer p{max-width:70ch}
    <button type="button" id="favDel" hidden>Löschen</button>
   </form>
   <p id="offNote" hidden></p>
-  <button type="button" id="bestBtn" aria-expanded="false" aria-controls="bestPanel"><b>Was lohnt sich?</b> <span id="bestTeaser">wird berechnet …</span></button>
-  <div id="bestPanel" hidden><ul id="bestList"></ul><p id="bestNote"></p></div>
   <div id="mapPanel" hidden>
    <p id="placeInfo"></p>
    <div id="mapModes" role="group" aria-label="Kartenfunktionen">
@@ -355,25 +365,27 @@ footer p{max-width:70ch}
     <div id="spotInfo" hidden><div id="spotText"></div><button type="button" id="spotGo">Hier hinstellen</button></div>
    </div>
    <div id="legend">
-    <span><i style="border-color:var(--sun)"></i>Sonnenaufgang</span>
-    <span><i style="border-color:var(--set)"></i>Sonnenuntergang</span>
-    <span><i style="border-color:var(--moon);border-top-style:dashed"></i>Mondaufgang</span>
-    <span><i style="border-color:var(--moonset);border-top-style:dotted"></i>Monduntergang</span>
+    <span><i style="--c:#ffd27a"></i>Sonnenaufgang</span>
+    <span><i style="--c:#ff8f66"></i>Sonnenuntergang</span>
+    <span><i style="--c:#cbd8ff;--s:dashed"></i>Mondaufgang</span>
+    <span><i style="--c:#93a9e0;--s:dotted"></i>Monduntergang</span>
    </div>
    <div class="fields">
     <label>Augenhöhe über Boden (m)<input type="number" id="eye" min="0" max="500" step="0.5" value="2" inputmode="decimal"></label>
     <label>Zeitzone des Ortes<select id="tz"></select></label>
    </div>
   </div>
- </section>
- <section aria-label="Panorama und Zeit">
+</div></section>
+<main>
+<div id="left">
+ <section id="view" aria-label="Panorama und Zeit">
   <div id="panoWrap">
    <canvas id="pano" tabindex="0" role="img" aria-label="Panorama mit Berghorizont, Sonne, Mond und Sternhimmel. Pfeiltasten drehen und neigen den Blick, Plus und Minus zoomen. Nachts wählt Antippen oder die Eingabetaste einen Stern, einen Planeten oder ein Sternbild aus."></canvas>
    <div class="ov" id="viewInfo"></div>
-   <div class="ov" id="chips">
+   <div class="ov" id="leftBox"><div id="badges"></div><div id="chips">
     <button type="button" id="toSun" hidden>Zur Sonne</button>
     <button type="button" id="toMoon" hidden>Zum Mond</button>
-   </div>
+   </div></div>
    <div class="ov" id="zoomBox">
     <button type="button" id="zoomIn" aria-label="Hineinzoomen">+</button>
     <button type="button" id="zoomOut" aria-label="Herauszoomen">−</button>
@@ -381,42 +393,42 @@ footer p{max-width:70ch}
     <button type="button" id="lookDown" aria-label="Nach unten schauen">↓</button>
     <button type="button" id="swing" aria-pressed="false" hidden>Schwenken</button>
    </div>
-   <div class="ov" id="badges"></div>
    <button type="button" class="ov" id="fogChip" hidden></button>
    <button type="button" class="ov" id="droneChip" aria-label="Blick der Drohne beenden, zurück auf Augenhöhe" hidden>Drohne 100 m  ×</button>
-   <div class="ov" id="busy" role="status"><div><div id="busyText">Geländedaten werden geladen …</div><progress id="busyBar" max="1"></progress></div></div>
-  </div>
-  <div id="skySel" role="status" hidden>
-   <div><div id="selName"></div><div id="selKind"></div><div id="selPos"></div><div id="selTimes"></div></div>
-   <button type="button" id="selClose" aria-label="Auswahl schließen">×</button>
-  </div>
-  <div id="photoBar" role="group" aria-label="Fotoplanung">
-   <select id="lens" aria-label="Kamera-Rahmen, Brennweite am Vollformat"><option value="0">Kamera-Rahmen aus</option></select>
-   <button type="button" id="orient" hidden>Quer</button>
-   <button type="button" id="findBtn" aria-expanded="false" aria-controls="finder">Termin-Finder</button>
-  </div>
-  <p id="lensNote" hidden></p>
-  <div id="fogBar" hidden>
+  <div class="ov" id="fogBar" hidden>
    <label for="fogH">Nebel bis <b id="fogOut"></b></label>
    <input type="range" id="fogH" min="300" max="3000" step="50" aria-label="Obergrenze des simulierten Nebels in Metern">
    <button type="button" id="fogOff" aria-label="Simulation beenden">×</button>
    <p id="fogNote" role="status"></p>
   </div>
-  <div id="finder" hidden>
-   <div class="fTop"><div id="fTarget" role="status"></div><button type="button" id="findClose" aria-label="Termin-Finder schließen">×</button></div>
-   <div id="fKinds" role="group" aria-label="Was soll dort stehen?">
-    <button type="button" data-k="sun">Sonne</button><button type="button" data-k="full">Vollmond</button><button type="button" data-k="moon">Jeder Mond</button><button type="button" data-k="milky">Milchstraße</button>
-   </div>
-   <button type="button" id="toSpot" hidden>Standort für diesen Gipfel suchen</button>
-   <div id="fMsg" role="status"></div>
-   <ul id="fList"></ul>
+  <div class="ov" id="photoBar" role="group" aria-label="Fotoplanung">
+   <select id="lens" aria-label="Kamera-Rahmen, Brennweite am Vollformat"><option value="0">Rahmen aus</option></select>
+   <button type="button" id="orient" hidden>Quer</button>
+   <button type="button" id="findBtn" aria-expanded="false" aria-controls="finder">Termin-Finder</button>
+  </div>
+  <div class="ov" id="skySel" role="status" hidden>
+   <div><div id="selName"></div><div id="selKind"></div><div id="selPos"></div><div id="selTimes"></div></div>
+   <button type="button" id="selClose" aria-label="Auswahl schließen">×</button>
+  </div>
+   <div class="ov" id="busy" role="status"><div><div id="busyText">Geländedaten werden geladen …</div><progress id="busyBar" max="1"></progress></div></div>
   </div>
   <div id="timebar">
-   <div id="clockRow"><div><div id="clock">--:--</div><div id="rate"></div></div><div id="skyInfo"></div></div>
-   <div id="sliderBox"><div id="track"></div><input type="range" id="time" min="0" max="1439" step="1" value="720" aria-label="Uhrzeit"></div>
-   <div class="row" id="transport" role="group" aria-label="Zeitablauf">
-    <button type="button" id="rewBtn" aria-label="Zurückspulen, mehrfach tippen für schneller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 5v14L2 12zM21.5 5v14L12 12z"/></svg></button>
+   <p id="lensNote" hidden></p>
+   <div id="dateRow"><button type="button" id="dayPrev" aria-label="Einen Tag zurück">‹</button><input type="date" id="date" aria-label="Datum" min="1900-01-01" max="2100-12-31"><button type="button" id="dayNext" aria-label="Einen Tag vor">›</button><div id="clock">--:--</div></div>
+   <div id="sliderBox"><div id="track"></div><div id="hours" aria-hidden="true"></div><input type="range" id="time" min="0" max="1439" step="1" value="720" aria-label="Uhrzeit"></div>
+   <div id="skyInfo"></div>
+   <div id="events">
+    <button type="button" id="evSunRise"><span>Sonne auf</span> <b>–</b></button>
+    <button type="button" id="evSunSet"><span>Sonne unter</span> <b>–</b></button>
+    <button type="button" id="evMoonRise" class="moon"><span>Mond auf</span> <b>–</b></button>
+    <button type="button" id="evMoonSet" class="moon"><span>Mond unter</span> <b>–</b></button>
+   </div>
+   <div id="goRow" role="group" aria-label="Springen zu">
     <button type="button" id="playBtn" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg></button>
+    <button type="button" id="nowBtn">Jetzt</button><button type="button" id="toGlow" disabled>Alpenglühen</button><button type="button" id="toNight" disabled>Nacht</button><button type="button" id="toMilky" disabled>Milchstraße</button>
+   </div>
+   <div id="transport" role="group" aria-label="Zeitablauf" hidden>
+    <button type="button" id="rewBtn" aria-label="Zurückspulen, mehrfach tippen für schneller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 5v14L2 12zM21.5 5v14L12 12z"/></svg></button>
     <button type="button" id="ffBtn" aria-label="Vorspulen, mehrfach tippen für schneller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5v14L22 12zM2.5 5v14L12 12z"/></svg></button>
     <select id="speed" aria-label="Geschwindigkeit">
      <option value="60">1 min je Sek.</option>
@@ -424,27 +436,15 @@ footer p{max-width:70ch}
      <option value="3600">1 h je Sek.</option>
      <option value="1">Echtzeit</option>
     </select>
+    <div id="rate"></div>
    </div>
-   <div id="events">
-    <button type="button" id="evSunRise"><span>Sonnenaufgang</span> <b>–</b></button>
-    <button type="button" id="evSunSet"><span>Sonnenuntergang</span> <b>–</b></button>
-    <button type="button" id="evMoonRise" class="moon"><span>Mondaufgang</span> <b>–</b></button>
-    <button type="button" id="evMoonSet" class="moon"><span>Monduntergang</span> <b>–</b></button>
-   </div>
-   <div class="row" id="dateRow">
-    <button type="button" id="dayPrev" aria-label="Einen Tag zurück">−1 Tag</button>
-    <input type="date" id="date" aria-label="Datum" min="1900-01-01" max="2100-12-31">
-    <button type="button" id="dayNext" aria-label="Einen Tag vor">+1 Tag</button>
-   </div>
-   <div class="row" id="goRow" role="group" aria-label="Springen zu">
-    <button type="button" id="nowBtn">Jetzt</button>
-    <button type="button" id="toGlow" disabled>Alpenglühen</button>
-    <button type="button" id="toNight" disabled>Nacht</button>
-    <button type="button" id="toMilky" disabled>Milchstraße</button>
-   </div>
+   <button type="button" id="bestBtn" aria-expanded="false" aria-controls="bestPanel"><b>Was lohnt sich?</b><span id="bestTeaser">wird berechnet …</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div id="bestPanel" hidden><ul id="bestList"></ul><p id="bestNote"></p></div>
+   <p id="modeNote" hidden></p>
   </div>
  </section>
- <p id="modeNote"></p>
+</div>
+<div id="right">
  <div id="results">
   <div id="tabs" role="tablist" aria-label="Bereiche">
    <button type="button" role="tab" id="tab-zeiten" aria-controls="pan-zeiten" aria-selected="true">Zeiten</button>
@@ -460,6 +460,15 @@ footer p{max-width:70ch}
    <div class="card"><h3>Licht <span>nach Sonnenstand, ohne Berge</span></h3><table id="light"></table></div>
   </section>
   <section class="area" role="tabpanel" id="pan-planen" aria-labelledby="tab-planen" hidden>
+  <div id="finder" hidden>
+   <div class="fTop"><div id="fTarget" role="status"></div><button type="button" id="findClose" aria-label="Termin-Finder schließen">×</button></div>
+   <div id="fKinds" role="group" aria-label="Was soll dort stehen?">
+    <button type="button" data-k="sun">Sonne</button><button type="button" data-k="full">Vollmond</button><button type="button" data-k="moon">Jeder Mond</button><button type="button" data-k="milky">Milchstraße</button>
+   </div>
+   <button type="button" id="toSpot" hidden>Standort für diesen Gipfel suchen</button>
+   <div id="fMsg" role="status"></div>
+   <ul id="fList"></ul>
+  </div>
    <div id="toolCard" class="card">
     <h3>Werkzeuge</h3>
     <button type="button" id="goFind"><b>Termin-Finder</b><span>Wann steht Sonne, Mond oder Milchstraße über einem Gipfel?</span></button>
@@ -557,6 +566,7 @@ footer p{max-width:70ch}
      <label class="check"><input type="checkbox" id="tPlanets"> Planeten</label>
     </div>
     <label class="check"><input type="checkbox" id="boost"> Sternhimmel verstärken (nicht realistisch)</label>
+    <div id="lookRow"><label for="look">Farben der App</label><select id="look"><option value="">wie das Handy</option><option value="light">immer hell</option><option value="dark">immer dunkel</option></select></div>
     <p id="skyNote"></p>
    </div>
    </div>
@@ -566,6 +576,7 @@ footer p{max-width:70ch}
    <div id="eventCard" class="card"></div>
   </section>
  </div>
+</div>
 </main>
 <div id="cam" role="dialog" aria-modal="true" aria-label="Kamera-Ansicht" hidden>
  <video id="camV" playsinline muted></video>
@@ -577,12 +588,11 @@ footer p{max-width:70ch}
   <div><button type="button" id="camNow">Jetzt</button><button type="button" id="camReset">Neu ausrichten</button><button type="button" id="camShot">Foto</button></div>
  </div>
 </div>
-<footer>
+<footer><details><summary>Genauigkeit und Quellen</summary>
  <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken; das Nebelmeer ist eine glatte Decke in der vorhergesagten oder gewählten Höhe. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt). Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL), aufbereitet von <a href="https://github.com/Dazix/caelis-landmarks" target="_blank" rel="noopener">caelis-landmarks</a>. Sternschnuppen: <a href="https://imo.net/files/meteor-shower/cal2027.pdf" target="_blank" rel="noopener">IMO Meteor Shower Calendar 2027</a>.</p>
  <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche, Aussichtspunkte und Parkplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim, Overpass). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Sichtweite: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a>. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> und <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
-</footer>
-</div>
+</details></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
@@ -1037,9 +1047,10 @@ function renderTrack(){
     if(!iv.length) return 'linear-gradient(transparent,transparent) 0 0/100% 1px no-repeat';
     const s=['transparent 0'];
     for(const [a,b] of iv){const p=((a-day.t0)/len*100).toFixed(2)+'%',q=((b-day.t0)/len*100).toFixed(2)+'%';s.push('transparent '+p,color+' '+p,color+' '+q,'transparent '+q);}
-    return 'linear-gradient(90deg,'+s.join(',')+') 0 '+top+'/100% 4px no-repeat';
+    return 'linear-gradient(90deg,'+s.join(',')+') 0 '+top+'/100% 6px no-repeat';
   };
   $('track').style.background=spans(day.sun.iv,'#ffd27a','0')+','+spans(day.moon.iv,'#e4ebff','100%')+',linear-gradient(90deg,'+stops.join(',')+')';
+  const [y,m,d]=day.ds.split('-').map(Number); $('hours').replaceChildren(...[3,6,9,12,15,18,21].map(h=>{const i=el('i',null,h);i.style.left=((zonedToUtc(y,m,d,h,0,state.tz)-day.t0)/len*100).toFixed(2)+'%';return i;}));
 }
 
 /* ====================== Sky colours ====================== */
@@ -1238,10 +1249,10 @@ function paintNight(moon,moonRad){
 }
 const widths=new Map();
 function textWidth(font,t){const q=font+t;let w=widths.get(q);if(w===undefined){pctx.font=font;w=pctx.measureText(t).width;widths.set(q,w);}return w;}
-const FACE='"Atkinson Hyperlegible",system-ui,sans-serif';
+const FACE='Barlow,system-ui,sans-serif';
 function paintNames(moon,moonPx,behind){
   const k=ppd(), list=[], busy=[[0,0,Math.min(W-112,300),36],[W-104,0,W,104]];     // the overlay controls
-  const chips=+!$('toSun').hidden+!$('toMoon').hidden; if(chips) busy.push([0,36,112,40+chips*50]);
+  const chips=+!$('toSun').hidden+!$('toMoon').hidden; const low=38+$('badges').offsetHeight; if(chips) busy.push([0,low,112,low+8+chips*50]); busy.push([W-$('photoBar').offsetWidth-14,H-80,W,H-28]);
   const at=p=>{const s=project(p.az,p.alt);return s[0]>-60&&s[0]<W+60&&s[1]>-60&&s[1]<H?[s[0],s[1]]:null;};
   const add=(pr,text,p,opt)=>{const s=at(p);if(selected&&opt.sel.type===selected.type&&opt.sel.i===selected.i&&!opt.mid) opt.off=15;if(s) list.push(Object.assign({pr,text,x:s[0],y:s[1]},opt));};
   if(moon.alt>-1){const s=project(moon.az,moon.alt),r=moonPx+7;busy.push([s[0]-r,s[1]-r,s[0]+r,s[1]+r]);}
@@ -1250,7 +1261,7 @@ function paintNames(moon,moonPx,behind){
   for(const m of [...hourMarks(day.moonS),...hourMarks(day.sunS)]){const s=project(m.s.az,m.s.alt);busy.push([s[0]-9,s[1]-15,s[0]+9,s[1]+15]);}
   if(state.planets) for(const p of fr.planets) if(p.d>0&&p.alt>0&&!behind(p.az,p.alt)){
     const s=at(p); if(s) busy.push([s[0]-4,s[1]-4,s[0]+4,s[1]+4]);
-    add(0,p.name,p,{font:'700 13px '+FACE,col:p.col,off:7,sel:{type:'planet',i:p.body}});
+    add(0,p.name,p,{font:'600 13px '+FACE,col:p.col,off:7,sel:{type:'planet',i:p.body}});
   }
   if(cat){
     const magMax=Math.min(fr.lim-0.8,clamp(1.4+(k-4.9)*0.16,0.6,3.7));
@@ -1822,7 +1833,7 @@ function paintPath(samples,color,isSun,onTop){
   pctx.stroke();
   if(!onTop){pctx.restore();return;}
   pctx.setLineDash([]); pctx.globalAlpha=1;
-  pctx.font='700 11px "Atkinson Hyperlegible",system-ui,sans-serif'; pctx.textAlign='center';
+  pctx.font='600 11.5px Barlow,system-ui,sans-serif'; pctx.textAlign='center';
   let lastX=-999,lastY=-999;
   for(const {s,hr} of hourMarks(samples)){
     for(const [x,y] of spots(s.az,s.alt)){
@@ -1857,7 +1868,7 @@ function paintScale(){
     if(out(a)) continue;
     const x=xAt(a), n=norm360(a), nm=names[n];
     const t=nm!==undefined?nm:n+'°';
-    pctx.font=(nm!==undefined?'700 14px ':'12px ')+'"Atkinson Hyperlegible",system-ui,sans-serif';
+    pctx.font=(nm!==undefined?'600 14px ':'12px ')+'Barlow,system-ui,sans-serif';
     pctx.fillStyle=nm!==undefined?'#eef1f7':'#a7b3cb';
     if(x-lastLabel>26){pctx.fillText(t,x,H-6);lastLabel=x;}
   }
@@ -1954,7 +1965,7 @@ function draw(){
   if(profile&&profile.warn) badges.push([profile.warn,true]);
   const bk=JSON.stringify(badges), bx=$('badges');
   if(bx.dataset.k!==bk){bx.dataset.k=bk;bx.textContent='';for(const [t,w] of badges) bx.append(el('span','badge'+(w?' warn':''),t));
-    badgeBox=badges.length?[0,bx.offsetTop-3,12+Math.max(...[...bx.children].map(c=>c.offsetLeft+c.offsetWidth)),H]:null; if(fr&&fr.on) requestDraw();}
+    badgeBox=badges.length?[0,34,12+Math.max(...[...bx.children].map(c=>8+c.offsetLeft+c.offsetWidth)),38+bx.offsetHeight+4]:null; if(fr&&fr.on) requestDraw();}
   // clock
   $('clock').textContent=hm(state.t,state.tz);
   if(clockTz!==state.tz){clockTz=state.tz;clockFmt=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short',timeZoneName:'short'});}
@@ -2001,6 +2012,7 @@ function jump(body,which){
 const FORWARD=[3600,10800,21600], BACK=[600,3600,10800];   // simulated seconds per real second
 let shuttle=0, runId=0;                                   // 0: normal playback at the chosen speed, otherwise signed winding speed
 function showTransport(){
+  if(playing) $('transport').hidden=false;
   $('playIcon').setAttribute('d',playing?'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z':'M7 4l13 8-13 8z');
   $('playBtn').setAttribute('aria-label',playing?'Pause':'Abspielen');
   $('rewBtn').setAttribute('aria-pressed',String(playing&&shuttle<0));
@@ -2060,7 +2072,7 @@ function subject(){                    // what the view shows now: sun, moon or 
   return near[0]||{az:state.yaw,alt:horizonAt(state.yaw)};
 }
 function updateLens(){
-  $('lens').value=String(state.lens); $('orient').hidden=!state.lens; $('orient').textContent=state.portrait?'Hoch':'Quer';
+  $('lens').value=String(state.lens); $('lens').classList.toggle('on',!!state.lens); $('orient').hidden=!state.lens; $('orient').textContent=state.portrait?'Hoch':'Quer';
   $('orient').setAttribute('aria-label','Kamera im '+(state.portrait?'Hochformat, umschalten auf Querformat':'Querformat, umschalten auf Hochformat'));
   wantExp(); const n=$('lensNote'); n.hidden=!state.lens; if(!state.lens||!day) return;
   const q=sensor(), share=Math.tan(bodyPos('Moon',state.t,day.o).r*D2R)/q.th*100;
@@ -2312,6 +2324,7 @@ function showTarget(){
   $('fTarget').textContent=t+'.'; $('toSpot').hidden=!target.peak||fKind==='milky';
 }
 function openFinder(on){
+  if(on&&state.tab!=='planen') showTab('planen');
   $('finder').hidden=!on; $('findBtn').setAttribute('aria-expanded',String(on)); fJob++;
   if(on){stop();select(null);showTarget();if(target) findDates();}
   requestDraw();
@@ -2775,12 +2788,15 @@ async function computeHorizonForPlace(){
   }
   done(prof);
 }
+const TOP=()=>({top:0,behavior:reduceMotion?'auto':'smooth'});
+function openPlace(on){$('place').hidden=!on;$('placeBtn').setAttribute('aria-expanded',String(on));}     // Ortswahl unter der Kopfzeile
 function showMap(on){
+  if(on) openPlace(true);
   $('mapPanel').hidden=!on; if(on) mapTick(); $('mapBtn').setAttribute('aria-expanded',String(on)); if(on) drawMap();
 }
 function warnPlace(t){$('placeMsg').textContent=t;}
 function updatePlaceInfo(){
-  $('placeBtn').textContent=state.name;
+  $('placeName').textContent=state.name;
   const pos=nf(Math.abs(state.lat),4)+'° '+(state.lat<0?'S':'N')+', '+nf(Math.abs(state.lon),4)+'° '+(state.lon<0?'W':'O');
   let t=state.name+' · '+pos;
   if(profile) t+=' · Boden '+nf(Math.round(profile.ground))+' m (laut Höhenmodell)';
@@ -2806,7 +2822,7 @@ function setPlace(lat,lon,name){
   if(ds){const [y,m,d]=ds.split('-').map(Number); state.t=zonedToUtc(y,m,d,p.hour%24,p.minute,state.tz);}
   warnPlace(!live()&&!inRegion(state.lat,state.lon)?'Außerhalb des mitgelieferten Gebiets (47 bis 48° N, 11 bis 12° O) gibt es hier keine Berge. Die Zeiten gelten für einen flachen Horizont.':'');
   map.u=engine.mercU(state.lon); map.v=engine.mercV(state.lat);
-  openFav(false); save(); computeHorizonForPlace(); loadPeaks(); loadWeather(); drawMap();
+  openFav(false); if($('mapPanel').hidden&&!$('placeMsg').textContent) openPlace(false); save(); computeHorizonForPlace(); loadPeaks(); loadWeather(); drawMap();
 }
 
 /* ====================== Map ====================== */
@@ -3543,9 +3559,9 @@ function drawYear(){
   if(D) for(const [key,col] of [['tw','#33416b'],['up','#6d86b4'],['sun','#ffd27a']]){
     x.fillStyle=col; for(let i=0;i<n;i++){const a=Math.round((YEAR.l+i*w/n)*k)/k, b=Math.round((YEAR.l+(i+1)*w/n)*k)/k; for(const v of D[i][key]){const p=YEAR.t+(v[0]-D[i].t0)/DAY*h, q=YEAR.t+(v[1]-D[i].t0)/DAY*h; x.fillRect(a,p,Math.max(b-a,1/k),q-p);}}
   }
-  x.font='12px '+FACE; x.textBaseline='middle'; x.lineWidth=1;
-  for(const t of [0,6,12,18,24]){const y=YEAR.t+h*t/24; x.strokeStyle='rgba(238,241,247,.22)'; if(t%24){x.beginPath();x.moveTo(YEAR.l,Math.round(y)+0.5);x.lineTo(YEAR.l+w,Math.round(y)+0.5);x.stroke();} x.fillStyle='#a7b3cb'; x.textAlign='right'; x.fillText(String(t),YEAR.l-6,clamp(y,YEAR.t+5,YEAR.t+h-4));}
-  x.textAlign='center'; let at=0; for(let m=0;m<12;m++){const q=new Date((year.from||'2027-01-01')+'T00:00:00Z'), mi=(q.getUTCMonth()+m)%12, len=new Date(Date.UTC(q.getUTCFullYear(),q.getUTCMonth()+m+1,0)).getUTCDate(), a=YEAR.l+at*w/n, b=YEAR.l+(at+len)*w/n; if(m){x.strokeStyle='rgba(238,241,247,.14)';x.beginPath();x.moveTo(Math.round(a)+0.5,YEAR.t);x.lineTo(Math.round(a)+0.5,YEAR.t+h);x.stroke();} x.fillStyle='#a7b3cb'; x.fillText(w>480?MONTHS[mi]:'JFMAMJJASOND'[mi],(a+b)/2,YEAR.t+h+11); at+=len;}
+  const ink=getComputedStyle(c).color; x.font='12px '+FACE; x.textBaseline='middle'; x.lineWidth=1;
+  for(const t of [0,6,12,18,24]){const y=YEAR.t+h*t/24; x.strokeStyle='rgba(238,241,247,.22)'; if(t%24){x.beginPath();x.moveTo(YEAR.l,Math.round(y)+0.5);x.lineTo(YEAR.l+w,Math.round(y)+0.5);x.stroke();} x.fillStyle=ink; x.textAlign='right'; x.fillText(String(t),YEAR.l-6,clamp(y,YEAR.t+5,YEAR.t+h-4));}
+  x.textAlign='center'; let at=0; for(let m=0;m<12;m++){const q=new Date((year.from||'2027-01-01')+'T00:00:00Z'), mi=(q.getUTCMonth()+m)%12, len=new Date(Date.UTC(q.getUTCFullYear(),q.getUTCMonth()+m+1,0)).getUTCDate(), a=YEAR.l+at*w/n, b=YEAR.l+(at+len)*w/n; if(m){x.strokeStyle='rgba(238,241,247,.14)';x.beginPath();x.moveTo(Math.round(a)+0.5,YEAR.t);x.lineTo(Math.round(a)+0.5,YEAR.t+h);x.stroke();} x.fillStyle=ink; x.fillText(w>480?MONTHS[mi]:'JFMAMJJASOND'[mi],(a+b)/2,YEAR.t+h+11); at+=len;}
   if(!D||!day) return; const mark=(i,col,dash)=>{const X=YEAR.l+(i+0.5)*w/n; x.setLineDash([]);x.strokeStyle='rgba(8,13,26,.75)';x.lineWidth=4;x.beginPath();x.moveTo(X,YEAR.t);x.lineTo(X,YEAR.t+h);x.stroke();x.setLineDash(dash);x.strokeStyle=col;x.lineWidth=2;x.stroke();x.setLineDash([]);};
   if(year.pick<0||D[year.pick].ds!==day.ds) mark(yearIndex(),'#ffffff',year.pick<0?[]:[4,4]); if(year.pick>=0) mark(year.pick,'#ffab7e',[]);
   yearRead();
@@ -3675,7 +3691,7 @@ function showSpot(q){
 function spotGo(){
   const q=spot.pick, K=spot.peak; if(!q) return; stop(); state.yaw=norm360(q.az); state.pitch=0;
   setPlace(q.lat,q.lon,'Blick auf '+peakShort(K.name)); state.t=q.t; if(state.lens) aimCamera({az:q.az,alt:q.alt}); refresh(); save();
-  const e=$('panoWrap'); e.scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});
+  showMap(false); openPlace(false); scrollTo(TOP());
 }
 function paintSpots(sx,sy,w,h){
   const X=q=>sx(engine.mercU(q.lon)), Y=q=>sy(engine.mercV(q.lat)), K=spot.peak;
@@ -3752,7 +3768,7 @@ function renderDrone(){
 const kmText=m=>m<950?nf(Math.round(m/50)*50)+' m':nf(m/1000,m<9950?1:0)+' km';
 // opens the sister app Gratflug at this place, moment and view; it reads the same kind of link as this page
 const flyUrl=o=>'https://guitoli1.github.io/Gratflug/#ort='+o.lat.toFixed(5)+','+o.lon.toFixed(5)+'&t='+Math.round(o.t/1000)+'&blick='+norm360(o.yaw).toFixed(1)+(o.fog?'&nebel='+Math.round(o.fog):'')+(o.tilt?'&neigung='+o.tilt.toFixed(1):'')+'&name='+encodeURIComponent(o.name);
-const flyHere=()=>{$('flyBtn').href=flyUrl({lat:state.lat,lon:state.lon,name:state.name,t:state.t,yaw:state.yaw,fog:state.fogSim?state.fogH:0,tilt:state.drone?Math.max(state.pitch,-14):0}); $('townBtn').href='https://guitoli1.github.io/Gassenlicht/#ort='+state.lat.toFixed(5)+','+state.lon.toFixed(5)+'&t='+Math.round(state.t/1000)+'&name='+encodeURIComponent(state.name);};
+const flyHere=()=>{$('flyBtn').href=flyUrl({lat:state.lat,lon:state.lon,name:state.name,t:state.t,yaw:state.yaw,fog:state.fogSim?state.fogH:0,tilt:state.drone?Math.max(state.pitch,-14):0}); $('flyLink').href=$('flyBtn').href; $('townLink').href=$('townBtn').href='https://guitoli1.github.io/Gassenlicht/#ort='+state.lat.toFixed(5)+','+state.lon.toFixed(5)+'&t='+Math.round(state.t/1000)+'&name='+encodeURIComponent(state.name);};
 function droneRow(q,i){
   const li=el('li'), b=el('button','go'), top=el('b'), ev=drone.ev, on=drone.open===i; b.type='button'; b.setAttribute('aria-expanded',String(on));
   top.append(el('i',null,q.name),el('em','pill'+(q.over>=200?' good':''),nf(q.over)+' m darüber'));
@@ -4258,8 +4274,8 @@ const camPossible=()=>live()&&isSecureContext&&!!(navigator.mediaDevices&&naviga
 
 function moreEvents(){
   camEvents(); readIdeas(); renderIdeas(); $('ideaBtn').addEventListener('click',()=>openIdeaForm($('ideaForm').hidden)); $('ideaCancel').addEventListener('click',()=>openIdeaForm(false)); $('ideaForm').addEventListener('submit',saveIdea);
-  $('ideaNew').addEventListener('click',()=>{showTab('bild');openIdeaForm(true);$('shotCard').scrollIntoView({block:'start',behavior:'auto'});scrollBy(0,-60);$('ideaTitle').focus({preventScroll:true});}); $('shareBtn').addEventListener('click',sharePano);
-  for(const k of ['flyBtn','townBtn']) for(const n of ['pointerdown','focus','click','contextmenu']) $(k).addEventListener(n,flyHere);
+  $('ideaNew').addEventListener('click',()=>{showTab('bild');openIdeaForm(true);$('shotCard').scrollIntoView({block:'start',behavior:'auto'});$('ideaTitle').focus({preventScroll:true});}); $('shareBtn').addEventListener('click',sharePano);
+  for(const k of ['flyBtn','townBtn','flyLink','townLink']) for(const n of ['pointerdown','focus','click','contextmenu']) $(k).addEventListener(n,flyHere);
   for(const m of WALKS) $('tripWalk').add(new Option(m?spanText(m):'keine',m)); for(const m of DRIVES) $('tripDrive').add(new Option(m?spanText(m):'keine',m)); for(const m of BUFFERS) $('tripBuffer').add(new Option(m?spanText(m):'keine',m));
   for(const id of ['tripWalk','tripDrive','tripBuffer']){$(id).value=String(state[id]); $(id).addEventListener('change',e=>{state[id]=+e.target.value;save();renderTrip();});} $('tripGoal').addEventListener('change',e=>{state.tripGoal=e.target.value;save();tripKey='';renderTrip();});
   for(const id of ['estKm','estUp','estDown']) $(id).addEventListener('input',estimate);
@@ -4270,7 +4286,12 @@ const TABS=['zeiten','planen','wetter','bild','nacht'];
 function showTab(k,first){
   if(!TABS.includes(k)) k='zeiten'; state.tab=k;
   for(const t of TABS){const on=t===k, b=$('tab-'+t); b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1; $('pan-'+t).hidden=!on;}
-  if(first) return; save(); wantExp(); renderTrip(); const y=$('results').getBoundingClientRect().top; if(y<0) window.scrollBy(0,y);      // a new area starts at its top
+  if(k!=='planen'&&!$('finder').hidden) openFinder(false);
+  if(first) return; save(); wantExp(); renderTrip(); const y=$('timebar').getBoundingClientRect().bottom-stuck(); if(innerWidth<900?y<0:$('right').getBoundingClientRect().top<0) areaTop();      // a new area starts at its top
+}
+const stuck=()=>innerWidth<900&&getComputedStyle($('panoWrap')).position==='sticky'?$('panoWrap').offsetHeight:0;
+function areaTop(){                       // Reiter direkt unter das stehende Bild holen
+  const y=innerWidth<900?$('timebar').getBoundingClientRect().bottom-stuck():$('right').getBoundingClientRect().top; if(Math.abs(y)>1) window.scrollBy({top:y,behavior:'auto'});
 }
 
 /* ====================== Start ====================== */
@@ -4291,7 +4312,7 @@ function bindUI(){
   for(const m of [15,30,45,60,90,120,180,240,360,480]) $('tlDur').add(new Option(m<60?m+' min':nf(m/60,m%60?1:0)+' h',m)); for(const m of [5,8,10,15,20,30,60]) $('tlClip').add(new Option(m+' s',m));
   for(const [id,key] of [['expMP','expMP'],['expN','expN'],['tlDur','tlDur'],['tlClip','tlClip']]){$(id).value=String(state[key]);$(id).addEventListener('change',e=>{state[key]=+e.target.value;wantExp();save();});}
   $('expF').addEventListener('change',e=>{state.expF=+e.target.value;if(state.lens) setLens(state.expF);else{wantExp();save();}});
-  $('findBtn').addEventListener('click',()=>openFinder($('finder').hidden)); $('findClose').addEventListener('click',()=>{openFinder(false);$('findBtn').focus();});
+  $('findBtn').addEventListener('click',()=>{const on=$('finder').hidden;openFinder(on);if(on) areaTop();}); $('findClose').addEventListener('click',()=>{openFinder(false);$('findBtn').focus();});
   for(const b of $('fKinds').children) b.addEventListener('click',()=>{fKind=b.dataset.k;findDates();});
   $('toGlow').addEventListener('click',()=>{const g=nextGlow();if(g) glowJump(g[0],g[1]);});
   $('playBtn').addEventListener('click',play);
@@ -4312,7 +4333,7 @@ function bindUI(){
   $('lookDown').addEventListener('click',()=>tilt(-state.fov/8));
   $('toSun').addEventListener('click',()=>{lookAt(bodyPos('Sun',state.t,day.o));requestDraw();save();});
   $('toMoon').addEventListener('click',()=>{lookAt(bodyPos('Moon',state.t,day.o));requestDraw();save();});
-  $('placeBtn').addEventListener('click',()=>{showMap(true);$('place').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});});
+  $('placeBtn').addEventListener('click',()=>{openPlace($('place').hidden);if(!$('place').hidden) scrollTo(TOP());});
   $('favBtn').addEventListener('click',()=>openFav($('favForm').hidden)); $('favForm').addEventListener('submit',saveFav);
   $('favDel').addEventListener('click',()=>{favs=favs.filter(f=>!samePlace(f));writeFavs();openFav(false);renderFavs();});
   $('swing').addEventListener('click',toggleSwing);
@@ -4325,7 +4346,8 @@ function bindUI(){
   $('fogOff').addEventListener('click',()=>simFog(false)); $('fogChip').addEventListener('click',()=>setFog(false,false)); $('droneChip').addEventListener('click',()=>{droneEnd();save();computeHorizonForPlace();});
   $('fogH').addEventListener('input',e=>{state.fogH=+e.target.value;fogText();requestDraw();}); $('fogH').addEventListener('change',save);
   moreEvents();
-  $('goFind').addEventListener('click',()=>{openFinder(true);showPano();});
+  $('look').value=document.documentElement.dataset.theme||''; $('look').addEventListener('change',e=>{const v=e.target.value;if(v) document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;try{localStorage.setItem('gratlicht-ansicht',v);}catch(q){}drawYear();}); matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>drawYear());
+  $('goFind').addEventListener('click',()=>{openFinder(true);showPano();areaTop();});
   for(const [id,m] of [['goSpot','spot'],['goShade','shade']]) $(id).addEventListener('click',()=>{showMap(true);setMapMode(m);$('mapModes').scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});});
   $('mapBtn').addEventListener('click',()=>showMap($('mapPanel').hidden));
   $('mShade').addEventListener('click',()=>setMapMode(mapMode==='shade'?'':'shade')); $('mSpot').addEventListener('click',()=>setMapMode(mapMode==='spot'?'':'spot'));
@@ -4369,7 +4391,7 @@ async function probeWorld(){
   try{await fetchBuf(TILE_URL+'0/0/0.png',5000,{cache:'no-store'});return true;}catch(e){return false;}
 }
 function showMode(){
-  const note=$('modeNote');
+  const note=$('modeNote'); note.hidden=world;
   if(world) note.textContent='Weltweiter Modus: Gelände, Gipfelnamen und Wetter werden für jeden Ort aus dem Netz geladen.';
   else if(offline) note.textContent='Offline-Modus: Gelände und Gipfelnamen kommen aus dem Speicher dieses Browsers.';
   else note.textContent='Mitgeliefertes Gebiet: echte Berge nur für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Weltweit, mit Ortssuche, eigenem Standort, Wolkenvorhersage, Schwenken und Offline-Modus, geht es selbst gehostet mit Internet.';
