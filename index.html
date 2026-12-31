@@ -383,6 +383,7 @@ footer p{max-width:76ch}footer summary{cursor:pointer;min-height:44px;display:fl
    <canvas id="pano" tabindex="0" role="img" aria-label="Panorama mit Berghorizont, Sonne, Mond und Sternhimmel. Pfeiltasten drehen und neigen den Blick, Plus und Minus zoomen. Nachts wählt Antippen oder die Eingabetaste einen Stern, einen Planeten oder ein Sternbild aus."></canvas>
    <div class="ov" id="viewInfo"></div>
    <div class="ov" id="leftBox"><div id="badges"></div><div id="chips">
+    <button type="button" id="cloudChip" hidden></button>
     <button type="button" id="toSun" hidden>Zur Sonne</button>
     <button type="button" id="toMoon" hidden>Zum Mond</button>
    </div></div>
@@ -533,6 +534,7 @@ footer p{max-width:76ch}footer summary{cursor:pointer;min-height:44px;display:fl
    <div id="viewCard" class="card">
     <h3>Im Panorama zeigen</h3>
     <label class="check"><input type="checkbox" id="tPeaks"> Gipfelnamen</label>
+    <label class="check" id="cloudAutoRow" hidden><input type="checkbox" id="cloudAuto"> Wolken laut Vorhersage</label>
     <label class="check" id="fogAutoRow" hidden><input type="checkbox" id="fogAuto"> Nebelmeer laut Vorhersage</label>
     <label class="check"><input type="checkbox" id="fogSim"> Nebel simulieren, Höhe frei wählbar</label>
     <label class="check"><input type="checkbox" id="big"> Sonne und Mond 4× größer</label>
@@ -589,7 +591,7 @@ footer p{max-width:76ch}footer summary{cursor:pointer;min-height:44px;display:fl
  </div>
 </div>
 <footer><details><summary>Genauigkeit und Quellen</summary>
- <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation ohne Wolken; das Nebelmeer ist eine glatte Decke in der vorhergesagten oder gewählten Höhe. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
+ <p><strong>Genauigkeit:</strong> Der Berghorizont stammt aus einem Höhenmodell mit etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Wald und Siedlungen stecken darin nur als grobe zusätzliche Höhe, einzelne Bäume, Häuser und Schnee fehlen, scharfe Grate sind leicht abgerundet, Böschungen oder Hänge näher als etwa 300 m werden nur grob erfasst, und die Lichtbrechung der Luft hängt vom Wetter ab. Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr. Sonnenlicht und Schatten auf den Bergen folgen demselben Höhenmodell. Der Termin-Finder rechnet mit der Mitte der Scheibe, Kamera-Rahmen gelten für Vollformat, und bei langen Brennweiten wirkt das Gelände grob gerastert. Farben und Licht im Bild sind eine Simulation. Wolken erscheinen so dicht und so hoch, wie sie vorhergesagt sind; Form und Lage der einzelnen Wolken sind erfunden, und ohne Vorhersage für den Tag bleibt der Himmel klar. Das Nebelmeer ist eine glatte Decke in der vorhergesagten oder gewählten Höhe. Sterne und Planeten stehen am richtigen Platz; wie viele davon zu sehen sind, ist eine Schätzung aus Sonnenstand, Mondlicht und der gewählten Himmelshelligkeit für klare Luft. Beim Blick weit nach oben wechselt das Bild gleitend in eine Darstellung um den Zenit, damit Sternbilder ihre Form behalten; Richtung und Höhe stimmen weiterhin.</p>
  <p id="attrib">Höhendaten: AW3D30, Originaldaten bereitgestellt von JAXA, © JAXA; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a> aus Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS von der Europäischen Union und der ESA, alle Rechte vorbehalten) und amtlichen Geländemodellen, z. B. BEV, Bayerische Vermessungsverwaltung und swisstopo (Liste und Lizenzen dort). Die Daten sind umgerechnet und gerundet. Berechnung von Sonne und Mond: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">astronomy-engine</a> (MIT). Sterne, Sternbilder und Milchstraße: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>, © 2015 Olaf Frohn (BSD-3-Clause, Lizenztext in data/LICENSE-d3-celestial.txt). Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL), aufbereitet von <a href="https://github.com/Dazix/caelis-landmarks" target="_blank" rel="noopener">caelis-landmarks</a>. Sternschnuppen: <a href="https://imo.net/files/meteor-shower/cal2027.pdf" target="_blank" rel="noopener">IMO Meteor Shower Calendar 2027</a>.</p>
  <p id="attribWorld" hidden>Weltweite Höhendaten: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen/Mapzen Terrain Tiles, Quellenangaben</a>. Ortssuche, Aussichtspunkte und Parkplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (Nominatim, Overpass). Dunst: <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus-Atmosphärendienst CAMS</a> über Open-Meteo. Sichtweite: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a>. Polarlicht: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>. Bahndaten der ISS: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, Ersatzquellen <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> und <a href="https://tle.ivanstanojevic.me/" target="_blank" rel="noopener">TLE API</a>; Bahnrechnung: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> (MIT).</p>
 </details></footer>
@@ -833,7 +835,7 @@ const PRESETS=[
   ['Hall in Tirol',47.2815,11.5065],['Seefeld in Tirol',47.3297,11.1870],['Pertisau am Achensee',47.4389,11.7010],
   ['Schwaz',47.3450,11.7070],['Steinach am Brenner',47.0900,11.4660],['Garmisch-Partenkirchen',47.4920,11.0960],['Tegernsee',47.7120,11.7570]];
 const ZONES=['Europe/Vienna','Europe/Berlin','Europe/Zurich','Europe/Rome','Europe/Paris','Europe/London','Europe/Lisbon','Europe/Madrid','Europe/Oslo','Europe/Helsinki','Europe/Athens','Europe/Istanbul','Atlantic/Reykjavik','Atlantic/Canary','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','America/Argentina/Buenos_Aires','America/Santiago','Africa/Casablanca','Africa/Cairo','Africa/Nairobi','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Kathmandu','Asia/Bangkok','Asia/Shanghai','Asia/Tokyo','Australia/Perth','Australia/Sydney','Pacific/Auckland','Pacific/Honolulu','UTC'];
-let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true,lens:0,portrait:false,peaks:true,remind:1440,expMP:44,expF:24,expN:0,tlDur:60,tlClip:10,tab:'zeiten',fogAuto:true,fogSim:false,fogH:1200,drone:false,eyeBase:2,droneKm:20,tripGoal:'rise',tripWalk:60,tripDrive:0,tripBuffer:30};
+let state={lat:47.2686,lon:11.3933,name:'Innsbruck Altstadt',tz:'Europe/Vienna',eye:2,t:null,yaw:135,pitch:0,fov:0,big:false,speed:600,sky:'land',boost:false,lines:true,names:true,mw:true,planets:true,lens:0,portrait:false,peaks:true,remind:1440,expMP:44,expF:24,expN:0,tlDur:60,tlClip:10,tab:'zeiten',clouds:true,fogAuto:true,fogSim:false,fogH:1200,drone:false,eyeBase:2,droneKm:20,tripGoal:'rise',tripWalk:60,tripDrive:0,tripBuffer:30};
 let world=false, profile=null, profileKey='', day=null, playing=false, jobId=0, worker=null, meta=null;
 const engine=createEngine();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1660,11 +1662,11 @@ function buildCone(w,h,code,a,ri){           // the same terrain records, looked
   }
 }
 let lut=null, lutKey='', terKey='';       // the light only changes with time and place, not while turning the view
-function lightTerrain(sun,moon,moonFrac,sky){
-  const lk=[state.t,day.key,state.sky].join('|');
+function lightTerrain(sun,moon,moonFrac,sky,veil){
+  const lk=[state.t,day.key,state.sky,veil?veil.key:''].join('|');
   wantLight(sun);
   const cast=lit.key===profileKey&&lit.ready?lit.arr:null;
-  if(lk+!!cast!==lutKey){lutKey=lk+!!cast;lut=terrainLight(sun,moon,moonFrac,sky,!!cast);}
+  if(lk+!!cast!==lutKey){lutKey=lk+!!cast;lut=terrainLight(sun,moon,moonFrac,sky,!!cast,veil);}
   const now=gKey+lk+(cast?lit.ver:'')+(fogTop?'|n'+fogTop:''); if(terKey===now) return; terKey=now;
   const {code,a,rec,img,w,h}=gbuf, out=img.data, {base,sunny}=lut;
   for(let p=0,n=w*h;p<n;p++){
@@ -1711,17 +1713,17 @@ function lightDone(m){
   lit.arr.set(m.out,m.from); if(--job.left<=0) lightEnd(job);
 }
 function lightEnd(job){lightBusy=0;lightJob=null;lit.done={t:job.t,yaw:job.yaw,half:job.half};lit.ready=true;lit.ver++;requestDraw();}
-function terrainLight(sun,moon,moonFrac,sky,cast){         // base: sky light, moon and haze; sunny: what direct sun adds
+function terrainLight(sun,moon,moonFrac,sky,cast,veil){         // base: sky light, moon and haze; sunny: what direct sun adds
   const base=new Float32Array(DN*2*225*3), sunny=new Float32Array(DN*2*225*3);
   const alt=sun.alt, daylight=smooth(alt,-9,12);
   const sdir=[Math.sin(sun.az*D2R)*Math.cos(sun.alt*D2R),Math.cos(sun.az*D2R)*Math.cos(sun.alt*D2R),Math.sin(Math.max(sun.alt,1)*D2R)];
   const mdir=[Math.sin(moon.az*D2R)*Math.cos(moon.alt*D2R),Math.cos(moon.az*D2R)*Math.cos(moon.alt*D2R),Math.sin(Math.max(moon.alt,1)*D2R)];
   let sunCol=mix([255,132,92],[255,240,220],smooth(alt,1,18));
   // with real shadows the light on a slope can be as strong as it is: low sun glows on whatever it still reaches
-  const direct=cast?smooth(alt,-2.4,0.2)*(0.44+0.86*(1-smooth(alt,0.5,14))):smooth(alt,-3.5,3)*0.95*0.40;
+  const direct=(cast?smooth(alt,-2.4,0.2)*(0.44+0.86*(1-smooth(alt,0.5,14))):smooth(alt,-3.5,3)*0.95*0.40)*(veil?veil.sun:1);
   if(cast){const g=1-smooth(alt,-1,5);sunCol=mix(sunCol,[255,112,80],g*0.75);}
-  const moonK=smooth(moon.alt,-1,8)*moonFrac*(1-smooth(alt,-10,-2))*0.34;
-  const amb=mix([8,11,20],mix([52,66,100],[70,86,108],smooth(alt,0,20)),daylight);
+  const moonK=smooth(moon.alt,-1,8)*moonFrac*(1-smooth(alt,-10,-2))*0.34*(veil?veil.moon:1);
+  let amb=mix([8,11,20],mix([52,66,100],[70,86,108],smooth(alt,0,20)),daylight); if(veil) amb=mix(amb,mix([9,11,16],[88,95,100],daylight),veil.ov*0.85);      // under cloud the light comes evenly and grey from above
   const haze=mix(sky.hor,sky.mid,0.35).map(v=>v*0.94);
   for(let dc=0;dc<DN;dc++){
     const d=distOfCode(dc), hz=(1-Math.exp(-d/55000))*0.93+0.015;
@@ -1881,6 +1883,7 @@ function draw(){
   const frac=Astronomy.Illumination('Moon',new Date(state.t)).phase_fraction;
   const sky=siteSky(skyColors(sun.geo),sun.geo);
   fogUpdate(); layoutPeaks();
+  const veil=cloudUpdate(sun), land=veil?greySky(sky,veil,sun,moon,frac):sky;      // what the forecast hangs in front of the sky
   paintSky(sun,sky); skyFrame(sun,moon); labelBoxes=[];
   const off=p=>{const [x,y]=project(p.az,p.alt);return (x<0||x>W||y<0||y>H-26)&&p.alt>-1;};
   $('toSun').hidden=!off(sun); $('toMoon').hidden=!off(moon);
@@ -1888,7 +1891,7 @@ function draw(){
   const shadow=frac>0.985?earthShadow(moon):null;
   const scale=state.big?4:1, k=ppd(), sr=Math.max(sun.r*k*scale,0.8), mr=Math.max(moon.r*k*scale,0.8);
   // paths and bodies are painted before the terrain, so mountains cover them naturally
-  paintPath(day.moonS,'#cbd8ff',false,false); paintPath(day.sunS,'#ffd27a',true,false);
+  const ways=()=>{paintPath(day.moonS,'#cbd8ff',false,false); paintPath(day.sunS,'#ffd27a',true,false);}; if(!veil) ways();
   for(const [x,y] of spots(moon.az,moon.alt)){
     const gr=mr+18, bright=smooth(sun.geo,-8,4);
     if(fr.on){pctx.save();pctx.beginPath();pctx.arc(x,y,mr,0,7);pctx.clip();pctx.drawImage(skyC,0,0,W,H);pctx.restore();}   // nothing shines through the dark side
@@ -1907,9 +1910,17 @@ function draw(){
     pctx.fillStyle=sun.alt<4?'#ffc27e':'#fff6da';pctx.beginPath();pctx.arc(x,y,sr,0,7);pctx.fill();
   }
   if(sun.alt>-2) paintSolarEclipse(sun,moon,sky,k,scale);
+  if(veil){                            // clouds in front of sun, moon and stars, the paths stay readable on top
+    paintClouds(veil,sun,moon,frac,land);
+    pctx.save();pctx.beginPath();pctx.rect(0,0,W,H); for(const [p,r] of [[sun,sr],[moon,mr]]) for(const [x,y] of spots(p.az,p.alt)){pctx.moveTo(x+r+2,y);pctx.arc(x,y,r+2,0,7,true);pctx.closePath();} pctx.clip('evenodd'); pctx.shadowColor='rgba(8,13,26,.6)'; pctx.shadowBlur=3*dpr; ways(); pctx.restore();
+    for(const [p,r,col] of [[sun,sr,'#ffd27a'],[moon,mr,'#cbd8ff']]){      // where they stand behind thick cloud
+      if(p.alt+p.up<0) continue;
+      for(const [x,y] of spots(p.az,p.alt)) if(cloudOver(x,y)>0.8) for(const [c,w,d] of [['rgba(8,13,26,.55)',3.4,[]],[col,1.6,[3,3]]]){pctx.strokeStyle=c;pctx.lineWidth=w;pctx.setLineDash(d);pctx.beginPath();pctx.arc(x,y,Math.max(r+3,7),0,7);pctx.stroke();} pctx.setLineDash([]);
+    }
+  }
   const pass=sun.geo<-3?paintIss():null;
   if(profile){
-    buildGBuffer(); lightTerrain(sun,moon,frac,sky);
+    buildGBuffer(); lightTerrain(sun,moon,frac,land,veil);
     pctx.drawImage(terC,0,0,W,H);
     const gy0=Math.max(0,yOf(-1.5));
     if(P.cone){
@@ -1970,7 +1981,7 @@ function draw(){
   $('clock').textContent=hm(state.t,state.tz);
   if(clockTz!==state.tz){clockTz=state.tz;clockFmt=new Intl.DateTimeFormat('de-DE',{timeZone:state.tz,weekday:'short',day:'numeric',month:'short',timeZoneName:'short'});}
   const d=clockFmt.format(state.t);
-  const vis=p=>clearance(p,profile?horizonAt:null)>0?'zu sehen':(p.alt+p.up>0?'hinter dem Berg':'unter dem Horizont');
+  const vis=p=>clearance(p,profile?horizonAt:null)>0?(veil?veil.word:fogTop&&profile.obsH<fogTop+20?'hinter Nebel':'zu sehen'):(p.alt+p.up>0?'hinter dem Berg':'unter dem Horizont');
   const si=$('skyInfo'); si.textContent='';
   si.append(el('div',null,d),el('div',null,'Sonne '+signed(sun.alt,1)+'°, '+vis(sun)),el('div',null,'Mond '+signed(moon.alt,1)+'°, '+vis(moon)));
   skyNote(sun,moon);
@@ -3321,6 +3332,82 @@ function paintFog(out,sun,moon,frac,sky){
   }
 }
 
+/* ====================== Clouds in the picture ======================
+   Three flat layers at typical heights, each covering as much of the sky as the forecast says. Shape and place of the single clouds are made up. */
+const CLOUDS=[{k:'high',h:9000,m:120,soft:0.8,max:0.52,night:0.42,v:1.6,ox:91,oy:37,ax:0.3,turn:0.9},{k:'mid',h:4000,m:58,soft:0.5,max:0.9,night:0.78,v:1.1,ox:17,oy:143,ax:0.75,turn:0.4},{k:'low',h:1300,m:23,soft:0.32,max:0.97,night:0.87,v:0.7,ox:0,oy:0,ax:1,turn:0}];
+const cloudC=document.createElement('canvas'), cloudX=cloudC.getContext('2d'); let cloudTile=null, cloudKey='', cloudImg=null, cloudSeen='', cloudOn=false;
+function setClouds(on){state.clouds=on; $('cloudAuto').checked=on; requestDraw(); save();}
+function cloudUpdate(sun){             // the layers above the place at the chosen time, null for a clear or unknown sky
+  const c=state.clouds&&live()?cloudAt(state.t):null; let v=null;
+  if(c){
+    let low=(c.low||0)/100, mid=(c.mid||0)/100, high=(c.high||0)/100; if(c.low===null&&c.mid===null&&c.high===null) mid=c.all/100;
+    const f=!profile?null:state.fogSim?{top:state.fogH}:fogLevel(state.t,profile.obsH), over=!!f&&!f.under&&profile.obsH>=f.top+20; if(over) low=0;      // seen from above, the low clouds are the sea of fog
+    const all=over?1-(1-mid)*(1-high):c.all/100, s=x=>smooth(x,0.12,0.95), gate=c.gate[sun.az<180?0:1], g=gate===null?0:gate/100;
+    if(Math.max(low,mid,high)>=0.05&&!(fogTop&&profile.obsH<fogTop+20)){
+      const thick=1-(1-low)*(1-0.9*mid), free=1-0.9*smooth(g,0.35,0.95)*(1-smooth(sun.alt,1,7)), moon=(1-0.96*s(low))*(1-0.8*s(mid))*(1-0.25*s(high));      // low sun also has to pass the clouds 60 km away
+      v={low,mid,high,all,free,moon,sun:moon*free,ov:1-(1-0.97*low)*(1-0.8*mid)*(1-0.25*high),word:thick>=0.8?'hinter Wolken':thick>=0.3?'zwischen Wolken':high>=0.6?'hinter Schleierwolken':'zu sehen'};
+      v.key=[low,mid,high,free].map(x=>x.toFixed(2)).join('|');
+    }
+  }
+  cloudOn=!!v; const p=v?Math.round(v.all*100):-1, show=p>=5&&!state.fogSim&&!selected, key=show+'|'+p; if(key!==cloudSeen){
+    cloudSeen=key; const b=$('cloudChip'); b.hidden=!show; if(show){b.textContent='Wolken laut Vorhersage '+p+'\u00a0%\u00a0\u00a0×'; b.setAttribute('aria-label','Wolken laut Vorhersage '+p+' Prozent. Im Panorama ausblenden');}
+  }
+  return v;
+}
+// colour of an even cover of cloud at this height of the sun
+function deckColor(alt,moon,frac){
+  const n=state.sky==='stadt'?[62,56,54]:state.sky==='hoch'?[11,13,20]:[17,20,29], m=smooth(moon.alt,-1,12)*frac*(1-smooth(alt,-10,-3));
+  return mix(mix(n,[70,82,110],smooth(alt,-13,-3)),[178,187,198],smooth(alt,-3,12)).map((v,i)=>v+[34,40,52][i]*m);
+}
+function greySky(sky,v,sun,moon,frac){const d=deckColor(sun.alt,moon,frac), k=v.ov*0.92, g=c=>mix(c,d,k); return {zen:g(sky.zen),mid:g(sky.mid),hor:g(sky.hor),glow:g(sky.glow)};}
+function cloudNoise(){                 // 256 x 256 tile without a seam; the values are ranks, so that a share of the sky is a share of the values
+  if(cloudTile) return cloudTile; const N=256, o=new Float32Array(N*N); let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let c=5,w=1;c<=80;c*=2,w*=0.52){
+    const g=Float32Array.from({length:c*c},rnd), f=N/c; for(let y=0;y<N;y++) for(let x=0;x<N;x++){const u=x/f, v=y/f, i=Math.floor(u), j=Math.floor(v), a=u-i, b=v-j, p=a*a*(3-2*a), q=b*b*(3-2*b), i1=(i+1)%c, j1=(j+1)%c; o[y*N+x]+=w*((g[j*c+i]*(1-p)+g[j*c+i1]*p)*(1-q)+(g[j1*c+i]*(1-p)+g[j1*c+i1]*p)*q);}
+  }
+  const r=Uint32Array.from({length:N*N},(_,i)=>i).sort((a,b)=>o[a]-o[b]), t=new Float32Array(N*N); r.forEach((i,k)=>{t[i]=k/(N*N);}); return cloudTile=t;
+}
+// lower edge of the soft threshold, so that exactly the share c of the sky is covered
+function cloudEdge(c,soft){
+  const G=x=>x<=0?0:x>=1?x-0.5:x*x*x*(1-x/2); let a=-soft, b=1; for(let i=0;i<14;i++){const m=(a+b)/2; if(soft*(G((1-m)/soft)-G(-m/soft))>c) a=m; else b=m;} return (a+b)/2;
+}
+function paintClouds(v,sun,moon,frac,land){
+  const cells=dpr>2.05?170000:playing?26000:46000, w=Math.round(Math.sqrt(cells*W/H)), h=Math.round(cells/w), key=[w,h,W,H,state.yaw,state.pitch,state.fov,state.t,state.sky,v.key,day.key].join('|');
+  if(key!==cloudKey){
+    cloudKey=key; if(cloudC.width!==w||cloudC.height!==h||!cloudImg){cloudC.width=w;cloudC.height=h;cloudImg=cloudX.createImageData(w,h);}
+    const out=cloudImg.data, tile=cloudNoise(), C=0.87/(2*6371008.8), alt0=sun.alt, dayL=smooth(alt0,-3,12), nightL=1-smooth(alt0,-10,-3), deck=deckColor(alt0,moon,frac), sa=clamp(alt0,-6,90)*D2R, sx=Math.sin(sun.az*D2R), sy=Math.cos(sun.az*D2R), k=ppd();
+    const wave=(x,y)=>{const i0=Math.floor(x), j0=Math.floor(y), f=x-i0, g=y-j0, i=i0&255, j=(j0&255)<<8, i1=(i+1)&255, j1=(j+256)&65535; return (tile[j+i]*(1-f)+tile[j+i1]*f)*(1-g)+(tile[j1+i]*(1-f)+tile[j1+i1]*f)*g;};
+    const L=CLOUDS.filter(q=>v[q.k]>=0.03).map(q=>{
+      const c=v[q.k], lo=cloudEdge(c,q.soft), hue=q.k==='high'?smooth(alt0,-6.5,-2)*(1-smooth(alt0,3,10)):q.k==='mid'?smooth(alt0,-5,-1.5)*(1-smooth(alt0,3,9)):smooth(alt0,-3,0.5)*(1-smooth(alt0,3,9));
+      const thickCover=smooth(c,0.35,0.95), body=q.k==='high'?mix(deck,[236,241,248],dayL*0.85):mix(deck,mix(deck,[232,237,244],0.85),dayL*(1-thickCover)*0.9);
+      return {...q,c,lo,far:1-Math.pow(1-c,1.5),hue:hue*v.free*(q.k==='low'?1-0.6*thickCover:1-0.6*v.low),tone:mix([255,112,86],[255,186,130],smooth(alt0,-2,5)),body,alpha:mix([q.max,0,0],[q.night,0,0],nightL)[0],go:state.t/1000*q.v/q.m%256,reach:q.h*13,c1:Math.cos(q.turn)/q.m,s1:Math.sin(q.turn)/q.m,lx:(sx*Math.cos(q.turn)-sy*Math.sin(q.turn))*2.2*q.ax,ly:(sx*Math.sin(q.turn)+sy*Math.cos(q.turn))*2.2};
+    });
+    const col=P.cone?null:Array.from({length:w},(_,x)=>{const a=(state.yaw+((x+0.5)*W/w-W/2)/k)*D2R;return [Math.sin(a),Math.cos(a)];});
+    for(let y=0,p=0;y<h;y++){
+      let e=0, alt; if(!P.cone){alt=state.pitch+(H*BASE-(y+0.5)*H/h)/k; e=alt*D2R;}
+      for(let x=0;x<w;x++,p+=4){
+        let s0,c0; if(P.cone){const q=unproject((x+0.5)*W/w,(y+0.5)*H/h); if(!q){out[p+3]=0;continue;} alt=q.alt; e=alt*D2R; s0=Math.sin(q.az*D2R); c0=Math.cos(q.az*D2R);} else{s0=col[x][0];c0=col[x][1];}
+        if(alt<-3){out[p+3]=0;continue;}
+        const T=Math.tan(clamp(e,-0.03,1.5607)), to=s0*sx+c0*sy, cosd=Math.sin(e)*Math.sin(sa)+Math.cos(e)*Math.cos(sa)*to, near=Math.exp((cosd-1)*28), side=(to+1)/2, glow=side*side*side*Math.exp(-Math.max(alt,0)/24);
+        let R=0,G=0,B=0,A=0;
+        for(const q of L){
+          const d=(-T+Math.sqrt(T*T+4*C*q.h))/(2*C), fade=Math.exp(-d/q.reach), X=(s0*q.c1-c0*q.s1)*d*q.ax+q.ox-q.go, Y=(s0*q.s1+c0*q.c1)*d+q.oy, n=fade>0.03?wave(X,Y):0.5;
+          let u=clamp((n-q.lo)/q.soft,0,1); u=u*u*(3-2*u); const dens=u*fade+q.far*(1-fade); if(dens<0.004) continue;
+          const core=clamp((n-q.lo)/(1-q.lo+0.001),0,1), slope=fade>0.03?(n-wave(X+q.lx,Y+q.ly))*fade:0, hz=(1-Math.exp(-d/90000))*0.75, a=dens*q.alpha;
+          const lum=1+(0.10-0.30*core*fade)*(q.k==='high'?0.3:1)+slope*0.9*(0.4+0.6*dayL), warm=q.hue*(0.16+0.84*glow)*(q.k==='low'?0.7:0.85), rim=near*(1-0.8*dens)*dayL*70, k1=a*(1-hz), k2=a*hz, over=1-a;
+          R=R*over+(clamp((q.body[0]*lum)*(1-warm)+q.tone[0]*warm+rim,0,255))*k1+land.hor[0]*k2;
+          G=G*over+(clamp((q.body[1]*lum)*(1-warm)+q.tone[1]*warm+rim*0.92,0,255))*k1+land.hor[1]*k2;
+          B=B*over+(clamp((q.body[2]*lum)*(1-warm)+q.tone[2]*warm+rim*0.78,0,255))*k1+land.hor[2]*k2; A=A*over+a;
+        }
+        if(A>0.003){out[p]=R/A;out[p+1]=G/A;out[p+2]=B/A;} out[p+3]=A*255;
+      }
+    }
+    cloudX.putImageData(cloudImg,0,0);
+  }
+  pctx.imageSmoothingEnabled=true; pctx.imageSmoothingQuality='high'; pctx.drawImage(cloudC,0,0,W,H);
+}
+const cloudOver=(x,y)=>{if(!cloudImg||x<0||y<0||x>=W||y>=H) return 0; return cloudImg.data[(Math.floor(y*cloudC.height/H)*cloudC.width+Math.floor(x*cloudC.width/W))*4+3]/255;};
+
 /* ====================== International Space Station ====================== */
 const ISS_LIB='https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js', ISS_KEY='gratlicht-iss', ISS_DAYS=10;
 let iss={key:'',list:null}, issJob=0, issAll=false, issLib=null, playUntil=0;
@@ -3874,11 +3961,12 @@ async function loadWeather(){
     wx.gate=[1,2].map(i=>{const g=Array.isArray(all)&&all[i]&&all[i].hourly;return g&&Array.isArray(g.cloud_cover_low)&&g.time&&g.time[0]===h.time[0]?g.cloud_cover_low:null;});      // low clouds 60 km towards sunrise and sunset
     if(!old&&!known&&store) store.put(wxUrl(here),new Response(raw,{headers:{'content-type':'application/json','x-stand':String(Date.now())}})).catch(()=>{});
   }catch(e){if(id!==wxJob) return; wx={fail:true};}
-  wxKey=''; renderWeather(); renderBest();
+  wxKey=''; renderWeather(); renderBest(); requestDraw();
 }
 function cloudAt(t){
-  if(!wx||wx.fail) return null; const i=Math.round((t-wx.t0)/3600000); if(i<0||i>=wx.n||wx.all[i]===null) return null;
-  return {all:wx.all[i],low:wx.low[i],mid:wx.mid[i],high:wx.high[i]};
+  if(!wx||wx.fail) return null; const x=(t-wx.t0)/3600000; if(x<-0.5||x>wx.n-0.5) return null; const i=clamp(Math.floor(x),0,wx.n-1), w=clamp(x-i,0,1);
+  const at=a=>{const p=a&&a[i], q=a&&a[i+1]; return typeof p==='number'?typeof q==='number'?p+(q-p)*w:p:null;}, all=at(wx.all);      // between two hours the values blend
+  return all===null?null:{all,low:at(wx.low),mid:at(wx.mid),high:at(wx.high),gate:wx.gate?wx.gate.map(at):[null,null]};
 }
 function cloudMean(a,b){const o=[];for(let t=a;t<=b;t+=3600000){const c=cloudAt(t);if(c) o.push(c.all);} return o.length>=Math.max(1,(b-a)/3600000*0.7)?o.reduce((s,v)=>s+v,0)/o.length:null;}
 function sunVerdict(c){
@@ -4160,7 +4248,7 @@ function renderAurora(){
 /* ====================== The panorama as a picture ====================== */
 function panoImage(){                  // drawn once more in high resolution, with a caption below
   const px=clamp(1800/W,2,4); dpr=px; pano.width=Math.round(W*px); pano.height=Math.round(H*px); gKey=''; draw();
-  const c=captioned(pano,pano.width/clamp(W,320,760),state.yaw,'Simulation. Gelände: '+(profile?profile.source:'keins')+', Gipfel: © OpenStreetMap',state.lens?' · '+state.lens+' mm':''); resize(); return c;
+  const c=captioned(pano,pano.width/clamp(W,320,760),state.yaw,'Simulation. Gelände: '+(profile?profile.source:'keins')+', Gipfel: © OpenStreetMap'+(cloudOn?', Wolken: Open-Meteo':''),state.lens?' · '+state.lens+' mm':''); resize(); return c;
 }
 function captioned(src,u,az,foot,more){
   const c=el('canvas'), pad=Math.round(14*u), bar=Math.round(68*u); c.width=src.width; c.height=src.height+bar; const x=c.getContext('2d'); x.fillStyle='#0c1426'; x.fillRect(0,0,c.width,c.height); x.drawImage(src,0,0);
@@ -4343,7 +4431,7 @@ function bindUI(){
   }
   showTab(state.tab,true);
   $('fogSim').addEventListener('change',e=>simFog(e.target.checked)); $('fogAuto').addEventListener('change',e=>setFog(e.target.checked,e.target.checked?false:state.fogSim));
-  $('fogOff').addEventListener('click',()=>simFog(false)); $('fogChip').addEventListener('click',()=>setFog(false,false)); $('droneChip').addEventListener('click',()=>{droneEnd();save();computeHorizonForPlace();});
+  $('fogOff').addEventListener('click',()=>simFog(false)); $('fogChip').addEventListener('click',()=>setFog(false,false)); $('cloudChip').addEventListener('click',()=>setClouds(false)); $('cloudAuto').addEventListener('change',e=>setClouds(e.target.checked)); $('droneChip').addEventListener('click',()=>{droneEnd();save();computeHorizonForPlace();});
   $('fogH').addEventListener('input',e=>{state.fogH=+e.target.value;fogText();requestDraw();}); $('fogH').addEventListener('change',save);
   moreEvents();
   $('look').value=document.documentElement.dataset.theme||''; $('look').addEventListener('change',e=>{const v=e.target.value;if(v) document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;try{localStorage.setItem('gratlicht-ansicht',v);}catch(q){}drawYear();}); matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>drawYear());
@@ -4396,7 +4484,7 @@ function showMode(){
   else if(offline) note.textContent='Offline-Modus: Gelände und Gipfelnamen kommen aus dem Speicher dieses Browsers.';
   else note.textContent='Mitgeliefertes Gebiet: echte Berge nur für Standorte in 47–48° N, 11–12° O (rund um Innsbruck). Weltweit, mit Ortssuche, eigenem Standort, Wolkenvorhersage, Schwenken und Offline-Modus, geht es selbst gehostet mit Internet.';
   $('q').placeholder=world?'Ort oder 47.2686, 11.3933':offline?'Favorit oder Koordinaten':'Koordinaten, z. B. 47.33, 11.19';
-  $('attribWorld').hidden=$('fogAutoRow').hidden=!live(); $('camBtn').hidden=!camPossible(); $('geoBtn').hidden=!(world&&location.protocol==='https:'&&navigator.geolocation);
+  $('attribWorld').hidden=$('fogAutoRow').hidden=$('cloudAutoRow').hidden=!live(); $('camBtn').hidden=!camPossible(); $('geoBtn').hidden=!(world&&location.protocol==='https:'&&navigator.geolocation);
   $('swing').hidden=!(live()&&'DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);
   renderOffline();
 }
@@ -4444,7 +4532,7 @@ async function start(saved){
   if(freshTime) state.t=Date.now();
   const link=readLink();
   if(link){Object.assign(state,{lat:+link.lat.toFixed(5),lon:+link.lon.toFixed(5),name:link.name,pitch:0}); if(link.t) state.t=link.t; if(link.yaw!==null) state.yaw=link.yaw; if(!state.tzManual) setTz(inRegion(link.lat,link.lon)?'Europe/Vienna':Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');}
-  state.fogSim=false; $('fogSim').checked=false; $('fogAuto').checked=state.fogAuto; $('fogBar').hidden=!state.fogSim; $('fogH').value=String(state.fogH); readFavs(); bindUI(); await openStore();
+  state.fogSim=false; $('fogSim').checked=false; $('fogAuto').checked=state.fogAuto; $('cloudAuto').checked=state.clouds; $('fogBar').hidden=!state.fogSim; $('fogH').value=String(state.fogH); readFavs(); bindUI(); await openStore();
   if(typeof Astronomy==='undefined'){
     progress('Die Astronomie-Bibliothek ließ sich nicht laden. Bitte mit Internetverbindung neu laden.');$('busyBar').hidden=true;return;
   }

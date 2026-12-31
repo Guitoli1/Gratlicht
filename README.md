@@ -16,6 +16,7 @@ Sonne und Mond überm Berg: Gratlicht zeigt, wann Sonne und Mond an einem Ort wi
 - Standort-Suche: Gipfel wählen und auf der Karte sehen, von wo aus Sonne oder Mond genau dahinter steht
 - Karte mit Sonne und Schatten der Berge zu jeder Uhrzeit
 - Himmelsereignisse der nächsten 13 Monate, geprüft mit dem Berghorizont: Finsternisse, Sternschnuppen, Begegnungen von Mond und Planeten
+- Wolken nach der Wettervorhersage im Panorama: tiefe, mittlere und hohe Wolken in der vorhergesagten Menge, mit gedämpftem Licht auf den Bergen, unter „Bild“ abschaltbar
 - Nebelmeer nach der Wettervorhersage: Obergrenze für die nächsten 7 Tage, im Panorama zu sehen, sobald für die gewählte Uhrzeit Nebel vorhergesagt ist. Unter „Bild“ lässt sich Nebel in beliebiger Höhe auch simulieren
 - Mit der Drohne über den Nebel: Orte im Umkreis von 10 bis 40 km, die über dem vorhergesagten oder angenommenen Nebel liegen und freien Blick darauf haben, mit Parkplatz in der Nähe, Luftbild, Route und dem Blick aus 100 m Höhe im Panorama
 - „Von hier fliegen“: öffnet Ort, Zeit und Blickrichtung in der Schwester-App [Gratflug](https://guitoli1.github.io/Gratflug/) mit der Vorschau aus der Drohne, Licht auf dem Motiv und Wind in Flughöhe. Zu finden unter „Bild“ und bei jedem Ort über dem Nebel
@@ -54,7 +55,7 @@ Die App lädt die Rechenbibliothek von jsDelivr, die Schrift von Google Fonts, G
 
 ## Ohne Empfang nutzen
 
-Öffne die App und jeden gewünschten Favoriten einmal mit Empfang. Unter der Favoritenleiste steht, welche Orte offline bereit sind. Gespeichert werden Gelände, Gipfelnamen, die letzte Wolken- und Nebelvorhersage und die Bahn der ISS, grob 10 MB je Ort. Neben den Favoriten bleiben die sechs zuletzt geöffneten Orte erhalten.
+Öffne die App und jeden gewünschten Favoriten einmal mit Empfang. Ein Tipp auf den Ortsnamen zeigt, welche Favoriten offline bereit sind. Gespeichert werden Gelände, Gipfelnamen, die letzte Wolken- und Nebelvorhersage und die Bahn der ISS, grob 10 MB je Ort. Neben den Favoriten bleiben die sechs zuletzt geöffneten Orte erhalten.
 
 Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicherte Daten von Webseiten nach längerer Pause löschen, Safari tut das nach etwa einer Woche ohne Besuch. Auf dem iPhone hat die App auf dem Startbildschirm einen eigenen Speicher: Favoriten aus Safari erscheinen dort nicht, also erst ablegen, dann Favoriten merken.
 
@@ -63,7 +64,7 @@ Leg die App dafür am besten auf den Startbildschirm. Browser dürfen gespeicher
 - Rechne typischerweise mit ±1 bis 2 Minuten, bei flach streifender Bahn oder nahen Hindernissen auch mehr.
 - Das mitgelieferte Höhenmodell hat etwa 25 bis 50 m Raster in der Nähe und bis 400 m in der Ferne. Scharfe Grate sind leicht abgerundet, Hänge und Häuser näher als etwa 300 m nur grob erfasst. Dort hilft nur der Blick vor Ort.
 - Die Lichtbrechung der Luft hängt vom Wetter ab, gerechnet wird mit Durchschnittswerten.
-- Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Wolken zeigt die App getrennt als Vorhersage, nicht im Bild.
+- Wie viele Sterne zu sehen sind, ist eine Schätzung für klare Luft. Sind Wolken vorhergesagt, verdecken sie im Bild die Sterne entsprechend. Menge und Höhe der Wolken stammen aus der Vorhersage, Form und Lage sind erfunden.
 - Die Chancen unter „Was lohnt sich?“ schätzen nur, ob die Wolken mitspielen. Für tiefes Licht zählt auch die Bewölkung 60 km in Richtung der Sonne.
 - Die Nebelobergrenze ist aus Feuchte und Temperatur weniger Höhenstufen geschätzt, Fehler von 200 m und mehr sind normal. Dazu schätzt die App die Untergrenze: Hängt die Schicht über deinem Standort, gilt sie als tiefe Wolken und nicht als Nebel am Boden, und das Panorama bleibt frei. Als Gegenprobe dient der Deutsche Wetterdienst: Meldet die nächste Station (bis 40 km, ähnliche Höhe) gute Sicht, gilt am Boden kein Nebel, auch wenn das Wettermodell ihn sieht. Für die nächsten Tage zählt die Sicht aus der DWD-Punktvorhersage, aber nur, wenn sie eindeutig ist (über 15 km). Nebel in engen Tälern kennt das Wettermodell oft nicht. Das Bild zeigt eine glatte Nebeldecke ohne Bergschatten.
 - Die Kamera-Ansicht braucht einmal Ausrichten von Hand, der Kompass im Handy liegt oft einige Grad daneben. Sie rechnet für den gewählten Standort, nicht für den Ort des Handys. Das Kamerabild bleibt auf dem Gerät.
