@@ -518,6 +518,7 @@ footer p{max-width:70ch}
     <button type="button" id="shareBtn"><b>Bild teilen</b><span>Das Panorama mit Ort und Zeit als Foto speichern oder verschicken</span></button>
     <button type="button" id="camBtn" hidden><b>Kamera-Ansicht</b><span>Bahnen von Sonne, Mond und Milchstraße im Live-Bild</span></button>
     <a id="flyBtn" href="https://guitoli1.github.io/Gratflug/" target="_blank" rel="noopener"><b>Von hier fliegen</b><span>Ort, Zeit und Blick in Gratflug öffnen: Vorschau aus der Drohne, Licht auf dem Motiv und Wind</span></a>
+    <a id="townBtn" href="https://guitoli1.github.io/Gassenlicht/" target="_blank" rel="noopener"><b>Gassenlicht öffnen</b><span>Sonne und Schatten auf Fassaden und Plätzen an diesem Ort, dazu eine Fototour</span></a>
     <p class="fine" id="shotNote" role="status"></p>
    </div>
    <div id="viewCard" class="card">
@@ -3751,7 +3752,7 @@ function renderDrone(){
 const kmText=m=>m<950?nf(Math.round(m/50)*50)+' m':nf(m/1000,m<9950?1:0)+' km';
 // opens the sister app Gratflug at this place, moment and view; it reads the same kind of link as this page
 const flyUrl=o=>'https://guitoli1.github.io/Gratflug/#ort='+o.lat.toFixed(5)+','+o.lon.toFixed(5)+'&t='+Math.round(o.t/1000)+'&blick='+norm360(o.yaw).toFixed(1)+(o.fog?'&nebel='+Math.round(o.fog):'')+(o.tilt?'&neigung='+o.tilt.toFixed(1):'')+'&name='+encodeURIComponent(o.name);
-const flyHere=()=>{$('flyBtn').href=flyUrl({lat:state.lat,lon:state.lon,name:state.name,t:state.t,yaw:state.yaw,fog:state.fogSim?state.fogH:0,tilt:state.drone?Math.max(state.pitch,-14):0});};
+const flyHere=()=>{$('flyBtn').href=flyUrl({lat:state.lat,lon:state.lon,name:state.name,t:state.t,yaw:state.yaw,fog:state.fogSim?state.fogH:0,tilt:state.drone?Math.max(state.pitch,-14):0}); $('townBtn').href='https://guitoli1.github.io/Gassenlicht/#ort='+state.lat.toFixed(5)+','+state.lon.toFixed(5)+'&t='+Math.round(state.t/1000)+'&name='+encodeURIComponent(state.name);};
 function droneRow(q,i){
   const li=el('li'), b=el('button','go'), top=el('b'), ev=drone.ev, on=drone.open===i; b.type='button'; b.setAttribute('aria-expanded',String(on));
   top.append(el('i',null,q.name),el('em','pill'+(q.over>=200?' good':''),nf(q.over)+' m darüber'));
@@ -4258,7 +4259,7 @@ const camPossible=()=>live()&&isSecureContext&&!!(navigator.mediaDevices&&naviga
 function moreEvents(){
   camEvents(); readIdeas(); renderIdeas(); $('ideaBtn').addEventListener('click',()=>openIdeaForm($('ideaForm').hidden)); $('ideaCancel').addEventListener('click',()=>openIdeaForm(false)); $('ideaForm').addEventListener('submit',saveIdea);
   $('ideaNew').addEventListener('click',()=>{showTab('bild');openIdeaForm(true);$('shotCard').scrollIntoView({block:'start',behavior:'auto'});scrollBy(0,-60);$('ideaTitle').focus({preventScroll:true});}); $('shareBtn').addEventListener('click',sharePano);
-  for(const n of ['pointerdown','focus','click','contextmenu']) $('flyBtn').addEventListener(n,flyHere);
+  for(const k of ['flyBtn','townBtn']) for(const n of ['pointerdown','focus','click','contextmenu']) $(k).addEventListener(n,flyHere);
   for(const m of WALKS) $('tripWalk').add(new Option(m?spanText(m):'keine',m)); for(const m of DRIVES) $('tripDrive').add(new Option(m?spanText(m):'keine',m)); for(const m of BUFFERS) $('tripBuffer').add(new Option(m?spanText(m):'keine',m));
   for(const id of ['tripWalk','tripDrive','tripBuffer']){$(id).value=String(state[id]); $(id).addEventListener('change',e=>{state[id]=+e.target.value;save();renderTrip();});} $('tripGoal').addEventListener('change',e=>{state.tripGoal=e.target.value;save();tripKey='';renderTrip();});
   for(const id of ['estKm','estUp','estDown']) $(id).addEventListener('input',estimate);
