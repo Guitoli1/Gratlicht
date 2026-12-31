@@ -1973,6 +1973,7 @@ function draw(){
   if(state.boost&&fr.on) badges.push(['Sternhimmel verstärkt, nicht realistisch',true]);
   if(!profile&&$('busy').hidden) badges.push(['Kein Geländemodell: Linie = flacher Horizont',true]);
   if(profile&&profile.source) badges.push(['Gelände: '+profile.source,false]);
+  if(state.clouds&&live()&&wx&&wx.fail&&Math.abs(state.t-Date.now()-7*DAY)<8*DAY) badges.push(['Himmel ohne Wolken: Vorhersage fehlt gerade',true]);      // a blue sky must not pass for a forecast
   if(profile&&profile.warn) badges.push([profile.warn,true]);
   const bk=JSON.stringify(badges), bx=$('badges');
   if(bx.dataset.k!==bk){bx.dataset.k=bk;bx.textContent='';for(const [t,w] of badges) bx.append(el('span','badge'+(w?' warn':''),t));
